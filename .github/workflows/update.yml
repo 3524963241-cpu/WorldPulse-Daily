@@ -110,11 +110,25 @@ jobs:
           git config user.name  "news-bot"
           git config user.email "actions@github.com"
 
-          git add -A data/news.json data/digest.json data/archive data/logs
-
+          # 【重要】必须逐个 add，不能让一个不存在的文件连累其他文件。
+          # git add 只要有一个 pathspec 匹配不到就整体报错（fatal: pathspec ... did not match），
+          # 这一行就一个文件都没暂存。实测踩过：digest.json 尚不存在时，
+          # 连 news.json 都没被 add，最后提交里是旧的新闻数据 —— 静默丢数据，最难发现的那种 bug。
+          mkdir -p data/archive data/logs
+          for f in data/news.json data/digest.json data/archive data/logs; do
+            [ -e "$f" ] && git add -A "$f"
+          done
+          # 先判"有没有变化"：完全没变化是正常情况（同一期跑了两次），安静退出即可
           if git diff --cached --quiet; then
             echo "数据没有变化，跳过提交。"
             exit 0
+          fi
+
+          # 有变化时再核对新闻数据是否真的在暂存区里。
+          # 这一条是防"其他文件变了、但 news.json 没被 add 上"的静默推旧数据。
+          if ! git diff --cached --name-only | grep -q '^data/news.json$'; then
+            echo "新闻数据未被暂存，中止提交（避免推送旧数据）"
+            exit 1
           fi
 
           git commit -m "自动更新新闻 $(date -u '+%Y-%m-%d %H:%M') UTC"
