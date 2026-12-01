@@ -1,6 +1,12 @@
 {
   "dates": [
     {
+      "date": "2026-12-01",
+      "count": 20,
+      "generated_at": "2026-12-01T02:54:34Z",
+      "has_digest": true
+    },
+    {
       "date": "2026-11-30",
       "count": 20,
       "generated_at": "2026-11-29T20:46:35Z",
