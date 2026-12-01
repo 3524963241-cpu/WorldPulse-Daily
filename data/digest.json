@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-01",
-  "updated_at": "2026-12-01T02:54:34Z",
+  "date": "2026-12-02",
+  "updated_at": "2026-12-01T16:31:52Z",
   "total": 20,
   "by_category": {
     "geopolitics": 5,
@@ -9,52 +9,62 @@
   },
   "top3": [
     {
-      "id": "117d937968de",
-      "title": "12月份股市会上涨吗？道琼斯指数、标普500指数和纳斯达克指数的历史表现。",
+      "id": "e36721b6314f",
+      "title": "标普500指数熊市，人工智能能战胜通胀吗？一位基金经理对2027年最“离谱”的预测",
       "heat": 89
     },
     {
-      "id": "1b64dfa90fb6",
-      "title": "标普500指数的200日移动平均线曾被用于预测熊市。现在不再如此——以下是导致这一情况的原因。",
-      "heat": 85
+      "id": "b5631a67b51d",
+      "title": "复苏困境：为什么这波市场反弹可能难以保持势头",
+      "heat": 88
     },
     {
-      "id": "ccee2678bc06",
-      "title": "西班牙保守党赢得大选。此外，国会有2周时间来避免政府停摆。",
-      "heat": 85
+      "id": "7e02625ed99f",
+      "title": "北约成员国爱沙尼亚关闭与俄罗斯的陆地边境，并表示其他国家可能会效仿",
+      "heat": 87
     }
   ],
   "geo": {
-    "located": 16,
-    "has_country": 16,
-    "has_city": 0,
-    "countries": 7,
+    "located": 17,
+    "has_country": 17,
+    "has_city": 2,
+    "countries": 9,
     "top_country": "美国",
-    "cities": []
+    "cities": [
+      {
+        "city": "利雅得",
+        "count": 1
+      },
+      {
+        "city": "纽约",
+        "count": 1
+      }
+    ]
   },
   "sections": [
     {
       "category": "geopolitics",
       "count": 5,
-      "text": "地缘冲突 5 条，最受关注的是《Anthropic已找到破解高级加密的理论方法》（热度 65），来自 NPR Politics。其余报道来自 CNBC World News、NPR World。"
+      "text": "地缘冲突 5 条，最受关注的是《乌克兰人适应俄罗斯对铁路系统的袭击》（热度 85），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。"
     },
     {
       "category": "politics",
       "count": 7,
-      "text": "国际政治 7 条，最受关注的是《西班牙保守党赢得大选。此外，国会有2周时间来避免政府停摆。》（热度 85），来自 NPR World。其余报道来自 CNBC World News、MarketWatch Top、NPR Politics。"
+      "text": "国际政治 7 条，最受关注的是《北约成员国爱沙尼亚关闭与俄罗斯的陆地边境，并表示其他国家可能会效仿》（热度 87），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。"
     },
     {
       "category": "markets",
       "count": 8,
-      "text": "金融市场 8 条，最受关注的是《12月份股市会上涨吗？道琼斯指数、标普500指数和纳斯达克指数的历史表现。》（热度 89），来自 MarketWatch Top。其余报道来自 CNBC World News。"
+      "text": "金融市场 8 条，最受关注的是《标普500指数熊市，人工智能能战胜通胀吗？一位基金经理对2027年最“离谱”的预测》（热度 89），来自 CNBC World News。其余报道来自 MarketWatch Top。"
     }
   ],
   "paragraphs": [
     "本期共收录 20 条国际新闻，来自 4 个来源。",
     "按领域分布为：地缘冲突 5 条、国际政治 7 条、金融市场 8 条。",
-    "地理上看，美国出现最多，共 10 条；7 个国家/地区被提及。",
-    "地缘冲突 5 条，最受关注的是《Anthropic已找到破解高级加密的理论方法》（热度 65），来自 NPR Politics。其余报道来自 CNBC World News、NPR World。",
-    "国际政治 7 条，最受关注的是《西班牙保守党赢得大选。此外，国会有2周时间来避免政府停摆。》（热度 85），来自 NPR World。其余报道来自 CNBC World News、MarketWatch Top、NPR Politics。",
-    "金融市场 8 条，最受关注的是《12月份股市会上涨吗？道琼斯指数、标普500指数和纳斯达克指数的历史表现。》（热度 89），来自 MarketWatch Top。其余报道来自 CNBC World News。"
+    "地理上看，美国出现最多，共 8 条；9 个国家/地区被提及。",
+    "涉及城市共 2 个，其中 利雅得 1 条、纽约 1 条。",
+    "地缘冲突 5 条，最受关注的是《乌克兰人适应俄罗斯对铁路系统的袭击》（热度 85），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。",
+    "国际政治 7 条，最受关注的是《北约成员国爱沙尼亚关闭与俄罗斯的陆地边境，并表示其他国家可能会效仿》（热度 87），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。",
+    "金融市场 8 条，最受关注的是《标普500指数熊市，人工智能能战胜通胀吗？一位基金经理对2027年最“离谱”的预测》（热度 89），来自 CNBC World News。其余报道来自 MarketWatch Top。"
   ]
 }
