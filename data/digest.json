@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-02",
-  "updated_at": "2026-12-02T11:05:26Z",
+  "date": "2026-12-03",
+  "updated_at": "2026-12-02T21:56:22Z",
   "total": 20,
   "by_category": {
     "geopolitics": 5,
@@ -9,34 +9,34 @@
   },
   "top3": [
     {
-      "id": "cfd196cb6e1f",
-      "title": "国债收益率和油价飙升：为什么这一次这实际上可能预示着经济的好消息",
-      "heat": 83
+      "id": "5860d931f879",
+      "title": "Snowflake的股价飙升，因为远超预期的销售额预测抵消了盈利未达预期带来的影响",
+      "heat": 94
     },
     {
-      "id": "ebbadfe42eed",
-      "title": "标普500指数期货小幅走低，此前股市在12月初表现良好：实时更新",
-      "heat": 82
+      "id": "1f1541869e14",
+      "title": "Salesforce股价下跌，原因是其盈利加剧了华尔街对人工智能增长的担忧",
+      "heat": 94
     },
     {
-      "id": "5e353cb19790",
-      "title": "澳大利亚第三季度经济增长放缓至1.9%，创逾一年新低，未达预期",
-      "heat": 82
+      "id": "a7088001bde0",
+      "title": "谷歌将投资170亿美元建设佐治亚州新数据中心园区",
+      "heat": 91
     }
   ],
   "geo": {
-    "located": 16,
-    "has_country": 16,
-    "has_city": 3,
+    "located": 17,
+    "has_country": 17,
+    "has_city": 2,
     "countries": 8,
     "top_country": "美国",
     "cities": [
       {
-        "city": "纽约",
-        "count": 2
+        "city": "加沙",
+        "count": 1
       },
       {
-        "city": "加沙",
+        "city": "哈瓦那",
         "count": 1
       }
     ]
@@ -45,26 +45,26 @@
     {
       "category": "geopolitics",
       "count": 5,
-      "text": "地缘冲突 5 条，最受关注的是《随着石油绕过美国封锁，参议院民主党人采取行动遏制对伊朗的战争拨款》（热度 80），来自 CNBC World News。其余报道来自 NPR World。"
+      "text": "地缘冲突 5 条，最受关注的是《《哈瓦那综合征》的作者详细描述了针对美国外交官和间谍的神秘袭击》（热度 81），来自 NPR Politics。其余报道来自 CNBC World News、NPR World。"
     },
     {
       "category": "politics",
       "count": 7,
-      "text": "国际政治 7 条，最受关注的是《议员表示，黄仁勋承认Nvidia芯片被转运至中国》（热度 80），来自 CNBC World News。其余报道来自 NPR Politics。"
+      "text": "国际政治 7 条，最受关注的是《第二项“爱泼斯坦透明法案”在参议院获得一致通过后将提交给特朗普》（热度 81），来自 NPR Politics。其余报道来自 CNBC World News、MarketWatch Top、NPR World。"
     },
     {
       "category": "markets",
       "count": 8,
-      "text": "金融市场 8 条，最受关注的是《国债收益率和油价飙升：为什么这一次这实际上可能预示着经济的好消息》（热度 83），来自 MarketWatch Top。其余报道来自 CNBC World News。"
+      "text": "金融市场 8 条，最受关注的是《Snowflake的股价飙升，因为远超预期的销售额预测抵消了盈利未达预期带来的影响》（热度 94），来自 MarketWatch Top。其余报道来自 CNBC World News。"
     }
   ],
   "paragraphs": [
     "本期共收录 20 条国际新闻，来自 4 个来源。",
     "按领域分布为：地缘冲突 5 条、国际政治 7 条、金融市场 8 条。",
-    "地理上看，美国出现最多，共 9 条；8 个国家/地区被提及。",
-    "涉及城市共 2 个，其中 纽约 2 条、加沙 1 条。",
-    "地缘冲突 5 条，最受关注的是《随着石油绕过美国封锁，参议院民主党人采取行动遏制对伊朗的战争拨款》（热度 80），来自 CNBC World News。其余报道来自 NPR World。",
-    "国际政治 7 条，最受关注的是《议员表示，黄仁勋承认Nvidia芯片被转运至中国》（热度 80），来自 CNBC World News。其余报道来自 NPR Politics。",
-    "金融市场 8 条，最受关注的是《国债收益率和油价飙升：为什么这一次这实际上可能预示着经济的好消息》（热度 83），来自 MarketWatch Top。其余报道来自 CNBC World News。"
+    "地理上看，美国出现最多，共 8 条；8 个国家/地区被提及。",
+    "涉及城市共 2 个，其中 加沙 1 条、哈瓦那 1 条。",
+    "地缘冲突 5 条，最受关注的是《《哈瓦那综合征》的作者详细描述了针对美国外交官和间谍的神秘袭击》（热度 81），来自 NPR Politics。其余报道来自 CNBC World News、NPR World。",
+    "国际政治 7 条，最受关注的是《第二项“爱泼斯坦透明法案”在参议院获得一致通过后将提交给特朗普》（热度 81），来自 NPR Politics。其余报道来自 CNBC World News、MarketWatch Top、NPR World。",
+    "金融市场 8 条，最受关注的是《Snowflake的股价飙升，因为远超预期的销售额预测抵消了盈利未达预期带来的影响》（热度 94），来自 MarketWatch Top。其余报道来自 CNBC World News。"
   ]
 }
