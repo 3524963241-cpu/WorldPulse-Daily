@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-04",
+  "updated_at": "2026-12-04T01:23:14Z",
+  "total": 20,
+  "by_category": {
+    "geopolitics": 5,
+    "politics": 7,
+    "markets": 8
+  },
+  "top3": [
+    {
+      "id": "0953fcb9ba49",
+      "title": "周五股市大新闻：哪些因素可能在下一交易日影响市场走势",
+      "heat": 86
+    },
+    {
+      "id": "86dab7a8b5fe",
+      "title": "马可·卢比奥表示，俄乌战争可能会蔓延到其他国家",
+      "heat": 86
+    },
+    {
+      "id": "389e765058ec",
+      "title": "韩国KOSPI指数即将进入牛市——自11月低点以来涨幅超过20%",
+      "heat": 85
+    }
+  ],
+  "geo": {
+    "located": 15,
+    "has_country": 15,
+    "has_city": 2,
+    "countries": 6,
+    "top_country": "美国",
+    "cities": [
+      {
+        "city": "华盛顿",
+        "count": 1
+      },
+      {
+        "city": "哈瓦那",
+        "count": 1
+      }
+    ]
+  },
+  "sections": [
+    {
+      "category": "geopolitics",
+      "count": 5,
+      "text": "地缘冲突 5 条，最受关注的是《马可·卢比奥表示，俄乌战争可能会蔓延到其他国家》（热度 86），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。"
+    },
+    {
+      "category": "politics",
+      "count": 7,
+      "text": "国际政治 7 条，最受关注的是《我坐在黄仁勋的后面。今天，他是华盛顿最孤独的人。》（热度 79），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。"
+    },
+    {
+      "category": "markets",
+      "count": 8,
+      "text": "金融市场 8 条，最受关注的是《周五股市大新闻：哪些因素可能在下一交易日影响市场走势》（热度 86），来自 CNBC World News。其余报道来自 MarketWatch Top。"
+    }
+  ],
+  "paragraphs": [
+    "本期共收录 20 条国际新闻，来自 4 个来源。",
+    "按领域分布为：地缘冲突 5 条、国际政治 7 条、金融市场 8 条。",
+    "地理上看，美国出现最多，共 9 条；6 个国家/地区被提及。",
+    "涉及城市共 2 个，其中 华盛顿 1 条、哈瓦那 1 条。",
+    "地缘冲突 5 条，最受关注的是《马可·卢比奥表示，俄乌战争可能会蔓延到其他国家》（热度 86），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。",
+    "国际政治 7 条，最受关注的是《我坐在黄仁勋的后面。今天，他是华盛顿最孤独的人。》（热度 79），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。",
+    "金融市场 8 条，最受关注的是《周五股市大新闻：哪些因素可能在下一交易日影响市场走势》（热度 86），来自 CNBC World News。其余报道来自 MarketWatch Top。"
+  ]
+}
