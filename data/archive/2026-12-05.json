@@ -1,9 +1,25 @@
 {
-  "updated_at": "2026-12-04T21:05:35Z",
-  "generated_at": "2026-12-04T21:05:35Z",
+  "updated_at": "2026-12-05T08:18:50Z",
+  "generated_at": "2026-12-05T08:18:50Z",
   "date_beijing": "2026-12-05",
-  "shift": "am",
+  "shift": "pm",
   "news": [
+    {
+      "id": "9fabec21cd35",
+      "title": "特朗普任命迈克尔·沃尔兹为白宫新闻秘书",
+      "summary": "现任美国驻联合国大使迈克尔·沃尔兹被唐纳德·特朗普总统任命为下一任白宫新闻秘书。",
+      "category": "politics",
+      "country": "美国",
+      "city": null,
+      "lat": 37.09,
+      "lng": -95.71,
+      "locate_basis": "summary",
+      "image": "https://image.cnbcfm.com/api/v1/image/108061263-1731374616154-2024-11-06T094506Z_1948947253_RC2DX8A9QKS5_RTRMADP_3_USA-ELECTION-TRUMP-CABINET.JPG?v=1731374681&w=1920&h=1080",
+      "published_at": "2026-12-05T06:23:33Z",
+      "source": "CNBC World News",
+      "url": "https://www.cnbc.com/2026/12/05/trump-names-michael-waltz-as-white-house-press-secretary.html",
+      "heat": 84
+    },
     {
       "id": "86887f0c1fce",
       "title": "飞机在哈瓦那上空散发传单，呼吁在古巴举行自由选举",
@@ -18,55 +34,39 @@
       "published_at": "2026-12-04T17:45:22Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/12/04/nx-s1-6065247/planes-drop-leaflets-cuba",
-      "heat": 93
+      "heat": 81
     },
     {
-      "id": "f31c01717e23",
-      "title": "一位基金经理表示，这3只股票看起来是蓬勃发展的医疗保健板块的稳妥投资选择",
-      "summary": "一位基金经理表示，随着大盘走弱，医疗保健股和小盘股的表现一直优于大盘，而这三只同时属于这两个板块的股票表现尤为突出。",
+      "id": "63a5f53530d6",
+      "title": "英伟达的黄仁勋在众议院质询中138次表示“我不记得”",
+      "summary": "本周早些时候，在美国参议院听证会之前，美国众议院议员发布了黄仁勋近12小时闭门作证的253页记录。",
+      "category": "politics",
+      "country": "美国",
+      "city": null,
+      "lat": 37.09,
+      "lng": -95.71,
+      "locate_basis": "summary",
+      "image": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5255x2956+0+0/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F65%2Ffa%2F7a482e8043ea980a011d86fd483c%2Fgettyimages-2307762003.jpg",
+      "published_at": "2026-12-05T03:49:54Z",
+      "source": "NPR Politics",
+      "url": "https://www.npr.org/2026/12/04/nx-s1-6066030/jensen-huang-nvidia-house-testimony",
+      "heat": 78
+    },
+    {
+      "id": "8ed245600aa0",
+      "title": "标准普尔500指数正在调整其成分股，新增了来自能源和医疗保健行业的这些股票",
+      "summary": "Cheniere Energy 和 Roivant Sciences 将于 12 月 21 日加入标普 500 指数。",
       "category": "markets",
       "country": "美国",
       "city": null,
       "lat": 38.91,
       "lng": -77.04,
       "locate_basis": "source",
-      "image": "https://images.mktw.net/im-48137762",
-      "published_at": "2026-12-04T19:35:00Z",
+      "image": "https://images.mktw.net/im-54949922",
+      "published_at": "2026-12-04T23:38:00Z",
       "source": "MarketWatch Top",
-      "url": "https://www.marketwatch.com/story/3-stocks-of-small-cap-healthcare-innovators-selected-by-a-five-star-money-manager-4e6987d8?mod=mw_rss_topstories",
-      "heat": 92
-    },
-    {
-      "id": "b10d790294ac",
-      "title": "周五国债收益率正在下跌，但不要将原因归咎于糟糕的就业报告",
-      "summary": "一位投资组合经理表示，最近股市的抛售潮“在一定程度上替美联储完成了紧缩任务”。“而疲软的非农就业数据却不会。”",
-      "category": "markets",
-      "country": "美国",
-      "city": null,
-      "lat": 38.91,
-      "lng": -77.04,
-      "locate_basis": "source",
-      "image": "https://images.mktw.net/im-03171916",
-      "published_at": "2026-12-04T18:33:00Z",
-      "source": "MarketWatch Top",
-      "url": "https://www.marketwatch.com/story/treasury-yields-are-falling-friday-but-dont-blame-the-ugly-jobs-report-c0a06f11?mod=mw_rss_topstories",
-      "heat": 91
-    },
-    {
-      "id": "e80a93423e47",
-      "title": "哈萨克斯坦亿万富翁兼国际象棋联合会主席被美国证券交易委员会（SEC）指控犯有欺诈罪。他公司在纳斯达克上市的股票正在暴跌。",
-      "summary": "Freedom Holding Corp.的股价下跌了30%，市值蒸发超过30亿美元，原因是美国证券交易委员会（SEC）指控该公司及其首席执行官存在欺诈行为。",
-      "category": "markets",
-      "country": "美国",
-      "city": null,
-      "lat": 38.91,
-      "lng": -77.04,
-      "locate_basis": "source",
-      "image": "https://images.mktw.net/im-65749121",
-      "published_at": "2026-12-04T18:19:00Z",
-      "source": "MarketWatch Top",
-      "url": "https://www.marketwatch.com/story/kazakh-billionaire-and-chess-chief-hit-with-sec-fraud-charges-his-companys-nasdaq-listed-stock-is-plunging-2b8c2589?mod=mw_rss_topstories",
-      "heat": 91
+      "url": "https://www.marketwatch.com/story/the-s-p-500-is-shaking-up-its-ranks-adding-these-stocks-from-the-energy-and-healthcare-sectors-70dc83f4?mod=mw_rss_topstories",
+      "heat": 77
     },
     {
       "id": "e6928d919a04",
@@ -79,46 +79,46 @@
       "lng": -77.04,
       "locate_basis": "source",
       "image": "https://image.cnbcfm.com/api/v1/image/108260298-1777376883274-108260298-1770055713191-gettyimages-2255992809-boivin-notitle260116_npFWg.jpg?v=1779296408&w=1920&h=1080",
-      "published_at": "2026-12-04T21:04:53Z",
+      "published_at": "2026-12-04T22:04:37Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
-      "heat": 87
+      "heat": 76
     },
     {
-      "id": "670d22b6f31c",
-      "title": "道琼斯指数下跌近400点，纳斯达克指数下跌2%，英伟达领跌科技股：实时更新",
-      "summary": "周五，标准普尔500指数下跌，原因是人工智能股面临的压力加大。",
+      "id": "06df6c7669d9",
+      "title": "您很快就能几乎全天候交易股票了。关于新的23/5交易，您需要了解什么。",
+      "summary": "纳斯达克和NYSE Arca将增加一个隔夜交易时段，将交易时间延长至23小时。",
       "category": "markets",
       "country": "美国",
       "city": null,
       "lat": 38.91,
       "lng": -77.04,
       "locate_basis": "source",
-      "image": "https://image.cnbcfm.com/api/v1/image/108556478-1795186653493-108556478-1795186592615-gettyimages-2305474808-US_STOCKS.jpg?v=1795186665&w=1920&h=1080",
-      "published_at": "2026-12-04T21:02:01Z",
-      "source": "CNBC World News",
-      "url": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
-      "heat": 87
+      "image": "https://images.mktw.net/im-88911176",
+      "published_at": "2026-12-05T02:02:00Z",
+      "source": "MarketWatch Top",
+      "url": "https://www.marketwatch.com/story/you-will-soon-be-able-to-trade-stocks-almost-all-day-long-what-to-know-about-the-new-23-5-trading-ed3cc239?mod=mw_rss_topstories",
+      "heat": 75
     },
     {
-      "id": "c176a5178cf0",
-      "title": "“我们靠养老金和社会保障金生活”：我和妻子经济上很宽裕，但我们不敢动用我们的养老金。我们有什么问题吗？",
-      "summary": "“我们的账户加起来每月能产生约4000美元的债券和货币市场利息。”",
+      "id": "8a7e9ccbbf3a",
+      "title": "我有一个70万美元的投资账户。我的顾问希望我卖掉我的共同基金，开始进行税损抵销。这样做明智吗？",
+      "summary": "“我读到过，这种策略并不像听起来那么成功。”",
       "category": "markets",
       "country": "美国",
       "city": null,
-      "lat": 37.09,
-      "lng": -95.71,
-      "locate_basis": "title",
-      "image": "https://images.mktw.net/im-67672307",
-      "published_at": "2026-12-04T19:15:00Z",
+      "lat": 38.91,
+      "lng": -77.04,
+      "locate_basis": "source",
+      "image": "https://images.mktw.net/im-90868481",
+      "published_at": "2026-12-05T01:45:00Z",
       "source": "MarketWatch Top",
-      "url": "https://www.marketwatch.com/story/we-have-4-000-a-month-in-interest-we-dont-even-touch-im-66-and-financially-secure-why-is-it-so-hard-to-spend-money-af7e04f1?mod=mw_rss_topstories",
-      "heat": 86
+      "url": "https://www.marketwatch.com/story/i-have-a-700-000-investment-account-my-adviser-wants-me-to-sell-my-mutual-funds-and-start-tax-loss-harvesting-is-that-wise-16ee8191?mod=mw_rss_topstories",
+      "heat": 75
     },
     {
       "id": "3fb5e027e8c1",
-      "title": "在特朗普发表讲话前，台积电为亚利桑那州芯片制造厂的扩建追加了1000亿美元的投资。",
+      "title": "在特朗普发表讲话前，台积电为亚利桑那州芯片制造厂的扩建追加了1000亿美元的投资",
       "summary": "在投资额增至2650亿美元后，唐纳德·特朗普总统和美国商务部长霍华德·卢特尼克在台积电的奠基仪式上发表了讲话。",
       "category": "markets",
       "country": "美国",
@@ -126,27 +126,59 @@
       "lat": 37.09,
       "lng": -95.71,
       "locate_basis": "summary",
-      "image": "https://image.cnbcfm.com/api/v1/image/108564957-1796414986021-AP26338725037944.jpg?v=1796415047&w=1920&h=1080",
-      "published_at": "2026-12-04T20:17:42Z",
+      "image": "https://image.cnbcfm.com/api/v1/image/108564991-1796417525009-gettyimages-2308304197-aw1a9492_z355lnx4.jpeg?v=1796417569&w=1920&h=1080",
+      "published_at": "2026-12-04T22:03:36Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",
-      "heat": 85
+      "heat": 75
     },
     {
-      "id": "0e690a2c1375",
-      "title": "随着对债务的担忧加剧，甲骨文股价跌至2001年以来的最差水平",
-      "summary": "有关OpenAI发展轨迹的新问题正笼罩着甲骨文的股票和信用市场。",
+      "id": "68b8fac1a2aa",
+      "title": "随着“趣味通胀”的影响，“奶奶风”成为爱好经济中最热门的新趋势",
+      "summary": "一些消费者正在选择“奶奶风”爱好，以此来替代旅行或在餐厅用餐等更昂贵的休闲活动。",
       "category": "markets",
       "country": "美国",
       "city": null,
       "lat": 38.91,
       "lng": -77.04,
       "locate_basis": "source",
-      "image": "https://images.mktw.net/im-48727439",
-      "published_at": "2026-12-04T20:16:00Z",
-      "source": "MarketWatch Top",
-      "url": "https://www.marketwatch.com/story/oracle-shares-sink-toward-their-worst-year-since-2001-as-debt-fears-mount-caa58e20?mod=mw_rss_topstories",
-      "heat": 85
+      "image": "https://image.cnbcfm.com/api/v1/image/108562264-1796207479624-gettyimages-2255217250-jh_ct-genztathome_0007.jpeg?v=1796207486&w=1920&h=1080",
+      "published_at": "2026-12-05T06:00:01Z",
+      "source": "CNBC World News",
+      "url": "https://www.cnbc.com/2026/12/05/funflation-hobby-granny-core-gen-z.html",
+      "heat": 73
+    },
+    {
+      "id": "9b95a5d85948",
+      "title": "今年，人工智能的波动正使这个“维多利亚式”的市场在美股中占据优势",
+      "summary": "随着投资者寻求抵御市场波动的方法，伦敦富时100指数的表现已超过纳斯达克100指数。",
+      "category": "markets",
+      "country": "美国",
+      "city": null,
+      "lat": 37.09,
+      "lng": -95.71,
+      "locate_basis": "title",
+      "image": "https://image.cnbcfm.com/api/v1/image/108272454-1772499704031-gettyimages-2263055386-20260225_bank_of_england_003.jpeg?v=1789542755&w=1920&h=1080",
+      "published_at": "2026-12-04T09:07:43Z",
+      "source": "CNBC World News",
+      "url": "https://www.cnbc.com/2026/12/04/ftse-100-ai-volatility-uk-stocks.html",
+      "heat": 73
+    },
+    {
+      "id": "10196f4d5359",
+      "title": "经合组织警告称，人工智能股抛售可能阻碍全球经济增长，世界经济的“缓冲余地正在缩小”",
+      "summary": "经合组织周五上调了全球经济增长预测，但警告称，通胀、高企的债务和金融市场风险可能会对日益薄弱的经济缓冲能力构成考验。",
+      "category": "markets",
+      "country": "美国",
+      "city": null,
+      "lat": 38.91,
+      "lng": -77.04,
+      "locate_basis": "source",
+      "image": "https://image.cnbcfm.com/api/v1/image/108559384-1795622917249-108559384-1795622825736-gettyimages-2306838308-anotherday43813121_bpoilpto.jpg?v=1796047804&w=1920&h=1080",
+      "published_at": "2026-12-04T13:57:27Z",
+      "source": "CNBC World News",
+      "url": "https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html",
+      "heat": 72
     },
     {
       "id": "3f6a07f552fc",
@@ -162,12 +194,12 @@
       "published_at": "2026-12-04T11:40:42Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/12/04/g-s1-157031/up-first-newsletter-jensen-huang-ai-encryption-syria-iran-us-israel-war",
-      "heat": 83
+      "heat": 72
     },
     {
       "id": "8427f991981a",
       "title": "他们离开伊拉克是为了过上更好的生活。他们死于俄罗斯战争的前线",
-      "summary": "被高薪的承诺所吸引，或被招募者所蒙骗，那些希望在国外过上更好生活的伊拉克人发现自己正在俄罗斯对乌克兰的战争前线作战并牺牲。",
+      "summary": "被高薪的承诺所吸引，或被招募者所欺骗，那些希望在国外过上更好生活的伊拉克人发现自己正在俄罗斯对乌克兰的战争前线作战并牺牲。",
       "category": "geopolitics",
       "country": "伊拉克",
       "city": null,
@@ -178,7 +210,7 @@
       "published_at": "2026-12-04T10:00:00Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/12/04/nx-s1-6060506/iraq-russia-ukraine-war-mercenaries",
-      "heat": 80
+      "heat": 69
     },
     {
       "id": "9a6399e1492e",
@@ -194,7 +226,7 @@
       "published_at": "2026-12-04T10:46:12Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/04/five-staff-at-russian-nuclear-arms-research-facility-killed-in-unspecified-incident.html",
-      "heat": 78
+      "heat": 67
     },
     {
       "id": "a9cdf631b679",
@@ -210,11 +242,11 @@
       "published_at": "2026-12-04T06:57:20Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/04/iran-war-trump-hormuz-oil-.html",
-      "heat": 78
+      "heat": 67
     },
     {
       "id": "b7925657ca1f",
-      "title": "为何俄罗斯飞地加里宁格勒再次成为人们关注的焦点，成为北约的“火药桶”？",
+      "title": "为何俄罗斯飞地加里宁格勒再次成为北约的“火药桶”？",
       "summary": "俄罗斯指责欧洲各国政府讨论封锁并可能吞并加里宁格勒的计划。",
       "category": "politics",
       "country": "俄罗斯",
@@ -226,7 +258,7 @@
       "published_at": "2026-12-04T16:56:13Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/04/kaliningrad-russia-nato-burnham-macron-call.html",
-      "heat": 77
+      "heat": 65
     },
     {
       "id": "dddabba3d523",
@@ -242,12 +274,12 @@
       "published_at": "2026-12-04T19:33:51Z",
       "source": "NPR Politics",
       "url": "https://www.npr.org/2026/12/04/nx-s1-6065515/john-bolton-sentenced-prison-classified-material",
-      "heat": 74
+      "heat": 63
     },
     {
       "id": "92acf9a9df5a",
-      "title": "特朗普表示，他在黄的证词中“没有看到任何犯罪行为”，并希望国会结束听证会。",
-      "summary": "Nvidia首席执行官黄仁勋因与一名涉嫌中国间谍的女性有染而受到参议员的严厉质询，该女性的公司正因涉嫌芯片转用而受到调查。",
+      "title": "特朗普表示，他在黄的证词中“没有看到任何犯罪行为”，希望国会结束听证会",
+      "summary": "Nvidia首席执行官黄仁勋（Jensen Huang）因与一名涉嫌中国间谍的女性有染而受到参议员的严厉质询，该女性的公司正因涉嫌芯片转运而受到调查。",
       "category": "politics",
       "country": "中国",
       "city": null,
@@ -258,12 +290,12 @@
       "published_at": "2026-12-04T16:50:00Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/04/trump-jensen-huang-nvidia-china.html",
-      "heat": 74
+      "heat": 62
     },
     {
       "id": "824c17669a42",
       "title": "参议员凯文·克莱默表示，英伟达首席执行官黄仁勋与中国“关系过于密切”",
-      "summary": "参议员凯文·克莱默（Kevin Cramer）在接受CNBC采访时表示，英伟达首席执行官黄仁勋淡化了与中国开展业务的风险，而此时立法者正在严密审查美国的芯片出口管制。",
+      "summary": "参议员凯文·克莱默（Kevin Cramer）在接受CNBC采访时表示，英伟达首席执行官黄仁勋淡化了与中国开展业务的风险，而立法者正在严密审查美国的芯片出口管制。",
       "category": "politics",
       "country": "中国",
       "city": null,
@@ -274,39 +306,7 @@
       "published_at": "2026-12-04T13:39:52Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/04/kevin-cramer-jensen-huang-china-chip-risks.html",
-      "heat": 73
-    },
-    {
-      "id": "a46ebe4b599e",
-      "title": "委内瑞拉选举获胜者埃德蒙多·冈萨雷斯结束西班牙流亡生活，返回祖国",
-      "summary": "冈萨雷斯是公认的委内瑞拉上届总统选举的获胜者，他曾为躲避逮捕而离开该国，在流亡国外两年多后于周四返回。",
-      "category": "politics",
-      "country": "委内瑞拉",
-      "city": null,
-      "lat": 6.42,
-      "lng": -66.59,
-      "locate_basis": "title",
-      "image": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/4652x2617+0+242/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fd8%2F91%2F4d1f6abe4220b06d0eb30cb14ec5%2Fap26338101535871.jpg",
-      "published_at": "2026-12-04T06:32:22Z",
-      "source": "NPR World",
-      "url": "https://www.npr.org/2026/12/04/nx-s1-6064742/edmundo-gonzalez-venezuela-return",
-      "heat": 73
-    },
-    {
-      "id": "950d8b681df9",
-      "title": "最高法院维持对福特胡德枪手尼达尔·哈桑的死刑判决",
-      "summary": "哈桑及其法律团队于周三深夜提出紧急请求，要求暂停处决。",
-      "category": "politics",
-      "country": null,
-      "city": null,
-      "lat": null,
-      "lng": null,
-      "locate_basis": null,
-      "image": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/4200x2363+0+110/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F51%2F28%2F1f6a8b4644538917845b9c4a475b%2Fgettyimages-2298257785.jpg",
-      "published_at": "2026-12-04T19:43:17Z",
-      "source": "NPR Politics",
-      "url": "https://www.npr.org/2026/12/04/nx-s1-6063981/fort-hood-execution-nidal-hasan-scotus",
-      "heat": 71
+      "heat": 62
     },
     {
       "id": "5c9635a6c4a5",
@@ -322,7 +322,7 @@
       "published_at": "2026-12-03T18:01:31Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html",
-      "heat": 57
+      "heat": 45
     }
   ]
 }
