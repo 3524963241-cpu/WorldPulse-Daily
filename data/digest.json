@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "updated_at": "2026-12-06T20:49:20Z",
+  "updated_at": "2026-12-07T08:49:27Z",
   "total": 20,
   "by_category": {
     "geopolitics": 5,
@@ -9,25 +9,25 @@
   },
   "top3": [
     {
-      "id": "8fddb83a77c5",
-      "title": "沙特阿拉伯首都的一座摩天大楼遭到袭击，伊朗支持的胡塞武装声称对此负责。",
-      "heat": 88
+      "id": "020326a8ab91",
+      "title": "华尔街不再沉睡。这对全球投资者意味着什么？",
+      "heat": 90
     },
     {
-      "id": "c1a6376c8955",
-      "title": "股市面临两大难题：对人工智能的新疑虑以及美联储的下一次利率决定",
+      "id": "0d6cb3eadc1b",
+      "title": "加迪·艾森科特即将成为以色列下一任总理：以下是您需要了解的信息",
       "heat": 87
     },
     {
-      "id": "bb6928ba60b8",
-      "title": "以色列空袭炸死哈马斯加沙军事指挥官",
+      "id": "bdfabd90c5c3",
+      "title": "以色列的加迪·艾森科特宣布组建政府",
       "heat": 86
     }
   ],
   "geo": {
-    "located": 16,
-    "has_country": 16,
-    "has_city": 3,
+    "located": 18,
+    "has_country": 18,
+    "has_city": 2,
     "countries": 6,
     "top_country": "美国",
     "cities": [
@@ -36,11 +36,7 @@
         "count": 1
       },
       {
-        "city": "悉尼",
-        "count": 1
-      },
-      {
-        "city": "纽约",
+        "city": "北京",
         "count": 1
       }
     ]
@@ -49,26 +45,26 @@
     {
       "category": "geopolitics",
       "count": 5,
-      "text": "地缘冲突 5 条，最受关注的是《沙特阿拉伯首都的一座摩天大楼遭到袭击，伊朗支持的胡塞武装声称对此负责。》（热度 88），来自 NPR World。其余报道来自 CNBC World News。"
+      "text": "地缘冲突 5 条，最受关注的是《沙特阿拉伯首都的一栋摩天大楼遭到袭击，伊朗支持的胡塞武装声称对此负责。》（热度 76），来自 NPR World。其余报道来自 CNBC World News。"
     },
     {
       "category": "politics",
       "count": 7,
-      "text": "国际政治 7 条，最受关注的是《美国提出了超加工食品的第一个定义。根据该定义，大多数全麦面包与碳酸饮料被归入同一类别。》（热度 82），来自 MarketWatch Top。其余报道来自 CNBC World News、NPR Politics。"
+      "text": "国际政治 7 条，最受关注的是《加迪·艾森科特即将成为以色列下一任总理：以下是您需要了解的信息》（热度 87），来自 NPR World。其余报道来自 CNBC World News、MarketWatch Top。"
     },
     {
       "category": "markets",
       "count": 8,
-      "text": "金融市场 8 条，最受关注的是《股市面临两大难题：对人工智能的新疑虑以及美联储的下一次利率决定》（热度 87），来自 MarketWatch Top。其余报道来自 CNBC World News、NPR Business、NPR World。"
+      "text": "金融市场 8 条，最受关注的是《华尔街不再沉睡。这对全球投资者意味着什么？》（热度 90），来自 CNBC World News。其余报道来自 MarketWatch Top。"
     }
   ],
   "paragraphs": [
-    "本期共收录 20 条国际新闻，来自 5 个来源。",
+    "本期共收录 20 条国际新闻，来自 3 个来源。",
     "按领域分布为：地缘冲突 5 条、国际政治 7 条、金融市场 8 条。",
     "地理上看，美国出现最多，共 10 条；6 个国家/地区被提及。",
-    "涉及城市共 3 个，其中 加沙 1 条、悉尼 1 条、纽约 1 条。",
-    "地缘冲突 5 条，最受关注的是《沙特阿拉伯首都的一座摩天大楼遭到袭击，伊朗支持的胡塞武装声称对此负责。》（热度 88），来自 NPR World。其余报道来自 CNBC World News。",
-    "国际政治 7 条，最受关注的是《美国提出了超加工食品的第一个定义。根据该定义，大多数全麦面包与碳酸饮料被归入同一类别。》（热度 82），来自 MarketWatch Top。其余报道来自 CNBC World News、NPR Politics。",
-    "金融市场 8 条，最受关注的是《股市面临两大难题：对人工智能的新疑虑以及美联储的下一次利率决定》（热度 87），来自 MarketWatch Top。其余报道来自 CNBC World News、NPR Business、NPR World。"
+    "涉及城市共 2 个，其中 加沙 1 条、北京 1 条。",
+    "地缘冲突 5 条，最受关注的是《沙特阿拉伯首都的一栋摩天大楼遭到袭击，伊朗支持的胡塞武装声称对此负责。》（热度 76），来自 NPR World。其余报道来自 CNBC World News。",
+    "国际政治 7 条，最受关注的是《加迪·艾森科特即将成为以色列下一任总理：以下是您需要了解的信息》（热度 87），来自 NPR World。其余报道来自 CNBC World News、MarketWatch Top。",
+    "金融市场 8 条，最受关注的是《华尔街不再沉睡。这对全球投资者意味着什么？》（热度 90），来自 CNBC World News。其余报道来自 MarketWatch Top。"
   ]
 }
