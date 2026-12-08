@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-08",
-  "updated_at": "2026-12-08T11:10:53Z",
+  "date": "2026-12-09",
+  "updated_at": "2026-12-08T23:42:02Z",
   "total": 20,
   "by_category": {
     "geopolitics": 5,
@@ -9,30 +9,34 @@
   },
   "top3": [
     {
-      "id": "64825c0e6905",
-      "title": "全球最炙手可热的股市已损失近一半的价值。现在，摩根大通终于下调了其目标价",
-      "heat": 89
+      "id": "b86c292ffeff",
+      "title": "俄罗斯的新战术造成乌克兰人死亡、建筑物受损，并改变了基辅的生活",
+      "heat": 92
     },
     {
-      "id": "344577be55a4",
-      "title": "特朗普威胁称，如果政府停摆，将撤回海外驻军并削减对乌克兰的援助",
-      "heat": 88
+      "id": "651e2dd8ccbd",
+      "title": "国会争分夺秒，以避免即将到来的政府关门",
+      "heat": 90
     },
     {
-      "id": "aa24049f01a4",
-      "title": "美国海军报告称，自伊朗战争爆发以来，部署在航空母舰上的军人中有14人自杀。",
-      "heat": 88
+      "id": "51b643362dc2",
+      "title": "分析师表示，由于与SpaceX的合并已不再考虑，特斯拉的股价现在可能还会再下跌26%",
+      "heat": 90
     }
   ],
   "geo": {
-    "located": 17,
-    "has_country": 17,
-    "has_city": 1,
+    "located": 18,
+    "has_country": 18,
+    "has_city": 2,
     "countries": 5,
     "top_country": "美国",
     "cities": [
       {
-        "city": "华盛顿",
+        "city": "加沙",
+        "count": 1
+      },
+      {
+        "city": "基辅",
         "count": 1
       }
     ]
@@ -41,26 +45,26 @@
     {
       "category": "geopolitics",
       "count": 5,
-      "text": "地缘冲突 5 条，最受关注的是《特朗普威胁称，如果政府停摆，将撤回海外驻军并削减对乌克兰的援助》（热度 88），来自 CNBC World News。其余报道来自 NPR Business、NPR Politics、NPR World。"
+      "text": "地缘冲突 5 条，最受关注的是《俄罗斯的新战术造成乌克兰人死亡、建筑物受损，并改变了基辅的生活》（热度 92），来自 NPR World。其余报道来自 CNBC World News。"
     },
     {
       "category": "politics",
       "count": 7,
-      "text": "国际政治 7 条，最受关注的是《一起最高法院的案件正在检验一个州对选民登记的权力边界》（热度 86），来自 NPR Politics。其余报道来自 CNBC World News、MarketWatch Top、NPR Business。"
+      "text": "国际政治 7 条，最受关注的是《国会争分夺秒，以避免即将到来的政府关门》（热度 90），来自 CNBC World News。其余报道来自 NPR Politics。"
     },
     {
       "category": "markets",
       "count": 8,
-      "text": "金融市场 8 条，最受关注的是《全球最炙手可热的股市已损失近一半的价值。现在，摩根大通终于下调了其目标价》（热度 89），来自 MarketWatch Top。其余报道来自 CNBC World News。"
+      "text": "金融市场 8 条，最受关注的是《分析师表示，由于与SpaceX的合并已不再考虑，特斯拉的股价现在可能还会再下跌26%》（热度 90），来自 MarketWatch Top。其余报道来自 CNBC World News。"
     }
   ],
   "paragraphs": [
-    "本期共收录 20 条国际新闻，来自 5 个来源。",
+    "本期共收录 20 条国际新闻，来自 4 个来源。",
     "按领域分布为：地缘冲突 5 条、国际政治 7 条、金融市场 8 条。",
     "地理上看，美国出现最多，共 13 条；5 个国家/地区被提及。",
-    "涉及城市共 1 个，其中 华盛顿 1 条。",
-    "地缘冲突 5 条，最受关注的是《特朗普威胁称，如果政府停摆，将撤回海外驻军并削减对乌克兰的援助》（热度 88），来自 CNBC World News。其余报道来自 NPR Business、NPR Politics、NPR World。",
-    "国际政治 7 条，最受关注的是《一起最高法院的案件正在检验一个州对选民登记的权力边界》（热度 86），来自 NPR Politics。其余报道来自 CNBC World News、MarketWatch Top、NPR Business。",
-    "金融市场 8 条，最受关注的是《全球最炙手可热的股市已损失近一半的价值。现在，摩根大通终于下调了其目标价》（热度 89），来自 MarketWatch Top。其余报道来自 CNBC World News。"
+    "涉及城市共 2 个，其中 加沙 1 条、基辅 1 条。",
+    "地缘冲突 5 条，最受关注的是《俄罗斯的新战术造成乌克兰人死亡、建筑物受损，并改变了基辅的生活》（热度 92），来自 NPR World。其余报道来自 CNBC World News。",
+    "国际政治 7 条，最受关注的是《国会争分夺秒，以避免即将到来的政府关门》（热度 90），来自 CNBC World News。其余报道来自 NPR Politics。",
+    "金融市场 8 条，最受关注的是《分析师表示，由于与SpaceX的合并已不再考虑，特斯拉的股价现在可能还会再下跌26%》（热度 90），来自 MarketWatch Top。其余报道来自 CNBC World News。"
   ]
 }
