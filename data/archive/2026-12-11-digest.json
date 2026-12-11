@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-11",
+  "updated_at": "2026-12-11T06:02:29Z",
+  "total": 20,
+  "by_category": {
+    "geopolitics": 5,
+    "politics": 7,
+    "markets": 8
+  },
+  "top3": [
+    {
+      "id": "f49f80dbf9ca",
+      "title": "加迪·艾森科特赢得投票，成为以色列总理，取代本雅明·内塔尼亚胡",
+      "heat": 87
+    },
+    {
+      "id": "3f62b750db82",
+      "title": "周五的股市大新闻：哪些因素可能会在下一交易日影响市场走势",
+      "heat": 85
+    },
+    {
+      "id": "cdce9b46c1d3",
+      "title": "随着政府停摆迫在眉睫，美国众议院推进停止对伊朗开战的决议",
+      "heat": 83
+    }
+  ],
+  "geo": {
+    "located": 17,
+    "has_country": 17,
+    "has_city": 0,
+    "countries": 6,
+    "top_country": "美国",
+    "cities": []
+  },
+  "sections": [
+    {
+      "category": "geopolitics",
+      "count": 5,
+      "text": "地缘冲突 5 条，最受关注的是《随着美国和以色列的政治变动燃起伊朗战争局势缓和的希望，油价出现下滑》（热度 83），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。"
+    },
+    {
+      "category": "politics",
+      "count": 7,
+      "text": "国际政治 7 条，最受关注的是《加迪·艾森科特赢得投票，成为以色列总理，取代本雅明·内塔尼亚胡》（热度 87），来自 CNBC World News。其余报道来自 NPR World。"
+    },
+    {
+      "category": "markets",
+      "count": 8,
+      "text": "金融市场 8 条，最受关注的是《周五的股市大新闻：哪些因素可能会在下一交易日影响市场走势》（热度 85），来自 CNBC World News。其余报道来自 MarketWatch Top。"
+    }
+  ],
+  "paragraphs": [
+    "本期共收录 20 条国际新闻，来自 4 个来源。",
+    "按领域分布为：地缘冲突 5 条、国际政治 7 条、金融市场 8 条。",
+    "地理上看，美国出现最多，共 10 条；6 个国家/地区被提及。",
+    "地缘冲突 5 条，最受关注的是《随着美国和以色列的政治变动燃起伊朗战争局势缓和的希望，油价出现下滑》（热度 83），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。",
+    "国际政治 7 条，最受关注的是《加迪·艾森科特赢得投票，成为以色列总理，取代本雅明·内塔尼亚胡》（热度 87），来自 CNBC World News。其余报道来自 NPR World。",
+    "金融市场 8 条，最受关注的是《周五的股市大新闻：哪些因素可能会在下一交易日影响市场走势》（热度 85），来自 CNBC World News。其余报道来自 MarketWatch Top。"
+  ]
+}
