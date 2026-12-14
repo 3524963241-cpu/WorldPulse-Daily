@@ -1,42 +1,38 @@
 {
   "date": "2026-12-14",
-  "updated_at": "2026-12-14T03:55:59Z",
+  "updated_at": "2026-12-14T14:47:18Z",
   "total": 20,
   "by_category": {
-    "geopolitics": 5,
+    "geopolitics": 4,
     "politics": 7,
-    "markets": 8
+    "markets": 9
   },
   "top3": [
     {
-      "id": "702a4cc03be3",
-      "title": "BTIG警告称，股市出现“不祥”信号，可能进一步下行",
-      "heat": 87
+      "id": "6cef4946325a",
+      "title": "投资者权衡进一步加息的可能性，美国国债收益率波动",
+      "heat": 95
     },
     {
-      "id": "a0c436807ad5",
-      "title": "在交易者经历亏损的一周后，股指期货上涨：实时更新",
-      "heat": 86
+      "id": "d9de363dd23f",
+      "title": "在创纪录的7.7万亿美元期权事件即将到来之际，大型基金正在撤离美股市场",
+      "heat": 92
     },
     {
-      "id": "96c209a936a3",
-      "title": "“彻底解决问题”：特朗普表示美国可能对伊朗采取“攻势”",
-      "heat": 84
+      "id": "7ba9ca620f98",
+      "title": "Anthropic的IPO后静默期已经结束。以下是华尔街银行对这家人工智能巨头的估值。",
+      "heat": 91
     }
   ],
   "geo": {
     "located": 19,
     "has_country": 19,
-    "has_city": 2,
-    "countries": 8,
+    "has_city": 1,
+    "countries": 7,
     "top_country": "美国",
     "cities": [
       {
         "city": "罗马",
-        "count": 1
-      },
-      {
-        "city": "迈阿密",
         "count": 1
       }
     ]
@@ -44,27 +40,27 @@
   "sections": [
     {
       "category": "geopolitics",
-      "count": 5,
-      "text": "地缘冲突 5 条，最受关注的是《“彻底解决问题”：特朗普表示美国可能对伊朗采取“攻势”》（热度 84），来自 CNBC World News。其余报道来自 NPR World。"
+      "count": 4,
+      "text": "地缘冲突 4 条，最受关注的是《“彻底解决问题”：特朗普表示美国可能对伊朗采取“攻势”》（热度 74），来自 CNBC World News。其余报道来自 NPR World。"
     },
     {
       "category": "politics",
       "count": 7,
-      "text": "国际政治 7 条，最受关注的是《韩国总统向CNBC表示，他支持与朝鲜进行核谈判，并重申无核化目标》（热度 84），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。"
+      "text": "国际政治 7 条，最受关注的是《以色列新政府与内塔尼亚胡决裂，启动10月7日事件调查》（热度 90），来自 NPR World。其余报道来自 CNBC World News。"
     },
     {
       "category": "markets",
-      "count": 8,
-      "text": "金融市场 8 条，最受关注的是《BTIG警告称，股市出现“不祥”信号，可能进一步下行》（热度 87），来自 CNBC World News。其余报道来自 MarketWatch Top。"
+      "count": 9,
+      "text": "金融市场 9 条，最受关注的是《投资者权衡进一步加息的可能性，美国国债收益率波动》（热度 95），来自 CNBC World News。其余报道来自 MarketWatch Top。"
     }
   ],
   "paragraphs": [
-    "本期共收录 20 条国际新闻，来自 4 个来源。",
-    "按领域分布为：地缘冲突 5 条、国际政治 7 条、金融市场 8 条。",
-    "地理上看，美国出现最多，共 11 条；8 个国家/地区被提及。",
-    "涉及城市共 2 个，其中 罗马 1 条、迈阿密 1 条。",
-    "地缘冲突 5 条，最受关注的是《“彻底解决问题”：特朗普表示美国可能对伊朗采取“攻势”》（热度 84），来自 CNBC World News。其余报道来自 NPR World。",
-    "国际政治 7 条，最受关注的是《韩国总统向CNBC表示，他支持与朝鲜进行核谈判，并重申无核化目标》（热度 84），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。",
-    "金融市场 8 条，最受关注的是《BTIG警告称，股市出现“不祥”信号，可能进一步下行》（热度 87），来自 CNBC World News。其余报道来自 MarketWatch Top。"
+    "本期共收录 20 条国际新闻，来自 3 个来源。",
+    "按领域分布为：地缘冲突 4 条、国际政治 7 条、金融市场 9 条。",
+    "地理上看，美国出现最多，共 11 条；7 个国家/地区被提及。",
+    "涉及城市共 1 个，其中 罗马 1 条。",
+    "地缘冲突 4 条，最受关注的是《“彻底解决问题”：特朗普表示美国可能对伊朗采取“攻势”》（热度 74），来自 CNBC World News。其余报道来自 NPR World。",
+    "国际政治 7 条，最受关注的是《以色列新政府与内塔尼亚胡决裂，启动10月7日事件调查》（热度 90），来自 NPR World。其余报道来自 CNBC World News。",
+    "金融市场 9 条，最受关注的是《投资者权衡进一步加息的可能性，美国国债收益率波动》（热度 95），来自 CNBC World News。其余报道来自 MarketWatch Top。"
   ]
 }
