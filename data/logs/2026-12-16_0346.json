@@ -1,14 +1,14 @@
 {
-  "run_at": "2026-11-29T04:27:39+08:00",
+  "run_at": "2026-12-16T03:46:38+08:00",
   "ok_sources": 6,
   "total_sources": 6,
   "raw_count": 100,
-  "dedup_count": 99,
-  "time_filtered_count": 49,
-  "classified_count": 31,
-  "dropped_by_category": 18,
-  "located_count": 22,
-  "city_count": 1,
+  "dedup_count": 97,
+  "time_filtered_count": 57,
+  "classified_count": 42,
+  "dropped_by_category": 15,
+  "located_count": 32,
+  "city_count": 2,
   "with_image": 20,
   "final_count": 20,
   "category_dist": {
@@ -19,8 +19,8 @@
   "source_dist": {
     "CNBC World News": 13,
     "MarketWatch Top": 2,
-    "NPR World": 2,
-    "NPR Politics": 3
+    "NPR World": 4,
+    "NPR Business": 1
   },
   "translate": {
     "provider": "mymemory",
