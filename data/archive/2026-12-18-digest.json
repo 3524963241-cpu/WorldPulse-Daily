@@ -1,60 +1,66 @@
 {
   "date": "2026-12-18",
-  "updated_at": "2026-12-17T17:59:41Z",
+  "updated_at": "2026-12-18T05:48:15Z",
   "total": 20,
   "by_category": {
-    "geopolitics": 5,
+    "geopolitics": 4,
     "politics": 7,
-    "markets": 8
+    "markets": 9
   },
   "top3": [
     {
-      "id": "e638d2fd48b0",
-      "title": "人工智能的蓬勃发展正以有史以来最快的速度推高美国关键进口品的成本",
-      "heat": 98
+      "id": "dcd6a6f306e6",
+      "title": "日本将利率上调至31年来新高，核心通胀率飙升至一年来最高水平",
+      "heat": 87
     },
     {
-      "id": "fc74c11848b9",
-      "title": "随着股市回升和油价上涨，国债收益率连续第二天走高",
-      "heat": 92
+      "id": "29bde826c37b",
+      "title": "耐克所有主要市场的销售额均出现下滑，导致其盈利和营收均未达到预期",
+      "heat": 83
     },
     {
-      "id": "8df39a17b77d",
-      "title": "彼得森：金融体系最大的网络风险是美联储每天5万亿美元的Venmo（Venmo是美国一家移动支付公司）被过度使用",
-      "heat": 90
+      "id": "c74017536a03",
+      "title": "耐克以需要数年才能显现的扭亏为盈考验着华尔街的耐心",
+      "heat": 82
     }
   ],
   "geo": {
-    "located": 18,
-    "has_country": 18,
-    "has_city": 0,
-    "countries": 8,
+    "located": 16,
+    "has_country": 16,
+    "has_city": 1,
+    "countries": 6,
     "top_country": "美国",
-    "cities": []
+    "cities": [
+      {
+        "city": "哈瓦那",
+        "count": 1
+      }
+    ]
   },
   "sections": [
     {
       "category": "geopolitics",
-      "count": 5,
-      "text": "地缘冲突 5 条，最受关注的是《随着伊朗在中东对油轮的袭击升级，油价飙升3%》（热度 83），来自 CNBC World News。其余报道来自 NPR World。"
+      "count": 4,
+      "text": "地缘冲突 4 条，最受关注的是《随着对马斯克的审查日益严峻，共和党军事监督委员会主席出售了其持有的所有SpaceX股份》（热度 63），来自 CNBC World News。其余报道来自 NPR World。"
     },
     {
       "category": "politics",
       "count": 7,
-      "text": "国际政治 7 条，最受关注的是《特朗普否决了埃普斯坦法案。此外，美国最高法院将审理司法部对E. Jean Carroll一案的上诉》（热度 83），来自 NPR World。其余报道来自 CNBC World News、MarketWatch Top、NPR Politics。"
+      "text": "国际政治 7 条，最受关注的是《参议员科尔特斯·马斯托表示，商务部长卢特尼克未能执行美国出口法》（热度 77），来自 NPR Politics。其余报道来自 CNBC World News、MarketWatch Top、NPR World。"
     },
     {
       "category": "markets",
-      "count": 8,
-      "text": "金融市场 8 条，最受关注的是《人工智能的蓬勃发展正以有史以来最快的速度推高美国关键进口品的成本》（热度 98），来自 MarketWatch Top。其余报道来自 CNBC World News。"
+      "count": 9,
+      "text": "金融市场 9 条，最受关注的是《日本将利率上调至31年来新高，核心通胀率飙升至一年来最高水平》（热度 87），来自 CNBC World News。其余报道来自 MarketWatch Top、NPR World。"
     }
   ],
   "paragraphs": [
     "本期共收录 20 条国际新闻，来自 4 个来源。",
-    "按领域分布为：地缘冲突 5 条、国际政治 7 条、金融市场 8 条。",
-    "地理上看，美国出现最多，共 9 条；8 个国家/地区被提及。",
-    "地缘冲突 5 条，最受关注的是《随着伊朗在中东对油轮的袭击升级，油价飙升3%》（热度 83），来自 CNBC World News。其余报道来自 NPR World。",
-    "国际政治 7 条，最受关注的是《特朗普否决了埃普斯坦法案。此外，美国最高法院将审理司法部对E. Jean Carroll一案的上诉》（热度 83），来自 NPR World。其余报道来自 CNBC World News、MarketWatch Top、NPR Politics。",
-    "金融市场 8 条，最受关注的是《人工智能的蓬勃发展正以有史以来最快的速度推高美国关键进口品的成本》（热度 98），来自 MarketWatch Top。其余报道来自 CNBC World News。"
+    "按领域分布为：地缘冲突 4 条、国际政治 7 条、金融市场 9 条。",
+    "地理上看，美国出现最多，共 9 条；6 个国家/地区被提及。",
+    "涉及城市共 1 个，其中 哈瓦那 1 条。",
+    "地缘冲突 4 条，最受关注的是《随着对马斯克的审查日益严峻，共和党军事监督委员会主席出售了其持有的所有SpaceX股份》（热度 63），来自 CNBC World News。其余报道来自 NPR World。",
+    "国际政治 7 条，最受关注的是《参议员科尔特斯·马斯托表示，商务部长卢特尼克未能执行美国出口法》（热度 77），来自 NPR Politics。其余报道来自 CNBC World News、MarketWatch Top、NPR World。",
+    "金融市场 9 条，最受关注的是《日本将利率上调至31年来新高，核心通胀率飙升至一年来最高水平》（热度 87），来自 CNBC World News。其余报道来自 MarketWatch Top、NPR World。"
   ]
 }
