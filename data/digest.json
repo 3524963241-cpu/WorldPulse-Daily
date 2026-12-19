@@ -1,66 +1,60 @@
 {
-  "date": "2026-12-18",
-  "updated_at": "2026-12-18T05:48:15Z",
+  "date": "2026-12-19",
+  "updated_at": "2026-12-19T05:39:10Z",
   "total": 20,
   "by_category": {
-    "geopolitics": 4,
+    "geopolitics": 5,
     "politics": 7,
-    "markets": 9
+    "markets": 8
   },
   "top3": [
     {
-      "id": "dcd6a6f306e6",
-      "title": "日本将利率上调至31年来新高，核心通胀率飙升至一年来最高水平",
-      "heat": 87
-    },
-    {
-      "id": "29bde826c37b",
-      "title": "耐克所有主要市场的销售额均出现下滑，导致其盈利和营收均未达到预期",
-      "heat": 83
-    },
-    {
-      "id": "c74017536a03",
-      "title": "耐克以需要数年才能显现的扭亏为盈考验着华尔街的耐心",
+      "id": "ccaa3e9d554f",
+      "title": "随着股价飙升，估值突破2万亿美元，Anthropic如今已处于高位。",
       "heat": 82
+    },
+    {
+      "id": "b2c71e1346b8",
+      "title": "Perella Weinberg股价暴跌凸显华尔街“金牌猎头”风险日益加剧",
+      "heat": 81
+    },
+    {
+      "id": "3f6d47e6f2b9",
+      "title": "Anthropic股价飙升12%，收盘市值首次突破2万亿美元",
+      "heat": 79
     }
   ],
   "geo": {
-    "located": 16,
-    "has_country": 16,
-    "has_city": 1,
-    "countries": 6,
+    "located": 15,
+    "has_country": 15,
+    "has_city": 0,
+    "countries": 7,
     "top_country": "美国",
-    "cities": [
-      {
-        "city": "哈瓦那",
-        "count": 1
-      }
-    ]
+    "cities": []
   },
   "sections": [
     {
       "category": "geopolitics",
-      "count": 4,
-      "text": "地缘冲突 4 条，最受关注的是《随着对马斯克的审查日益严峻，共和党军事监督委员会主席出售了其持有的所有SpaceX股份》（热度 63），来自 CNBC World News。其余报道来自 NPR World。"
+      "count": 5,
+      "text": "地缘冲突 5 条，最受关注的是《在意大利，随着欧洲国家重新武装，新一代和平活动人士奋起反抗》（热度 78），来自 NPR World。其余报道来自 CNBC World News。"
     },
     {
       "category": "politics",
       "count": 7,
-      "text": "国际政治 7 条，最受关注的是《参议员科尔特斯·马斯托表示，商务部长卢特尼克未能执行美国出口法》（热度 77），来自 NPR Politics。其余报道来自 CNBC World News、MarketWatch Top、NPR World。"
+      "text": "国际政治 7 条，最受关注的是《英国首相提议废除未经选举的上议院》（热度 79），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。"
     },
     {
       "category": "markets",
-      "count": 9,
-      "text": "金融市场 9 条，最受关注的是《日本将利率上调至31年来新高，核心通胀率飙升至一年来最高水平》（热度 87），来自 CNBC World News。其余报道来自 MarketWatch Top、NPR World。"
+      "count": 8,
+      "text": "金融市场 8 条，最受关注的是《随着股价飙升，估值突破2万亿美元，Anthropic如今已处于高位。》（热度 82），来自 MarketWatch Top。其余报道来自 CNBC World News。"
     }
   ],
   "paragraphs": [
     "本期共收录 20 条国际新闻，来自 4 个来源。",
-    "按领域分布为：地缘冲突 4 条、国际政治 7 条、金融市场 9 条。",
-    "地理上看，美国出现最多，共 9 条；6 个国家/地区被提及。",
-    "涉及城市共 1 个，其中 哈瓦那 1 条。",
-    "地缘冲突 4 条，最受关注的是《随着对马斯克的审查日益严峻，共和党军事监督委员会主席出售了其持有的所有SpaceX股份》（热度 63），来自 CNBC World News。其余报道来自 NPR World。",
-    "国际政治 7 条，最受关注的是《参议员科尔特斯·马斯托表示，商务部长卢特尼克未能执行美国出口法》（热度 77），来自 NPR Politics。其余报道来自 CNBC World News、MarketWatch Top、NPR World。",
-    "金融市场 9 条，最受关注的是《日本将利率上调至31年来新高，核心通胀率飙升至一年来最高水平》（热度 87），来自 CNBC World News。其余报道来自 MarketWatch Top、NPR World。"
+    "按领域分布为：地缘冲突 5 条、国际政治 7 条、金融市场 8 条。",
+    "地理上看，美国出现最多，共 9 条；7 个国家/地区被提及。",
+    "地缘冲突 5 条，最受关注的是《在意大利，随着欧洲国家重新武装，新一代和平活动人士奋起反抗》（热度 78），来自 NPR World。其余报道来自 CNBC World News。",
+    "国际政治 7 条，最受关注的是《英国首相提议废除未经选举的上议院》（热度 79），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。",
+    "金融市场 8 条，最受关注的是《随着股价飙升，估值突破2万亿美元，Anthropic如今已处于高位。》（热度 82），来自 MarketWatch Top。其余报道来自 CNBC World News。"
   ]
 }
