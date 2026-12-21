@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-21",
-  "updated_at": "2026-12-21T06:07:16Z",
+  "date": "2026-12-22",
+  "updated_at": "2026-12-21T21:13:37Z",
   "total": 20,
   "by_category": {
     "geopolitics": 5,
@@ -9,70 +9,52 @@
   },
   "top3": [
     {
-      "id": "1d2a1d98009a",
-      "title": "马来西亚国民阵线联盟撤回对总理的支持",
-      "heat": 93
+      "id": "61edfb8c4c28",
+      "title": "10年期国债收益率重回5%。以下是其在节日前上涨的原因",
+      "heat": 94
     },
     {
-      "id": "4946bfb8fb3f",
-      "title": "鲁比奥证实，随着霍尔木兹海峡的袭击持续，美国离解决伊朗战争还很远",
+      "id": "26d86da96323",
+      "title": "共和党主导的国会着手处理最后几项优先事项。此外，以色列的抗议活动演变为暴力冲突。",
+      "heat": 89
+    },
+    {
+      "id": "2e370a2f9e4f",
+      "title": "3人在美国对东太平洋一艘船只的袭击中幸存",
       "heat": 88
-    },
-    {
-      "id": "b83302299fa5",
-      "title": "投资者押注2027年债券将出现反弹。原因如下。",
-      "heat": 87
     }
   ],
   "geo": {
-    "located": 19,
-    "has_country": 19,
-    "has_city": 5,
+    "located": 18,
+    "has_country": 18,
+    "has_city": 0,
     "countries": 8,
     "top_country": "美国",
-    "cities": [
-      {
-        "city": "华盛顿",
-        "count": 2
-      },
-      {
-        "city": "基辅",
-        "count": 1
-      },
-      {
-        "city": "特拉维夫",
-        "count": 1
-      },
-      {
-        "city": "贝鲁特",
-        "count": 1
-      }
-    ]
+    "cities": []
   },
   "sections": [
     {
       "category": "geopolitics",
       "count": 5,
-      "text": "地缘冲突 5 条，最受关注的是《鲁比奥证实，随着霍尔木兹海峡的袭击持续，美国离解决伊朗战争还很远》（热度 88），来自 CNBC World News。其余报道来自 NPR World。"
+      "text": "地缘冲突 5 条，最受关注的是《3人在美国对东太平洋一艘船只的袭击中幸存》（热度 88），来自 NPR World。其余报道来自 CNBC World News。"
     },
     {
       "category": "politics",
       "count": 7,
-      "text": "国际政治 7 条，最受关注的是《马来西亚国民阵线联盟撤回对总理的支持》（热度 93），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。"
+      "text": "国际政治 7 条，最受关注的是《共和党主导的国会着手处理最后几项优先事项。此外，以色列的抗议活动演变为暴力冲突。》（热度 89），来自 NPR Politics。其余报道来自 CNBC World News、NPR World。"
     },
     {
       "category": "markets",
       "count": 8,
-      "text": "金融市场 8 条，最受关注的是《投资者押注2027年债券将出现反弹。原因如下。》（热度 87），来自 CNBC World News。其余报道来自 MarketWatch Top。"
+      "text": "金融市场 8 条，最受关注的是《10年期国债收益率重回5%。以下是其在节日前上涨的原因》（热度 94），来自 CNBC World News。其余报道来自 MarketWatch Top。"
     }
   ],
   "paragraphs": [
     "本期共收录 20 条国际新闻，来自 4 个来源。",
     "按领域分布为：地缘冲突 5 条、国际政治 7 条、金融市场 8 条。",
     "地理上看，美国出现最多，共 11 条；8 个国家/地区被提及。",
-    "涉及城市共 4 个，其中 华盛顿 2 条、基辅 1 条、特拉维夫 1 条。",
-    "地缘冲突 5 条，最受关注的是《鲁比奥证实，随着霍尔木兹海峡的袭击持续，美国离解决伊朗战争还很远》（热度 88），来自 CNBC World News。其余报道来自 NPR World。",
-    "国际政治 7 条，最受关注的是《马来西亚国民阵线联盟撤回对总理的支持》（热度 93），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。",
-    "金融市场 8 条，最受关注的是《投资者押注2027年债券将出现反弹。原因如下。》（热度 87），来自 CNBC World News。其余报道来自 MarketWatch Top。"
+    "地缘冲突 5 条，最受关注的是《3人在美国对东太平洋一艘船只的袭击中幸存》（热度 88），来自 NPR World。其余报道来自 CNBC World News。",
+    "国际政治 7 条，最受关注的是《共和党主导的国会着手处理最后几项优先事项。此外，以色列的抗议活动演变为暴力冲突。》（热度 89），来自 NPR Politics。其余报道来自 CNBC World News、NPR World。",
+    "金融市场 8 条，最受关注的是《10年期国债收益率重回5%。以下是其在节日前上涨的原因》（热度 94），来自 CNBC World News。其余报道来自 MarketWatch Top。"
   ]
 }
