@@ -1,26 +1,27 @@
 {
-  "run_at": "2026-12-11T14:02:29+08:00",
+  "run_at": "2026-12-27T01:47:53+08:00",
   "ok_sources": 6,
   "total_sources": 6,
   "raw_count": 100,
-  "dedup_count": 97,
-  "time_filtered_count": 63,
-  "classified_count": 44,
-  "dropped_by_category": 19,
-  "located_count": 34,
-  "city_count": 1,
+  "dedup_count": 98,
+  "time_filtered_count": 38,
+  "classified_count": 21,
+  "dropped_by_category": 17,
+  "located_count": 19,
+  "city_count": 4,
   "with_image": 20,
   "final_count": 20,
   "category_dist": {
-    "geopolitics": 5,
-    "politics": 7,
-    "markets": 8
+    "geopolitics": 6,
+    "politics": 4,
+    "markets": 10
   },
   "source_dist": {
-    "CNBC World News": 11,
-    "NPR Politics": 1,
-    "NPR World": 3,
-    "MarketWatch Top": 5
+    "NPR World": 4,
+    "CNBC World News": 10,
+    "MarketWatch Top": 3,
+    "NPR Politics": 2,
+    "NPR Business": 1
   },
   "translate": {
     "provider": "mymemory",
