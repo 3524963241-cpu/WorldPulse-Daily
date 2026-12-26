@@ -1,9 +1,41 @@
 {
-  "updated_at": "2026-12-25T18:55:05Z",
-  "generated_at": "2026-12-25T18:55:05Z",
+  "updated_at": "2026-12-26T06:30:48Z",
+  "generated_at": "2026-12-26T06:30:48Z",
   "date_beijing": "2026-12-26",
-  "shift": "am",
+  "shift": "pm",
   "news": [
+    {
+      "id": "ebabcee65895",
+      "title": "人工智能对迈阿密的中央银行和瑞银集团发动攻击？某银行对2027年的10大大胆预测",
+      "summary": "Syz Group对2027年的10种市场情景包括央行遭遇网络攻击、瑞银迁至迈阿密以及减肥药导致包装食品需求下降",
+      "category": "markets",
+      "country": "美国",
+      "city": "迈阿密",
+      "lat": 25.76,
+      "lng": -80.19,
+      "locate_basis": "title",
+      "image": "https://image.cnbcfm.com/api/v1/image/103548605-_sites-default-files-images-103548605-GettyImages-536181731-3.jpg?v=1532564139&w=1920&h=1080",
+      "published_at": "2026-12-26T06:00:01Z",
+      "source": "CNBC World News",
+      "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+      "heat": 92
+    },
+    {
+      "id": "cd38f1c2c517",
+      "title": "自Meta数据中心开建以来，路易斯安那州道路上的交通事故增加了3000%",
+      "summary": "自科技公司Meta两年前开始在路易斯安那州北部建造耗资500亿美元的数据中心以来，该地区的周边道路交通事故急剧增加。",
+      "category": "markets",
+      "country": "美国",
+      "city": null,
+      "lat": 38.91,
+      "lng": -77.04,
+      "locate_basis": "source",
+      "image": "https://media.npr.org/include/images/facebook-default-wide-s1400-c85.jpg",
+      "published_at": "2026-12-26T00:01:13Z",
+      "source": "NPR Business",
+      "url": "https://www.npr.org/2026/12/25/nx-s1-6080333/crashes-on-a-louisiana-road-have-grown-by-3-000-since-meta-data-center-construction",
+      "heat": 73
+    },
     {
       "id": "4c726f249d7e",
       "title": "芬兰称本周早些时候击落的物体很可能是俄罗斯巡航导弹",
@@ -18,7 +50,23 @@
       "published_at": "2026-12-25T16:38:12Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/25/finland-says-object-it-shot-down-earlier-this-week-was-likely-a-russian-cruise-missile.html",
-      "heat": 83
+      "heat": 71
+    },
+    {
+      "id": "b5613691af47",
+      "title": "“这让我夜不能寐”：失控的人工智能代理是否会清空我的银行账户和毕生积蓄？",
+      "summary": "美国国家安全局警告称，人工智能自我完善的能力可能会压垮现有的安全防御体系。",
+      "category": "markets",
+      "country": "美国",
+      "city": null,
+      "lat": 38.91,
+      "lng": -77.04,
+      "locate_basis": "source",
+      "image": "https://images.mktw.net/im-88436405",
+      "published_at": "2026-12-25T20:30:00Z",
+      "source": "MarketWatch Top",
+      "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+      "heat": 68
     },
     {
       "id": "550945b02c33",
@@ -34,12 +82,12 @@
       "published_at": "2026-12-25T10:56:42Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/12/25/g-s1-161111/trump-us-china-computing-chips",
-      "heat": 80
+      "heat": 68
     },
     {
       "id": "5316df165f4b",
       "title": "约翰尼·德普的房产组合：从洛杉矶和巴哈马到法国庄园",
-      "summary": "约翰尼·德普是最新一位邀请摄制组进入自己家中拍摄深度纪录片的顶级明星。以下是他的一些房产。",
+      "summary": "约翰尼·德普是最新一位邀请摄制组进入家中拍摄深度纪录片的顶级明星。以下是他的一些房产。",
       "category": "markets",
       "country": "法国",
       "city": null,
@@ -50,12 +98,12 @@
       "published_at": "2026-12-25T10:05:00Z",
       "source": "MarketWatch Top",
       "url": "https://www.marketwatch.com/story/johnny-depps-property-portfolio-from-l-a-and-the-bahamas-to-a-french-estate-21fa2581?mod=mw_rss_topstories",
-      "heat": 75
+      "heat": 63
     },
     {
       "id": "d007c415ec4c",
       "title": "以色列总理艾森科特与民主党高层杰弗里斯、舒默会晤，以期重塑关系",
-      "summary": "美国众议院和参议院的民主党高层周四与以色列新任总理加迪·艾森科特（Gadi Eisenkot）进行了会谈。",
+      "summary": "美国众议院和参议院的民主党高层人士周四与以色列新任总理加迪·艾森科特（Gadi Eisenkot）进行了会谈。",
       "category": "politics",
       "country": "以色列",
       "city": null,
@@ -66,7 +114,7 @@
       "published_at": "2026-12-25T05:49:54Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/25/israeli-pm-eisenkot-speaks-with-top-democrats-jeffries-schumer-to-reset-ties.html",
-      "heat": 75
+      "heat": 63
     },
     {
       "id": "29484bdb313b",
@@ -82,7 +130,7 @@
       "published_at": "2026-12-25T00:22:25Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
-      "heat": 75
+      "heat": 63
     },
     {
       "id": "3db8d5d122aa",
@@ -98,11 +146,11 @@
       "published_at": "2026-12-25T02:26:05Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
-      "heat": 70
+      "heat": 58
     },
     {
       "id": "5f2b2ec1e8c3",
-      "title": "受美国芯片出口管制措施收紧影响市场情绪，中国股市将迎来两个月来最差的一周表现",
+      "title": "受美国芯片出口管制收紧影响市场情绪，中国股市将迎来两个月来最差的一周",
       "summary": "周五，中国蓝筹股下跌，本周有望下跌2%，原因是美国收紧芯片限制的前景抑制了风险偏好。",
       "category": "markets",
       "country": "中国",
@@ -114,7 +162,7 @@
       "published_at": "2026-12-25T05:23:17Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/25/china-stocks-head-for-worst-week-in-two-months-as-tighter-us-chip-curbs-hit-sentiment-.html",
-      "heat": 67
+      "heat": 55
     },
     {
       "id": "0e5f33dd6de8",
@@ -130,12 +178,12 @@
       "published_at": "2026-12-24T21:00:00Z",
       "source": "MarketWatch Top",
       "url": "https://www.marketwatch.com/story/does-the-stock-market-close-early-tomorrow-for-christmas-eve-whats-open-on-christmas-day-cb31faa4?mod=mw_rss_topstories",
-      "heat": 67
+      "heat": 55
     },
     {
       "id": "62b05cd0641b",
       "title": "随着投资者权衡通胀水平和经济状况，国债收益率基本未变。",
-      "summary": "周四，由于投资者权衡通胀水平和经济状况，美国国债收益率基本未变。平安夜当天提前收盘。",
+      "summary": "周四，由于投资者在权衡通胀水平和经济状况，美国国债收益率基本未变。平安夜当天，交易提前结束。",
       "category": "markets",
       "country": "美国",
       "city": null,
@@ -146,28 +194,28 @@
       "published_at": "2026-12-24T18:05:01Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html",
-      "heat": 65
+      "heat": 53
     },
     {
       "id": "fc309d1e2d3f",
-      "title": "俄罗斯和乌克兰相互指责对方违反圣诞停火协议",
-      "summary": "俄罗斯和乌克兰相互指责对方违反为期两天的圣诞节停火协议。这是计划中的三次48小时节日停火的第一次，另两次分别安排在新年和东正教圣诞节。",
+      "title": "俄罗斯发动袭击造成2人死亡，莫斯科和基辅相互指责对方违反圣诞停火协议",
+      "summary": "停火原定于周三至周五（圣诞节）期间实施。计划在新年来临之际和东正教圣诞节期间再实施两次48小时停火。",
       "category": "geopolitics",
       "country": "俄罗斯",
-      "city": null,
-      "lat": 61.52,
-      "lng": 105.31,
+      "city": "莫斯科",
+      "lat": 55.76,
+      "lng": 37.62,
       "locate_basis": "title",
-      "image": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/8640x4860+0+450/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F12%2F87%2F6271b4094a57ab9f840861349890%2Fap26357481254003.jpg",
+      "image": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/8017x4510+0+417/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F25%2Fe4%2F929c7f7b4e76b99f68b612546149%2Fap26359481498546.jpg",
       "published_at": "2026-12-24T14:40:34Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/12/24/nx-s1-6091208/russia-and-ukraine-accuse-each-other-of-violating-christmas-ceasefire",
-      "heat": 59
+      "heat": 47
     },
     {
       "id": "32fc7d70982e",
       "title": "假期出行面临严重混乱。此外，乌克兰和俄罗斯开始临时停火。",
-      "summary": "一场强烈的冬季风暴席卷东海岸，导致数千架次航班延误。此外，在俄罗斯发动致命袭击一天后，乌克兰与俄罗斯之间达成了临时停火协议。",
+      "summary": "一场强烈的冬季风暴袭击美国东海岸，导致数千架次航班延误。此外，在俄罗斯发动致命袭击一天后，乌克兰和俄罗斯达成了临时停火协议。",
       "category": "geopolitics",
       "country": "乌克兰",
       "city": null,
@@ -178,27 +226,11 @@
       "published_at": "2026-12-24T11:30:18Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
-      "heat": 59
-    },
-    {
-      "id": "a4706cb61cce",
-      "title": "SpaceX 将成为人工智能建设的最大贡献者——这些股票可能会从中受益",
-      "summary": "据杰富瑞的分析师称，SpaceX的大手笔支出是再次提振电力股的关键。",
-      "category": "markets",
-      "country": "美国",
-      "city": null,
-      "lat": 38.91,
-      "lng": -77.04,
-      "locate_basis": "source",
-      "image": "https://images.mktw.net/im-99240166",
-      "published_at": "2026-12-24T19:08:00Z",
-      "source": "MarketWatch Top",
-      "url": "https://www.marketwatch.com/story/spacex-stands-to-be-the-biggest-contributor-to-the-ai-buildout-and-these-stocks-could-benefit-1d919c16?mod=mw_rss_topstories",
-      "heat": 57
+      "heat": 47
     },
     {
       "id": "ac417ac2a8b4",
-      "title": "股市在缩短的交易时段收高，为年底的圣诞老人行情（Santa Claus rally）注入希望",
+      "title": "股市在缩短的交易时段收高，为年底的圣诞行情注入希望",
       "summary": "周四，美国股市收高，原因是投资者押注在以季节性“圣诞老人”行情而闻名的几天内，年终反弹行情将持续。",
       "category": "markets",
       "country": "美国",
@@ -210,28 +242,12 @@
       "published_at": "2026-12-24T18:39:51Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
-      "heat": 57
-    },
-    {
-      "id": "0fbdb05ea270",
-      "title": "SK海力士表示将投资100亿美元用于人工智能和半导体",
-      "summary": "SK海力士将于2027年通过一只托管基金投资100亿美元，以寻求其核心芯片业务之外的人工智能和半导体机会。",
-      "category": "markets",
-      "country": "美国",
-      "city": null,
-      "lat": 38.91,
-      "lng": -77.04,
-      "locate_basis": "source",
-      "image": "https://image.cnbcfm.com/api/v1/image/108333296-1783682381828-gettyimages-2278840070-TAIWAN_COMPUTEX.jpeg?v=1783682406&w=1920&h=1080",
-      "published_at": "2026-12-24T10:21:21Z",
-      "source": "CNBC World News",
-      "url": "https://www.cnbc.com/2026/12/24/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors.html",
-      "heat": 57
+      "heat": 45
     },
     {
       "id": "440873416a16",
-      "title": "诺贝尔和平奖得主在持续的战争中谈论乌克兰的圣诞节",
-      "summary": "美国国家公共电台（NPR）的莱拉·法德尔（Leila Fadel）与诺贝尔和平奖得主奥莱克桑德拉·马特维丘克（Oleksandra Matviichuk）探讨了乌克兰人在俄罗斯全面入侵的背景下如何庆祝又一个圣诞节。",
+      "title": "诺贝尔和平奖得主谈及乌克兰在持续战争中的圣诞节",
+      "summary": "美国国家公共电台（NPR）的莱拉·法德尔（Leila Fadel）与诺贝尔和平奖得主奥莱克桑德拉·马特维丘克（Oleksandra Matviichuk）探讨了乌克兰人在俄罗斯全面入侵的背景下如何度过又一个圣诞节。",
       "category": "geopolitics",
       "country": "乌克兰",
       "city": null,
@@ -242,7 +258,7 @@
       "published_at": "2026-12-24T09:46:00Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/12/24/nx-s1-6089999/nobel-peace-prize-laureate-discusses-christmas-in-ukraine-amid-ongoing-war",
-      "heat": 53
+      "heat": 41
     },
     {
       "id": "a39697ea72a0",
@@ -258,11 +274,11 @@
       "published_at": "2026-12-24T14:33:56Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/24/dutch-court-meta-halt-sales-smart-glasses-netherlands.html",
-      "heat": 51
+      "heat": 39
     },
     {
       "id": "db990cb9e309",
-      "title": "巴基斯坦西北部一场葬礼上发生自杀式炸弹袭击，造成27人死亡，约20人受伤",
+      "title": "巴基斯坦西北部一场葬礼发生自杀式炸弹袭击，造成27人死亡，约20人受伤",
       "summary": "官员表示，在巴基斯坦西北部一名当地居民的葬礼上，一名自杀式袭击者在哀悼者中引爆了身上的爆炸背心，这是该国近年来最致命的袭击之一。",
       "category": "geopolitics",
       "country": "巴基斯坦",
@@ -274,11 +290,11 @@
       "published_at": "2026-12-24T11:13:06Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/12/24/g-s1-161031/suicide-bombing-pakistan",
-      "heat": 51
+      "heat": 39
     },
     {
       "id": "10548a73b9cd",
-      "title": "旨在限制向敌对国家销售芯片的立法引起担忧",
+      "title": "旨在遏制向敌对国家销售芯片的立法引起关注",
       "summary": "一项旨在进一步限制向中国和其他受关注国家出口半导体的新的立法一揽子计划遭到了盟友和对手的抵制。",
       "category": "politics",
       "country": "中国",
@@ -290,7 +306,7 @@
       "published_at": "2026-12-24T09:46:32Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/12/24/nx-s1-6088926/legislation-aimed-at-curbing-chip-sales-to-adversaries-draws-concerns",
-      "heat": 46
+      "heat": 34
     },
     {
       "id": "3fc967e61d3f",
@@ -306,23 +322,7 @@
       "published_at": "2026-12-24T09:48:04Z",
       "source": "NPR Politics",
       "url": "https://www.npr.org/2026/12/24/nx-s1-6078525/after-democrats-won-big-in-the-midterms-there-could-be-more-swing-states-in-2028",
-      "heat": 42
-    },
-    {
-      "id": "08ea7ecc2f5d",
-      "title": "美国和中国将贸易休战延长六个月，同时特朗普正在考虑人工智能芯片出口法案",
-      "summary": "美国和中国同意将贸易休战延长至7月10日，与此同时，唐纳德·特朗普总统正在考虑出台立法，以加强对人工智能芯片出口的管制。",
-      "category": "politics",
-      "country": "美国",
-      "city": null,
-      "lat": 37.09,
-      "lng": -95.71,
-      "locate_basis": "title",
-      "image": "https://image.cnbcfm.com/api/v1/image/108577044-1798064069460-108577044-1798062758728-gettyimages-2295806857-AFP_C8UX3MD.jpeg?v=1798064085&w=1920&h=1080",
-      "published_at": "2026-12-23T22:12:49Z",
-      "source": "CNBC World News",
-      "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
-      "heat": 38
+      "heat": 29
     }
   ]
 }
