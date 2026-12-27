@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-26T17:47:53Z",
-  "generated_at": "2026-12-26T17:47:53Z",
+  "updated_at": "2026-12-27T06:21:40Z",
+  "generated_at": "2026-12-27T06:21:40Z",
   "date_beijing": "2026-12-27",
-  "shift": "am",
+  "shift": "pm",
   "news": [
     {
-      "id": "996780c19602",
-      "title": "以色列的炮火在加沙造成至少4人死亡，以及其他中东新闻",
-      "summary": "卫生官员表示，以色列的炮火已在加沙造成至少四人死亡。与此同时，也门的空袭已造成至少六人死亡。黎巴嫩的真主党已在贝鲁特恢复抗议活动。",
-      "category": "geopolitics",
-      "country": "巴勒斯坦",
-      "city": "加沙",
-      "lat": 31.5,
-      "lng": 34.47,
+      "id": "9dbf3fa7f698",
+      "title": "以色列反对新政府的抗议活动演变为暴力，艾森科特警告不要煽动暴力",
+      "summary": "针对加迪·艾森科特总理政府的示威活动中存在强烈的反阿拉伯情绪，因为内塔尼亚胡及其盟友试图将以色列的巴勒斯坦公民描绘成一种威胁。",
+      "category": "politics",
+      "country": "以色列",
+      "city": null,
+      "lat": 31.05,
+      "lng": 34.85,
       "locate_basis": "title",
-      "image": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/6000x3375+0+313/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fde%2F33%2Ff4f9e7fe4f24b9d53570fced2901%2Fap26360445108592.jpg",
-      "published_at": "2026-12-26T17:13:16Z",
+      "image": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5616x3159+0+293/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F83%2F0d%2Fe5d180e34231936c728a20a1bd2e%2Fap26360760612942.jpg",
+      "published_at": "2026-12-27T04:25:20Z",
       "source": "NPR World",
-      "url": "https://www.npr.org/2026/12/26/nx-s1-6092722/israeli-fire-kills-at-least-4-people-in-gaza-and-other-mideast-news",
-      "heat": 91
+      "url": "https://www.npr.org/2026/12/26/nx-s1-6092810/israeli-protest-government-violent-eisenkot-incitement",
+      "heat": 98
     },
     {
       "id": "745a7afd0916",
@@ -31,47 +31,31 @@
       "lng": 30.52,
       "locate_basis": "title",
       "image": "https://image.cnbcfm.com/api/v1/image/108577487-17982832042026-12-26t092117z_1249243844_rc2kfpa1oyfv_rtrmadp_0_ukraine-crisis-attack-kyiv.jpeg?v=1798283247&w=1920&h=1080",
-      "published_at": "2026-12-26T17:42:30Z",
+      "published_at": "2026-12-26T20:05:20Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/26/russia-kyiv-ukraine-christmas-ceasefire-ends.html",
-      "heat": 89
+      "heat": 78
     },
     {
-      "id": "4c3a6dec5441",
-      "title": "现在是买入股票的好时机的 3 个原因——以及内幕人士青睐的 3 只股票",
-      "summary": "公司内部人士表现出异常乐观的态度，这对普通投资者来说是一个好兆头。",
-      "category": "markets",
-      "country": "美国",
-      "city": null,
-      "lat": 38.91,
-      "lng": -77.04,
-      "locate_basis": "source",
-      "image": "https://images.mktw.net/im-73090214",
-      "published_at": "2026-12-26T17:10:00Z",
-      "source": "MarketWatch Top",
-      "url": "https://www.marketwatch.com/story/3-reasons-why-this-is-a-great-time-to-buy-stocks-and-3-stocks-that-insiders-love-e597b053?mod=mw_rss_topstories",
-      "heat": 85
-    },
-    {
-      "id": "9b02f2a2492d",
-      "title": "标普500指数的盈利增长目前主要来自英伟达和美光",
-      "summary": "英伟达和美光有望再推动标普500指数的盈利增长一年。然后，棘手的问题就来了。",
-      "category": "markets",
-      "country": "美国",
-      "city": null,
-      "lat": 38.91,
-      "lng": -77.04,
-      "locate_basis": "source",
-      "image": "https://images.mktw.net/im-54187033",
-      "published_at": "2026-12-26T13:01:00Z",
-      "source": "MarketWatch Top",
-      "url": "https://www.marketwatch.com/story/the-s-p-500s-earnings-growth-runs-through-nvidia-and-micron-for-now-4d483bc0?mod=mw_rss_topstories",
-      "heat": 85
+      "id": "996780c19602",
+      "title": "以色列炮火在加沙造成至少4人死亡，以及其他中东新闻",
+      "summary": "卫生官员表示，以色列的炮火已在加沙造成至少四人死亡。与此同时，也门的空袭已造成至少六人死亡。黎巴嫩真主党已在贝鲁特恢复抗议活动。",
+      "category": "geopolitics",
+      "country": "巴勒斯坦",
+      "city": "加沙",
+      "lat": 31.5,
+      "lng": 34.47,
+      "locate_basis": "title",
+      "image": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/6000x3375+0+313/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fde%2F33%2Ff4f9e7fe4f24b9d53570fced2901%2Fap26360445108592.jpg",
+      "published_at": "2026-12-26T17:13:16Z",
+      "source": "NPR World",
+      "url": "https://www.npr.org/2026/12/26/nx-s1-6092722/israeli-fire-kills-at-least-4-people-in-gaza-and-other-mideast-news",
+      "heat": 78
     },
     {
       "id": "219f7678c64e",
       "title": "随着对袭击的担忧加剧，美国海军军舰在古巴附近被发现",
-      "summary": "美国官员正在权衡可能的军事选项，此时游轮乘客在平安夜于古巴附近海域发现了一艘美国海军舰艇。",
+      "summary": "美国官员正在权衡可能的军事选项，此时邮轮乘客在平安夜于古巴附近海域发现了一艘美国海军舰艇。",
       "category": "geopolitics",
       "country": "美国",
       "city": null,
@@ -79,14 +63,14 @@
       "lng": -95.71,
       "locate_basis": "title",
       "image": "https://image.cnbcfm.com/api/v1/image/108577490-1798303854860-2026-12-26T055813Z_1807321151_RC2BFPACF8Z6_RTRMADP_3_USA-DEFENCE-CUBA_1.JPG?v=1798304303&w=1920&h=1080",
-      "published_at": "2026-12-26T17:15:53Z",
+      "published_at": "2026-12-26T21:04:40Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
-      "heat": 84
+      "heat": 75
     },
     {
       "id": "ebabcee65895",
-      "title": "人工智能对迈阿密的中央银行和瑞银集团发动攻击？某银行对2027年的10大大胆预测",
+      "title": "人工智能对迈阿密的央行和瑞银发起攻击？某银行对2027年的10大大胆预测",
       "summary": "Syz Group对2027年的10种市场情景包括央行遭遇网络攻击、瑞银迁至迈阿密以及减肥药导致包装食品需求下降",
       "category": "markets",
       "country": "美国",
@@ -98,7 +82,23 @@
       "published_at": "2026-12-26T06:00:01Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
-      "heat": 81
+      "heat": 68
+    },
+    {
+      "id": "b5613691af47",
+      "title": "“这让我夜不能寐”：失控的AI代理是否会清空我的银行账户和毕生积蓄？",
+      "summary": "美国国家安全局警告称，人工智能自我完善的能力可能会压垮现有的安全防御体系。",
+      "category": "markets",
+      "country": "美国",
+      "city": null,
+      "lat": 38.91,
+      "lng": -77.04,
+      "locate_basis": "source",
+      "image": "https://images.mktw.net/im-88436405",
+      "published_at": "2026-12-26T18:45:00Z",
+      "source": "MarketWatch Top",
+      "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+      "heat": 66
     },
     {
       "id": "09670392f8ef",
@@ -114,12 +114,12 @@
       "published_at": "2026-12-26T11:32:03Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/12/26/g-s1-161168/boko-haram-attack-kills-dozens-of-chadian-soldiers",
-      "heat": 78
+      "heat": 65
     },
     {
       "id": "8473312d8a4c",
-      "title": "圣诞节停火结束后，俄罗斯用导弹袭击基辅",
-      "summary": "圣诞节停火结束后不久，俄罗斯就向基辅发射了导弹，切断了该市大部分地区的水源供应。",
+      "title": "圣诞节停火结束后，俄罗斯向基辅发射导弹",
+      "summary": "在圣诞节停火结束后不久，俄罗斯对基辅发动导弹袭击，摧毁了该市大部分地区的水源供应。",
       "category": "geopolitics",
       "country": "乌克兰",
       "city": "基辅",
@@ -130,12 +130,12 @@
       "published_at": "2026-12-26T09:09:57Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends",
-      "heat": 75
+      "heat": 62
     },
     {
       "id": "2a643b6bc63a",
       "title": "巴菲特的子女仍掌控着伯克希尔……至少目前是这样",
-      "summary": "沃伦·E·巴菲特的遗产现为伯克希尔·哈撒韦股份的正式所有者，该股份代表了股东表决权的近30%。",
+      "summary": "沃伦·E·巴菲特的遗产现已成为伯克希尔·哈撒韦股份的正式所有者，该股份代表了股东表决权的近30%。",
       "category": "markets",
       "country": "美国",
       "city": null,
@@ -146,12 +146,12 @@
       "published_at": "2026-12-26T13:52:10Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/26/buffetts-children-remain-in-control-at-berkshire-for-now.html",
-      "heat": 71
+      "heat": 58
     },
     {
       "id": "119e76fcbd40",
       "title": "一周政治要闻：国会通过芯片出口法案；佩洛西和麦康奈尔退休",
-      "summary": "第119届国会以一致通过一项芯片出口法案而告终，标志着众议员南希·佩洛西（加利福尼亚州民主党）和参议员米奇·麦康奈尔（肯塔基州共和党）的杰出立法生涯的结束。",
+      "summary": "第119届国会以一致通过一项芯片出口法案而告终，标志着众议员南希·佩洛西（加利福尼亚州民主党）和参议员米奇·麦康奈尔（肯塔基州共和党）杰出的立法生涯的结束。",
       "category": "politics",
       "country": null,
       "city": null,
@@ -162,11 +162,11 @@
       "published_at": "2026-12-26T12:38:18Z",
       "source": "NPR Politics",
       "url": "https://www.npr.org/2026/12/26/nx-s1-6088738/week-in-politics-congress-passes-chips-export-bill-pelosi-and-mcconnell-retire",
-      "heat": 71
+      "heat": 58
     },
     {
       "id": "5e005bd659ee",
-      "title": "2028 年之前，万斯将应对副总统的陷阱",
+      "title": "2028 年之前，万斯将应对副总统陷阱",
       "summary": "很明显，担任特朗普总统的副手绝不会为万斯铺平2028年的道路。",
       "category": "politics",
       "country": null,
@@ -178,7 +178,7 @@
       "published_at": "2026-12-26T10:00:00Z",
       "source": "NPR Politics",
       "url": "https://www.npr.org/2026/12/26/nx-s1-6090358/ahead-of-2028-vance-navigates-the-vp-trap",
-      "heat": 64
+      "heat": 51
     },
     {
       "id": "cd38f1c2c517",
@@ -194,11 +194,11 @@
       "published_at": "2026-12-26T00:01:13Z",
       "source": "NPR Business",
       "url": "https://www.npr.org/2026/12/25/nx-s1-6080333/crashes-on-a-louisiana-road-have-grown-by-3-000-since-meta-data-center-construction",
-      "heat": 61
+      "heat": 48
     },
     {
       "id": "4c726f249d7e",
-      "title": "芬兰表示，本周早些时候被其击落的物体很可能是俄罗斯巡航导弹",
+      "title": "芬兰表示，本周早些时候被其击落的物体很可能是一枚俄罗斯巡航导弹",
       "summary": "芬兰周五表示，两天前在其领空击落的物体很可能是一枚俄罗斯巡航导弹。",
       "category": "geopolitics",
       "country": "芬兰",
@@ -210,28 +210,12 @@
       "published_at": "2026-12-25T16:38:12Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/12/25/finland-says-object-it-shot-down-earlier-this-week-was-likely-a-russian-cruise-missile.html",
-      "heat": 59
-    },
-    {
-      "id": "b5613691af47",
-      "title": "“这让我夜不能寐”：失控的AI代理是否会清空我的银行账户和毕生积蓄？",
-      "summary": "美国国家安全局警告称，人工智能的自我完善能力可能会压垮现有的安全防御体系。",
-      "category": "markets",
-      "country": "美国",
-      "city": null,
-      "lat": 38.91,
-      "lng": -77.04,
-      "locate_basis": "source",
-      "image": "https://images.mktw.net/im-88436405",
-      "published_at": "2026-12-25T20:30:00Z",
-      "source": "MarketWatch Top",
-      "url": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
-      "heat": 56
+      "heat": 46
     },
     {
       "id": "550945b02c33",
       "title": "特朗普表示，他将签署一项法案，限制中国获得美国先进计算机芯片。",
-      "summary": "特朗普总统表示，他将签署一项法案，限制中国获得计算机芯片，但也将根据该法案的授权，行使总统酌处权，决定哪些芯片可以出售。",
+      "summary": "特朗普总统表示，他将签署一项法案，限制中国获得计算机芯片，但也将根据该法案的授权，行使总统酌处权，决定出售哪些芯片。",
       "category": "politics",
       "country": "中国",
       "city": null,
@@ -242,87 +226,7 @@
       "published_at": "2026-12-25T10:56:42Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/12/25/g-s1-161111/trump-us-china-computing-chips",
-      "heat": 56
-    },
-    {
-      "id": "d007c415ec4c",
-      "title": "以色列总理艾森科特与民主党高层杰弗里斯、舒默会晤，以重塑关系",
-      "summary": "美国众议院和参议院的民主党高层人士周四与以色列新任总理加迪·艾森科特（Gadi Eisenkot）进行了会谈。",
-      "category": "politics",
-      "country": "以色列",
-      "city": null,
-      "lat": 31.05,
-      "lng": 34.85,
-      "locate_basis": "title",
-      "image": "https://image.cnbcfm.com/api/v1/image/108576558-1797983358309-gettyimages-2310537194-AFP_E39P4DA.jpeg?v=1797983403&w=1920&h=1080",
-      "published_at": "2026-12-25T05:49:54Z",
-      "source": "CNBC World News",
-      "url": "https://www.cnbc.com/2026/12/25/israeli-pm-eisenkot-speaks-with-top-democrats-jeffries-schumer-to-reset-ties.html",
-      "heat": 52
-    },
-    {
-      "id": "29484bdb313b",
-      "title": "消息人士称，阿联酋“间谍酋长”放弃了特朗普家族拟议成立的加密货币银行49%的股份",
-      "summary": "此次撤资正值民主党人准备调查阿联酋对特朗普的World Liberty Financial的投资以及随后的美国政策决定之际。",
-      "category": "markets",
-      "country": "美国",
-      "city": null,
-      "lat": 37.09,
-      "lng": -95.71,
-      "locate_basis": "summary",
-      "image": "https://image.cnbcfm.com/api/v1/image/108212599-1760553622050-2894ab029389ecfa.jpg?v=1787865132&w=1920&h=1080",
-      "published_at": "2026-12-25T00:22:25Z",
-      "source": "CNBC World News",
-      "url": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
-      "heat": 51
-    },
-    {
-      "id": "3db8d5d122aa",
-      "title": "即使价格下跌，铜矿仍面临3320亿美元的投资缺口",
-      "summary": "12月中旬，铜价创下一年新低。到2050年，需要3320亿美元的新矿山投资来弥补预计的供应缺口。",
-      "category": "markets",
-      "country": "美国",
-      "city": null,
-      "lat": 38.91,
-      "lng": -77.04,
-      "locate_basis": "source",
-      "image": "https://image.cnbcfm.com/api/v1/image/108574547-1797599317873-gettyimages-1047292596-MONGOLIA_OYU_TOLGOI.jpeg?v=1797599342&w=1920&h=1080",
-      "published_at": "2026-12-25T02:26:05Z",
-      "source": "CNBC World News",
-      "url": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
-      "heat": 46
-    },
-    {
-      "id": "5f2b2ec1e8c3",
-      "title": "受美国芯片出口管制措施收紧影响市场情绪，中国股市将迎来两个月来最差的一周表现",
-      "summary": "周五，中国蓝筹股下跌，本周有望下跌2%，原因是美国收紧芯片限制的前景抑制了风险偏好。",
-      "category": "markets",
-      "country": "中国",
-      "city": null,
-      "lat": 35.86,
-      "lng": 104.19,
-      "locate_basis": "title",
-      "image": "https://image.cnbcfm.com/api/v1/image/108316445-1780531868664-gettyimages-2267522618-Stock_Market.jpeg?v=1780531885&w=1920&h=1080",
-      "published_at": "2026-12-25T05:23:17Z",
-      "source": "CNBC World News",
-      "url": "https://www.cnbc.com/2026/12/25/china-stocks-head-for-worst-week-in-two-months-as-tighter-us-chip-curbs-hit-sentiment-.html",
       "heat": 43
-    },
-    {
-      "id": "62b05cd0641b",
-      "title": "随着投资者权衡通胀水平和经济状况，国债收益率基本未变。",
-      "summary": "周四，由于投资者权衡通胀水平和经济状况，国债收益率基本未变。平安夜当天交易提前结束。",
-      "category": "markets",
-      "country": "美国",
-      "city": null,
-      "lat": 38.91,
-      "lng": -77.04,
-      "locate_basis": "source",
-      "image": "https://image.cnbcfm.com/api/v1/image/108575663-1797878587893-gettyimages-2310393675-ANTHROPIC_NASDAQ_100.jpeg?v=1797878709&w=1920&h=1080",
-      "published_at": "2026-12-24T18:05:01Z",
-      "source": "CNBC World News",
-      "url": "https://www.cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html",
-      "heat": 41
     }
   ]
 }
