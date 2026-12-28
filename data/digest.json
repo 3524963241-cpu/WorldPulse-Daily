@@ -1,74 +1,60 @@
 {
-  "date": "2026-12-27",
-  "updated_at": "2026-12-27T06:21:40Z",
-  "total": 14,
+  "date": "2026-12-28",
+  "updated_at": "2026-12-28T07:16:10Z",
+  "total": 20,
   "by_category": {
-    "geopolitics": 6,
-    "politics": 4,
-    "markets": 4
+    "geopolitics": 5,
+    "politics": 7,
+    "markets": 8
   },
   "top3": [
     {
-      "id": "9dbf3fa7f698",
-      "title": "以色列反对新政府的抗议活动演变为暴力，艾森科特警告不要煽动暴力",
-      "heat": 98
+      "id": "645c1c50532b",
+      "title": "日本的巨型银行正在押注数十亿美元于印度的信贷繁荣",
+      "heat": 88
     },
     {
-      "id": "745a7afd0916",
-      "title": "圣诞节首次停火结束后不久，俄罗斯用导弹轰炸基辅",
-      "heat": 78
+      "id": "2ff42141341d",
+      "title": "2026 年最后一个交易周前夕，股指期货下跌：实时更新",
+      "heat": 85
     },
     {
-      "id": "996780c19602",
-      "title": "以色列炮火在加沙造成至少4人死亡，以及其他中东新闻",
-      "heat": 78
+      "id": "5252244f4828",
+      "title": "以色列在击毙真主党军事指挥官后，对黎巴嫩东部发动一波空袭",
+      "heat": 85
     }
   ],
   "geo": {
-    "located": 12,
-    "has_country": 12,
-    "has_city": 4,
+    "located": 20,
+    "has_country": 20,
+    "has_city": 0,
     "countries": 7,
     "top_country": "美国",
-    "cities": [
-      {
-        "city": "基辅",
-        "count": 2
-      },
-      {
-        "city": "加沙",
-        "count": 1
-      },
-      {
-        "city": "迈阿密",
-        "count": 1
-      }
-    ]
+    "cities": []
   },
   "sections": [
     {
       "category": "geopolitics",
-      "count": 6,
-      "text": "地缘冲突 6 条，最受关注的是《圣诞节首次停火结束后不久，俄罗斯用导弹轰炸基辅》（热度 78），来自 CNBC World News。其余报道来自 NPR World。"
+      "count": 5,
+      "text": "地缘冲突 5 条，最受关注的是《以色列在击毙真主党军事指挥官后，对黎巴嫩东部发动一波空袭》（热度 85），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。"
     },
     {
       "category": "politics",
-      "count": 4,
-      "text": "国际政治 4 条，最受关注的是《以色列反对新政府的抗议活动演变为暴力，艾森科特警告不要煽动暴力》（热度 98），来自 NPR World。其余报道来自 NPR Politics。"
+      "count": 7,
+      "text": "国际政治 7 条，最受关注的是《美国展示武力，立法者警告特朗普不要攻击古巴》（热度 82），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。"
     },
     {
       "category": "markets",
-      "count": 4,
-      "text": "金融市场 4 条，最受关注的是《人工智能对迈阿密的央行和瑞银发起攻击？某银行对2027年的10大大胆预测》（热度 68），来自 CNBC World News。其余报道来自 MarketWatch Top、NPR Business。"
+      "count": 8,
+      "text": "金融市场 8 条，最受关注的是《日本的巨型银行正在押注数十亿美元于印度的信贷繁荣》（热度 88），来自 CNBC World News。其余报道来自 MarketWatch Top。"
     }
   ],
   "paragraphs": [
-    "本期共收录 14 条国际新闻，来自 5 个来源。",
-    "按领域分布为：地缘冲突 6 条、国际政治 4 条、金融市场 4 条。",
-    "地理上看，美国出现最多，共 5 条；7 个国家/地区被提及。",
-    "涉及城市共 3 个，其中 基辅 2 条、加沙 1 条、迈阿密 1 条。",
-    "地缘冲突 6 条，最受关注的是《圣诞节首次停火结束后不久，俄罗斯用导弹轰炸基辅》（热度 78），来自 CNBC World News。其余报道来自 NPR World。",
-    "国际政治 4 条，最受关注的是《以色列反对新政府的抗议活动演变为暴力，艾森科特警告不要煽动暴力》（热度 98），来自 NPR World。其余报道来自 NPR Politics。",
-    "金融市场 4 条，最受关注的是《人工智能对迈阿密的央行和瑞银发起攻击？某银行对2027年的10大大胆预测》（热度 68），来自 CNBC World News。其余报道来自 MarketWatch Top、NPR Business。"
+    "本期共收录 20 条国际新闻，来自 4 个来源。",
+    "按领域分布为：地缘冲突 5 条、国际政治 7 条、金融市场 8 条。",
+    "地理上看，美国出现最多，共 8 条；7 个国家/地区被提及。",
+    "地缘冲突 5 条，最受关注的是《以色列在击毙真主党军事指挥官后，对黎巴嫩东部发动一波空袭》（热度 85），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。",
+    "国际政治 7 条，最受关注的是《美国展示武力，立法者警告特朗普不要攻击古巴》（热度 82），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。",
+    "金融市场 8 条，最受关注的是《日本的巨型银行正在押注数十亿美元于印度的信贷繁荣》（热度 88），来自 CNBC World News。其余报道来自 MarketWatch Top。"
   ]
 }
