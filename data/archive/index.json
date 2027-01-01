@@ -1,6 +1,13 @@
 {
   "dates": [
     {
+      "date": "2027-01-02",
+      "count": 20,
+      "generated_at": "2027-01-01T16:09:26Z",
+      "has_digest": true,
+      "has_lens": true
+    },
+    {
       "date": "2027-01-01",
       "count": 20,
       "generated_at": "2027-01-01T10:05:55Z",

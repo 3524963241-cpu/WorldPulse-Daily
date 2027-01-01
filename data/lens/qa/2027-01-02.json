@@ -1,0 +1,68 @@
+{
+  "schema_version": "3.0",
+  "date": "2027-01-02",
+  "generated_at": "2027-01-01T16:14:34Z",
+  "notice": "静态预生成问答，非实时 AI 对话；网关未配置时用于降级展示。",
+  "items": [
+    {
+      "news_id": "4ad020d510fc",
+      "q": "这条摘要的依据是什么？",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 NPR World 原文关键句：But there's growing uncertainty over whether these talks can prevent another…。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
+    },
+    {
+      "news_id": "4ad020d510fc",
+      "q": "原文里有哪些关键数字？",
+      "a": "已抽取的关键数字包括：4、7。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q2"
+        },
+        {
+          "type": "quote",
+          "ref": "q2"
+        }
+      ]
+    },
+    {
+      "news_id": "5cd6e3dd3317",
+      "q": "这条摘要的依据是什么？",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 NPR Politics 原文关键句：President Donald Trump says EPA Administrator Lee Zeldin will also serve as…。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
+    },
+    {
+      "news_id": "5cd6e3dd3317",
+      "q": "原文里有哪些关键数字？",
+      "a": "材料不足以判断：原文摘录中未识别到明确数字。",
+      "citations": []
+    },
+    {
+      "news_id": "6f39698e5858",
+      "q": "这条摘要的依据是什么？",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 CNBC World News 原文关键句：Cuba and Nicaragua are relying heavily on China to develop uncrewed drone…。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
+    },
+    {
+      "news_id": "6f39698e5858",
+      "q": "原文里有哪些关键数字？",
+      "a": "材料不足以判断：原文摘录中未识别到明确数字。",
+      "citations": []
+    }
+  ]
+}

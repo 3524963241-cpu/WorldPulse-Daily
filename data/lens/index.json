@@ -2,6 +2,12 @@
   "schema_version": "3.0",
   "periods": [
     {
+      "date": "2027-01-02",
+      "articles": 17,
+      "with_lens": 17,
+      "generated_at": "2027-01-01T16:14:34Z"
+    },
+    {
       "date": "2027-01-01",
       "articles": 17,
       "with_lens": 17,
@@ -14,5 +20,5 @@
       "generated_at": "2027-01-01T09:48:48Z"
     }
   ],
-  "generated_at": "2027-01-01T10:10:06Z"
+  "generated_at": "2027-01-01T16:14:34Z"
 }
