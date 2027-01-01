@@ -1,0 +1,6 @@
+verify_lens.py exit=0
+PASS：17 篇结构与指标复算差异为 0，无 PII 字段命中
+
+scan_gate.py exit=0
+PASS：密钥扫描 0 命中、评论 PII 0 命中、unsupported_rate=0.0 ≤ 0.05
+

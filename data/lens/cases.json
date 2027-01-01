@@ -1,7 +1,84 @@
 {
   "schema_version": "3.0",
   "generated_at": "2027-01-01T09:03:59Z",
-  "cases": [],
+  "cases": [
+    {
+      "case_id": "M-20270101-01",
+      "scope": "own",
+      "platform": "NPR Business",
+      "signals": {
+        "summary": "In a proclamation issued on New Year's Eve, President Trump said the U.S. At the",
+        "raw_a": "In a proclamation issued on New Year's Eve, President Trump said the U.S.",
+        "raw_b": ""
+      },
+      "conflict_type": "M",
+      "evidence": {
+        "quotes": [
+          "In a proclamation issued on New Year's Eve, President Trump said the U.S."
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://www.npr.org/2026/12/31/nx-s1-6069851/us-canada-auto-tariffs-35-percent"
+    },
+    {
+      "case_id": "P-20270101-02",
+      "scope": "own",
+      "platform": "CNBC World News",
+      "signals": {
+        "summary": "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌[q1]。纳斯达克综合指数下跌了0.96%，报收于24,493.17点[q2]。标普500指数全年上",
+        "raw_a": "with Wall Street wrapping up a winning 2026 despite posting a four-day losing…",
+        "raw_b": "评论总体态度偏向对市场波动表示担忧，主要分歧在于对波动原因和频率的看法。部分评论认为当前波动是正常现象，而另一些则担忧其背后可能存在更深层次的问题。"
+      },
+      "conflict_type": "P",
+      "evidence": {
+        "quotes": [
+          "with Wall Street wrapping up a winning 2026 despite posting a four-day losing…"
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html"
+    },
+    {
+      "case_id": "M-20270101-03",
+      "scope": "own",
+      "platform": "CNBC World News",
+      "signals": {
+        "summary": "Putin's ugly war on Ukraine enters its fifth year on February 24th. If you're re",
+        "raw_a": "Putin's ugly war on Ukraine enters its fifth year on February 24th.",
+        "raw_b": ""
+      },
+      "conflict_type": "M",
+      "evidence": {
+        "quotes": [
+          "Putin's ugly war on Ukraine enters its fifth year on February 24th."
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://www.cnbc.com/2026/12/31/energy-investing-outlook-for-2027-four-themes-to-watch.html"
+    },
+    {
+      "case_id": "P-20270101-04",
+      "scope": "own",
+      "platform": "CNBC World News",
+      "signals": {
+        "summary": "西德克萨斯中质原油期货上涨5.9%，收于每桶80.87美元[q1]。油价从2026年的高点大幅回落，当时布伦特和WTI期货都远超每桶100美元[q2][q3]。",
+        "raw_a": "West Texas Intermediate futures gained 5.9% to settle at $80.87 a barrel.",
+        "raw_b": ""
+      },
+      "conflict_type": "P",
+      "evidence": {
+        "quotes": [
+          "West Texas Intermediate futures gained 5.9% to settle at $80.87 a barrel."
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html"
+    }
+  ],
   "_template": {
     "case_id": "P-20261020-01",
     "scope": "own",
