@@ -126,10 +126,15 @@ CATEGORY_KEYWORDS = {
 #   这里解决的是"翻译还没全挂、只是这一个源用完了"时仍然能拿到中文。
 TRANSLATE_PROVIDER = os.environ.get("TRANSLATE_PROVIDER", "mymemory").lower()
 TRANSLATE_API_KEY = os.environ.get("TRANSLATE_API_KEY", "")  # 只从环境变量读，禁止写进代码
-# 备用源按顺序尝试；gtx 是 Google 网页版翻译的公开端点，无需密钥。
-# 不保证长期可用，所以只作为兜底，不设成默认。
+# 智谱免费 Flash 翻译备用源：与 lens 摘要共用同一个 ZHIPU_API_KEY（GitHub Secrets），
+# 密钥只从环境变量读取，绝不写进代码或仓库。MyMemory 免费配额耗尽后自动接管。
+ZHIPU_API_KEY = os.environ.get("ZHIPU_API_KEY", "").strip()
+ZHIPU_TRANSLATE_MODEL = os.environ.get("ZHIPU_TRANSLATE_MODEL", "glm-4-flash-250414")
+ZHIPU_TRANSLATE_BASE = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
+# 备用源按顺序尝试；zhipu 优先（已在 Actions Secrets 配置，国内可直连、免费），
+# gtx 是 Google 网页版翻译的公开端点，无需密钥、仅作最后兜底。
 TRANSLATE_FALLBACKS = [p.strip().lower() for p in
-                       os.environ.get("TRANSLATE_FALLBACKS", "gtx").split(",") if p.strip()]
+                       os.environ.get("TRANSLATE_FALLBACKS", "zhipu,gtx").split(",") if p.strip()]
 
 # 翻译失败比例阈值：标题翻译失败率超过这个值，视为翻译服务整体异常，
 # 本次不覆盖 news.json，保留上一次有效数据（见 B3）
@@ -417,6 +422,23 @@ def _translate_one(text, provider):
             raw = json.loads(fetch_url_with_timeout(url, timeout=15))
             out = "".join(seg[0] for seg in raw[0] if seg and seg[0])
             return (out.strip(), "ok") if out.strip() else ("", "fail")
+        if provider == "zhipu" and ZHIPU_API_KEY:
+            import requests as _requests
+            prompt = ("把下面的英文新闻文本翻译成准确、通顺的简体中文，只输出译文，"
+                      "不要解释、不要加引号、不要改变数字与专有名词。\n\n" + text[:450])
+            payload = {"model": ZHIPU_TRANSLATE_MODEL,
+                       "messages": [{"role": "user", "content": prompt}],
+                       "temperature": 0.1, "max_tokens": 700}
+            resp = _requests.post(
+                ZHIPU_TRANSLATE_BASE, json=payload,
+                headers={"Authorization": f"Bearer {ZHIPU_API_KEY}"}, timeout=20)
+            if resp.status_code == 429:
+                return "", "quota"
+            if resp.status_code != 200:
+                return "", "fail"
+            out = (((resp.json().get("choices") or [{}])[0].get("message") or {})
+                   .get("content") or "").strip()
+            return (out, "ok") if out else ("", "fail")
         if provider == "deepl" and TRANSLATE_API_KEY:
             import urllib.request
             body = json.dumps({"text": [text[:450]],
@@ -434,6 +456,44 @@ def _translate_one(text, provider):
         if "429" in str(e) or "456" in str(e):
             return "", "quota"
     return "", "fail"
+
+
+def _zhipu_batch_translate(texts):
+    """一次请求翻译多条文本，返回 [(译文, 是否成功), ...]。
+
+    失败或返回条数不足时逐条回退原文，不做编造；用于 zhipu 成为生效源后
+    把 20 条标题 / 20 条摘要各压成 1 次模型调用，避免 40 次逐条请求拖慢定时任务。
+    """
+    if not ZHIPU_API_KEY or not texts:
+        return [(t, False) for t in texts]
+    numbered = "\n".join(f"[{i + 1}] {t[:450]}" for i, t in enumerate(texts))
+    prompt = (
+        "把下面编号列表中的每条英文新闻文本分别翻译成准确、通顺的简体中文。"
+        "严格按编号逐行输出，每行格式为「[编号] 译文」，不要解释、不要合并、"
+        "不要改变数字与专有名词。\n\n" + numbered)
+    # 按输入长度估算输出上限，避免 20 条摘要一起翻时因 max_tokens 过小被截断
+    max_tokens = max(800, min(4000, int(sum(len(t) for t in texts) * 1.6)))
+    payload = {"model": ZHIPU_TRANSLATE_MODEL,
+               "messages": [{"role": "user", "content": prompt}],
+               "temperature": 0.1, "max_tokens": max_tokens}
+    try:
+        import requests as _requests
+        resp = _requests.post(
+            ZHIPU_TRANSLATE_BASE, json=payload,
+            headers={"Authorization": f"Bearer {ZHIPU_API_KEY}"}, timeout=30)
+        if resp.status_code != 200:
+            return [(t, False) for t in texts]
+        out = (((resp.json().get("choices") or [{}])[0].get("message") or {})
+               .get("content") or "")
+        parsed = {}
+        for ln in out.splitlines():
+            m = re.match(r"^\[(\d+)\]\s*(.+)$", ln.strip())
+            if m:
+                parsed[int(m.group(1))] = m.group(2).strip()
+        return [(parsed.get(i + 1, ""), bool(parsed.get(i + 1)))
+                for i in range(len(texts))]
+    except Exception:
+        return [(t, False) for t in texts]
 
 
 # 当前生效的翻译源（可能因为配额切到备用源），供日志和 stats 记录
@@ -497,26 +557,41 @@ def step5_translate(items):
     # 主源中途配额用尽切换到备用源后，后面的条目要立刻跟着换源。
     _active_provider.update(name=TRANSLATE_PROVIDER, switched=False)
     ok = fail = 0
-    for it in items:
-        t, ok1 = translate_text(it["title"], _active_provider["name"])
+    title_results = []
+    for idx, it in enumerate(items):
+        prov = _active_provider["name"]
+        # 已切到 zhipu 后，剩余标题合并成 1 次批量请求，避免逐条打模型接口
+        if prov == "zhipu" and ZHIPU_API_KEY:
+            title_results.extend(_zhipu_batch_translate([x["title"] for x in items[idx:]]))
+            break
+        title_results.append(translate_text(it["title"], prov))
+        if prov != "zhipu":
+            time.sleep(0.3)  # 免费接口限速
+    for it, (t, ok1) in zip(items, title_results):
         if ok1:
             it["title_cn"] = t
             ok += 1
         else:
             it["title_cn"] = "[EN] " + it["title"]  # 回退：保留英文原文并打标记
             fail += 1
-        time.sleep(0.3)  # 免费接口限速
-    log("翻译", f"标题：成功 {ok} 条，回退英文 {fail} 条（标记为 [EN]）")
+    log("翻译", f"标题：成功 {ok} 条，回退英文 {fail} 条（标记为 [EN]，生效源 {_active_provider['name']}）")
 
     ok2 = fail2 = 0
-    for it in items:
-        s, good = translate_text(it["summary"], _active_provider["name"])
+    summary_results = []
+    for idx, it in enumerate(items):
+        prov = _active_provider["name"]
+        if prov == "zhipu" and ZHIPU_API_KEY:
+            summary_results.extend(_zhipu_batch_translate([x["summary"] for x in items[idx:]]))
+            break
+        summary_results.append(translate_text(it["summary"], prov))
+        if prov != "zhipu":
+            time.sleep(0.3)
+    for it, (s, good) in zip(items, summary_results):
         it["summary_cn"] = s if good else it["summary"]
         if good:
             ok2 += 1
         else:
             fail2 += 1
-        time.sleep(0.3)
     log("翻译", f"摘要：成功 {ok2} 条，回退英文 {fail2} 条")
 
     total = ok + fail

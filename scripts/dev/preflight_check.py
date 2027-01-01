@@ -19,7 +19,7 @@ from common import load_config  # noqa: E402
 
 B_OWNED = ("scripts/", "data/", ".github/workflows/update.yml", ".github/workflows/deploy-only.yml",
            "gateway/", "api/", "tools/dev/", "tools/gateway-test.html", "tools/review-", "requirements.txt",
-           "docs/lens契约v3.0说明.md", "docs/v3.1-B侧实施与交接报告.md",
+           "docs/lens契约v3.0说明.md", "docs/v3.1-B侧实施与交接报告.md", "docs/B同学操作手册.md", "docs/B侧任务完成报告V3.0.md",
            "docs/论文第5章与附录B侧初稿.md", "docs/论文全文合并稿.md",
            "docs/协作约定与每日同步.md", "docs/五平台外部案例摘录与审核清单.md",
            "docs/摘要出处逐条核验表.md", "docs/网关评测与接口示例.md", "docs/冲突案例库填报模板.md")

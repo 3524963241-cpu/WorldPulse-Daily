@@ -8,9 +8,12 @@
 #
 # 退出码约定（update_news.py）：
 #   0 —— 成功
-#   2 —— 抓取或过滤失败（RSS 全挂、有效新闻过少），保留旧数据
+#   2 —— 抓取或过滤失败（RSS 全挂、有效新闻过少），保留旧数据（真实故障，判失败）
 #   3 —— 翻译失败率超过 30%，判定翻译服务异常，保留旧数据（V3.0 新增）
-#   非零即不发布，线上继续使用上一次成功的内容。
+#   退出码 3 是 B3「主动保护线上中文数据」的受控降级，不是抓取故障：
+#   工作流输出 warning 并跳过后续发布步骤，以 success 结束，避免每次免费翻译
+#   配额耗尽都向用户发送 "All jobs have failed" 失败邮件；其余非零码照常判失败。
+#   任一降级都不发布新数据，线上继续使用上一次成功的内容。
 #
 # 为什么只有一个 job（重要）：
 #   早期版本拆成了「更新新闻」+「发布网站」两个 job，结果发布 job 的 checkout
@@ -79,18 +82,33 @@ jobs:
         run: pip install -r requirements.txt
 
       # ---------- 2. 抓取并更新新闻数据 ----------
-      # 脚本失败会以非零码退出，后续步骤不会执行，线上保持上一次的内容。
+      # 退出码 3（翻译服务异常、B3 已保留旧数据）按受控降级处理：
+      # 输出 warning 并跳过后续步骤，不判失败、不发失败邮件；
+      # 其余非零码（如抓取全挂）照常判失败。
       - name: 运行新闻更新脚本
-        run: python3 scripts/update_news.py
+        id: news
+        run: |
+          set +e
+          python3 scripts/update_news.py
+          code=$?
+          if [ "$code" -eq 3 ]; then
+            echo "::warning::翻译服务异常（退出码 3），B3 保护已保留旧数据，本次不发布新数据"
+            echo "degraded=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          exit "$code"
         env:
           # 翻译服务从仓库 Secrets 读取，不写进代码。未配置密钥时用免费 MyMemory。
           TRANSLATE_PROVIDER: ${{ vars.TRANSLATE_PROVIDER || 'mymemory' }}
           TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
+          # 智谱免费 Flash 作为 MyMemory 配额耗尽后的翻译备用源（与 lens 摘要共用）
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
 
       # ---------- 2.5 lens 批处理与发布门禁（v3.1 方向一改造）----------
       # 在原新闻更新成功后执行，任一门禁失败即中止，线上保留上一期版本。
       # 密钥只在模型调用步骤通过 Secrets 注入，绝不写入 data/ 或前端。
       - name: 运行 lens 批处理（原文摘录 / 评论 / 摘要 / 指标）
+        if: steps.news.outputs.degraded != 'true'
         run: |
           set -e
           DATE=$(python3 -c "import json;print(json.load(open('data/news.json'))['date_beijing'])")
@@ -116,6 +134,7 @@ jobs:
           DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
 
       - name: 发布门禁（复算 / 契约 / 密钥 / PII / 无依据率）
+        if: steps.news.outputs.degraded != 'true'
         run: |
           set -e
           DATE=$(python3 -c "import json;print(json.load(open('data/news.json'))['date_beijing'])")
@@ -150,6 +169,7 @@ jobs:
       # rebase 时以本地为准（-X theirs 在我们的提交上生效），不会把新数据丢掉。
       # 重试 3 次，仍失败则如实报错——说明是权限或仓库设置问题，不该硬撑。
       - name: 提交新的数据文件
+        if: steps.news.outputs.degraded != 'true'
         run: |
           git config user.name  "news-bot"
           git config user.email "actions@github.com"
@@ -213,14 +233,17 @@ jobs:
 
       # ---------- 4. 打包并发布（打包的是本 job 更新后的工作目录）----------
       - name: 配置 Pages
+        if: steps.news.outputs.degraded != 'true'
         uses: actions/configure-pages@v5
 
       - name: 打包静态网站
+        if: steps.news.outputs.degraded != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           # 整个仓库就是静态网站（index.html、css/、js/、data/）
           path: '.'
 
       - name: 部署到 GitHub Pages
+        if: steps.news.outputs.degraded != 'true'
         id: deployment
         uses: actions/deploy-pages@v4
