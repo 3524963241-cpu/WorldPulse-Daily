@@ -4,10 +4,10 @@ period,2027-01-01,key_fact_coverage,0.875,0.8,True,
 period,2027-01-01,unsupported_rate,0.0,0.05,True,
 period,2027-01-01,opinion_gap,0.14,0.3,True,
 period,2027-01-01,stance_support_rate,1.0,1.0,True,
-period,2027-01-01,stability,1.0,0.85,True,S0 确定性抽取为 1.0；S3 未做三次采样时为 null
+period,2027-01-01,stability,0.9531,0.85,True,S0 确定性抽取为 1.0；S3 同输入温度 0.2 三次采样、字符 bigram 余弦两两相似度均值；S3 已采样 7/7，均值 0.8861，目标 ≥ 0.85
 period,2027-01-01,conflict_rate,0.4706,,,
 period,2027-01-01,latency_cost,"{""avg_latency_s"": 1.543, ""avg_cost_cny"": 0.0}","{'max_latency_s': 20, 'max_cost_cny': 0.01}",True,
-period,2027-01-01,review_sample,1.0,1.0,True,"全量逐条核验 17/17=100%；初检 82.4%，3 条按 q1–q3 修订后复核；B 侧按用户授权证据核对，非真人主观评价"
+period,2027-01-01,review_sample,1.0,1.0,True,全量逐条核验 17/17=100%；初检 82.4%，3 条按 q1–q3 修订后复核；B 侧按用户授权证据核对，非真人主观评价
 article,5cd6e3dd3317,polarity_gap,0.0,,,美国环保署署长将担任美国驻联合国代理大使
 article,5cd6e3dd3317,key_fact_coverage,1.0,,,美国环保署署长将担任美国驻联合国代理大使
 article,5cd6e3dd3317,unsupported_rate,0.0,,,美国环保署署长将担任美国驻联合国代理大使

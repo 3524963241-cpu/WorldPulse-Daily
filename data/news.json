@@ -84,7 +84,26 @@
           "latency_ms": 2993
         },
         "review_status": "verified_by_b_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 0.9845,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:24:31Z",
+          "samples": [
+            "NPR 的 A Martinez 与国际危机集团伊朗项目主任 Ali Vaez 进行了对话[q1][q2]。Ali Vaez 探讨了如果特朗普总统决定恢复相关行动可能带来的潜在影响[q2][q3]。",
+            "NPR 的 A Martinez 与国际危机集团伊朗项目主任 Ali Vaez 进行了对话[q1][q2]。Ali Vaez 探讨了如果特朗普总统决定恢复相关行动可能带来的影响[q2][q3]。",
+            "NPR 的 A Martinez 与国际危机集团伊朗项目主任 Ali Vaez 进行了对话[q1][q2]。Ali Vaez 探讨了如果特朗普总统决定恢复相关行动可能带来的潜在影响[q2][q3]。"
+          ],
+          "pairwise": [
+            0.9768,
+            1.0,
+            0.9768
+          ],
+          "valid": 3
+        }
       }
     },
     {
@@ -135,7 +154,26 @@
           "latency_ms": 3308
         },
         "review_status": "revised_after_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 0.5,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:25:08Z",
+          "samples": [
+            "伊朗战争在首次打击后的 10 个月仍在持续[q1]。专家 Scaramucci 曾质疑战争是否会持续五年[q2]。另一位专家表示，虽然可能达成解决方案，但战争不会很快结束[q3]。",
+            "冲突爆发后已过去10个月，但僵局仍将持续很长时间[q1]。有专家预测这场冲突可能持续五年之久[q2]。专家认为，虽然可能会找到解决方案，但这不会很快结束[q3]。",
+            "伊朗战争自首次打击后已持续10个月，显示出冲突的长期性[q1]。专家Scaramucci曾预测战争可能持续五年，表明僵局可能持续很长时间[q2]。另一位专家指出，虽然可能获得解决方案，但战争不会很快结束[q3]。"
+          ],
+          "pairwise": [
+            0.3519,
+            0.6537,
+            0.4945
+          ],
+          "valid": 3
+        }
       }
     },
     {
@@ -202,7 +240,26 @@
           "latency_ms": 3531
         },
         "review_status": "revised_after_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 0.7948,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:25:49Z",
+          "samples": [
+            "加州高等法院驳回了州长关于对所有 548 名死刑犯减刑的请求[q1]。州最高法院在减刑决定上仍然存在 3-2 的分歧[q3]。州长希望对所有在加州死刑名单上的 548 人给予赦免[q1]。",
+            "加州高等法院驳回了州长希望对所有 548 名死刑犯减刑的请求[q1]。州最高法院在减刑决定上仍然存在分歧，以 3-2 的票数未达成一致[q3]。州长希望对所有死刑犯减刑，但法院对此未予批准[q1]。",
+            "加州高等法院驳回了州长希望对所有 548 名死刑犯进行减刑的请求[q1]。州最高法院在减刑决定上仍然存在分歧，以 3-2 的票数未达成一致[q3]。州长希望对所有死刑犯进行减刑，但法院对此未予批准[q1]。"
+          ],
+          "pairwise": [
+            0.7516,
+            0.7049,
+            0.9279
+          ],
+          "valid": 3
+        }
       }
     },
     {
@@ -237,7 +294,26 @@
           "latency_ms": 3861
         },
         "review_status": "verified_by_b_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 1.0,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:26:47Z",
+          "samples": [
+            "加拿大乘用车关税将从原有水平上调至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于此前对加拿大汽车及汽车零部件进口征收的50%[q3]。",
+            "加拿大乘用车关税将从原有水平上调至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于此前对加拿大汽车及汽车零部件进口征收的50%[q3]。",
+            "加拿大乘用车关税将从原有水平上调至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于此前对加拿大汽车及汽车零部件进口征收的50%[q3]。"
+          ],
+          "pairwise": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "valid": 3
+        }
       }
     },
     {
@@ -304,7 +380,26 @@
           "latency_ms": 3570
         },
         "review_status": "verified_by_b_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 1.0,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:27:36Z",
+          "samples": [
+            "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌[q1]。纳斯达克综合指数下跌了0.96%，报收于24,493.17点[q2]。标普500指数全年上涨了6.1%，而纳斯达克指数上涨了5.4%[q3]。",
+            "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌[q1]。纳斯达克综合指数下跌了0.96%，报收于24,493.17点[q2]。标普500指数全年上涨了6.1%，而纳斯达克指数上涨了5.4%[q3]。",
+            "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌[q1]。纳斯达克综合指数下跌了0.96%，报收于24,493.17点[q2]。标普500指数全年上涨了6.1%，而纳斯达克指数上涨了5.4%[q3]。"
+          ],
+          "pairwise": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "valid": 3
+        }
       }
     },
     {
@@ -387,7 +482,26 @@
           "latency_ms": 4728
         },
         "review_status": "revised_after_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 1.0,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:28:03Z",
+          "samples": [
+            "西德克萨斯中质原油期货上涨5.9%，收于每桶80.87美元[q1]。油价从2026年的高点大幅回落，当时布伦特和WTI期货都远超每桶100美元[q2][q3]。此次油价上涨是近五年来的最大年度涨幅[q1]。",
+            "西德克萨斯中质原油期货上涨5.9%，收于每桶80.87美元[q1]。油价从2026年的高点大幅回落，当时布伦特和WTI期货都远超每桶100美元[q2][q3]。此次油价上涨是近五年来的最大年度涨幅[q1]。",
+            "西德克萨斯中质原油期货上涨5.9%，收于每桶80.87美元[q1]。油价从2026年的高点大幅回落，当时布伦特和WTI期货都远超每桶100美元[q2][q3]。此次油价上涨是近五年来的最大年度涨幅[q1]。"
+          ],
+          "pairwise": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "valid": 3
+        }
       }
     },
     {
@@ -454,7 +568,26 @@
           "latency_ms": 4240
         },
         "review_status": "verified_by_b_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 0.9236,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:28:28Z",
+          "samples": [
+            "尽管公众强烈反对该项目，规划委员会仍批准了特朗普的华盛顿高尔夫球场项目[q1]。规划委员会以7-4的投票结果，在初步和最终审批阶段均批准了该提案[q2]。该项目概念提案的推进，经过了3次会议的讨论[q3]。",
+            "尽管公众强烈反对该项目，规划委员会仍批准了特朗普的华盛顿高尔夫球场项目[q1]。规划委员会以7-4的投票结果，在初步和最终审批阶段均批准了该提案[q2]。该项目在三次会议上获得推进，最终概念提案得以通过[q3]。",
+            "尽管公众强烈反对该项目，规划委员会仍批准了特朗普的华盛顿高尔夫球场项目[q1]。规划委员会以7-4的投票结果，在初步和最终审批阶段均批准了该提案[q2]。该项目概念提案的推进经过了3次会议[q3]。"
+          ],
+          "pairwise": [
+            0.8861,
+            0.9859,
+            0.8988
+          ],
+          "valid": 3
+        }
       }
     }
   ]

@@ -109,9 +109,9 @@ def validate_s3(obj: dict, quotes_by_qid: dict) -> tuple[bool, str, str]:
     return True, text, ""
 
 
-def build_s3(article: dict, cfg: dict, title: str = "") -> tuple[dict, str]:
+def build_s3_messages(article: dict, cfg: dict, title: str = "") -> list[dict]:
+    """构造 S3 输入；build_s3 与三次稳定性采样共用，保证同输入口径。"""
     quotes = article.get("source_quotes", [])
-    quotes_by_qid = {q["qid"]: q for q in quotes}
     ctx = "\n".join(f"[{q['qid']}] {q['text']}" for q in quotes)
     sys_prompt = load_prompt("news_summary.v1.md")
     user_prompt = (
@@ -120,10 +120,17 @@ def build_s3(article: dict, cfg: dict, title: str = "") -> tuple[dict, str]:
         f"原文关键句：\n{ctx}\n"
         f"只使用上述关键句，不得引用 [q#] 之外的信息。"
     )
-    messages = [
+    return [
         {"role": "system", "content": sys_prompt},
         {"role": "user", "content": user_prompt},
     ]
+
+
+def build_s3(article: dict, cfg: dict, title: str = "") -> tuple[dict, str]:
+    quotes = article.get("source_quotes", [])
+    quotes_by_qid = {q["qid"]: q for q in quotes}
+    messages = build_s3_messages(article, cfg, title)
+    sys_prompt, user_prompt = messages[0]["content"], messages[1]["content"]
     last_err = ""
     for attempt in range(cfg["summary"]["retry"] + 1):
         t0 = time.time()

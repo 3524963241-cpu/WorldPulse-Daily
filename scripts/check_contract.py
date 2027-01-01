@@ -137,6 +137,28 @@ def main():
         WARN.append(f"digest.json 不可用（{err}），概览模块降级")
     elif not isinstance(dg.get("sections"), list):
         WARN.append("digest.json: sections 非数组，概览降级")
+    else:
+        # v3.1 表 28 扩展（用户默认方案：保留 paragraphs 字符串数组，新增 paragraph_refs）
+        mode = dg.get("mode")
+        if mode not in ("llm", "template", None):
+            FATAL.append(f"digest.json: mode 非法 -> {mode!r}")
+        if mode == "llm":
+            aigc = dg.get("aigc") or {}
+            for k in ("model", "prompt_version", "generated_at"):
+                if not aigc.get(k):
+                    FATAL.append(f"digest.json: mode=llm 时 aigc 缺 {k}")
+        paras = dg.get("paragraphs")
+        refs = dg.get("paragraph_refs")
+        if paras is not None and refs is not None:
+            if not isinstance(paras, list) or not isinstance(refs, list) or len(paras) != len(refs):
+                FATAL.append("digest.json: paragraph_refs 与 paragraphs 长度不一致")
+            elif news:
+                valid_ids = {x["id"] for x in news.get("news", [])}
+                for i, group in enumerate(refs):
+                    if not isinstance(group, list) or any(r not in valid_ids for r in group):
+                        FATAL.append(f"digest.json: paragraph_refs[{i}] 含无效新闻 id")
+        elif mode == "template" and refs is None:
+            WARN.append("digest.json: 缺 paragraph_refs（旧版数据，概览段落不可点击跳转）")
 
     idx, err = load("archive/index.json")
     if err:

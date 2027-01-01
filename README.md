@@ -32,9 +32,11 @@ python3 -m http.server 8099 --bind 127.0.0.1
 | `llm.py` | OpenAI 兼容模型链调用（智谱 → DeepSeek → 阿里云百炼），密钥只从环境变量读取 |
 | `summarize_news.py` | S0 抽取式基线、S1—S3 生成式；S3 输出 `claims[]` 并程序校验 qid 与数字，失败重试一次后降为 S0；写 `summary_meta` 全字段 |
 | `summarize_comments.py` | 情感分布与立场归纳，每条理由须 ≥ 2 条评论或 1 条点赞 ≥ 10 的评论支撑 |
-| `compute_metrics.py` | 计算 8 项一致性指标与 P/M/U/O/X 冲突标签 |
+| `sample_stability.py` | 对 S3 同输入温度 0.2 采样 3 次，按 `similarity.py` 字符 bigram 余弦计算两两相似度均值，写 `stability` 与留痕；失败留空不伪造 |
+| `compute_metrics.py` | 计算 8 项一致性指标与 P/M/U/O/X 冲突标签，并从采样留痕复算稳定性 |
 | `build_lens.py` | 合并当期 `data/lens/<date>.json`、索引、静态问答，并向 `news.json` 注入 S3 摘要 |
-| `verify_lens.py` | 只读复算指标与结构校验，缓存差异非零即失败 |
+| `enrich_digest.py` | 为 `digest.json` 与归档幂等补齐 `mode:"template"` 与 `paragraph_refs` |
+| `verify_lens.py` | 只读复算指标与结构校验（含 S3 稳定性留痕），缓存差异非零即失败 |
 | `scan_gate.py` | 发布门禁：密钥扫描、评论 PII 扫描、`unsupported_rate ≤ 0.05` |
 
 依赖见 `requirements.txt`（`feedparser`、`requests`、`beautifulsoup4`、`lxml`）。本地复现命令：
@@ -50,17 +52,19 @@ python3 scripts/lens/scan_gate.py --lens data/lens/2027-01-01.json
 
 - 核心 `handler.mjs`：请求校验、限流（15/IP/分、200/会话/天）、当前新闻上下文拼装、模型链切换、引用提取、日志脱敏（只记 request_id、模型、token、耗时、状态码）。
 - 入口：`api/news-qa.mjs`（Vercel）、`gateway/news-qa/cloudflare.mjs` 与单文件版 `cloudflare-single.mjs`（Cloudflare Workers）、`scripts/dev/chat_proxy.mjs`（本地开发，读 `.env.local`）。均含 CORS 与 OPTIONS 预检。
-- 当前 `data/lens/config.json` 的 `ai_chat.enabled=false`，前端降级使用 `data/lens/qa/<date>.json` 静态预生成问答；**禁止前端直连模型**。10 题固定评测与脱敏返回示例见 `docs/网关评测与接口示例.md`。
+- 当前 `data/lens/config.json` 的 `ai_chat.enabled=true`，`endpoint` 指向国内可直连单端口服务 `gateway/server.mjs`（复用 `handler.mjs`，密钥仅存服务端环境变量 / `.env.local`）；网关不可用时前端降级使用 `data/lens/qa/<date>.json` 静态预生成问答；**禁止前端直连模型**。10 题固定评测与脱敏返回示例见 `docs/网关评测与接口示例.md`。
 
 ## 3. AI 生成内容标识与第三方来源
 
 - 页面中的 `summary_v2`（S3 证据绑定摘要）与 `opinion_summary`（评论摘要）均为 AI 生成，前端须标注「AI 摘要」徽标与生成时间；`summary_meta` 记录模型、提示词版本、温度、时间与校验结果。
 - 原文关键句与公开评论来自上述公开 RSS 与 Hacker News Algolia 公开 API；仅存短摘录与原文链接，不镜像全文、不保存用户名与可识别信息。
-- 五平台外部案例为人工摘录，不批量采集；案例库见 `data/lens/cases.json`，填报模板见 `docs/冲突案例库填报模板.md`。
+- 五平台外部案例由 B 侧按公开页面与公开报道逐条摘录并复核（非批量采集、不存整页与用户名）；案例库见 `data/lens/cases.json`，清单见 `docs/五平台外部案例摘录与审核清单.md`。
 
 ## 4. 主要文档
 
 - `docs/v3.1-B侧实施与交接报告.md`：B 侧实施与线上验证记录
 - `docs/lens契约v3.0说明.md`：字段契约一页说明
 - `docs/网关评测与接口示例.md`：10 题评测结果与给 A 的接口示例
-- `docs/冲突案例库填报模板.md`：五平台外部案例人工摘录模板
+- `docs/冲突案例库填报模板.md`：五平台外部案例填报模板
+- `docs/协作约定与每日同步.md`：表 33 / 表 35 / 9.6 落地约定与一键预检用法
+- `docs/论文全文合并稿.md`：论文合并稿（第 3/4 章待 A 提供后由 `scripts/dev/merge_thesis.py` 嵌入）

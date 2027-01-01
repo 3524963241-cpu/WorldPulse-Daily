@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""提交前一键预检（B 侧，对应 v3.1 表 35 与 9.6）。
+
+检查项：两期 lens 复算门禁、密钥/PII 扫描、契约校验、地名测试、
+digest 段落引用对齐、问卷残留、敏感文件、改动边界清单。
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import os
+import subprocess
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "scripts", "lens"))
+from common import load_config  # noqa: E402
+
+B_OWNED = ("scripts/", "data/", ".github/workflows/update.yml", ".github/workflows/deploy-only.yml",
+           "gateway/", "api/", "tools/dev/", "tools/gateway-test.html", "tools/review-", "requirements.txt",
+           "docs/lens契约v3.0说明.md", "docs/v3.1-B侧实施与交接报告.md",
+           "docs/论文第5章与附录B侧初稿.md", "docs/论文全文合并稿.md",
+           "docs/协作约定与每日同步.md", "docs/五平台外部案例摘录与审核清单.md",
+           "docs/摘要出处逐条核验表.md", "docs/网关评测与接口示例.md", "docs/冲突案例库填报模板.md")
+
+
+def run(cmd: list[str]) -> tuple[int, str]:
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    return r.returncode, (r.stdout + r.stderr).rstrip()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--boundary", action="store_true", help="打印当前未提交的 B 侧改动清单")
+    args = ap.parse_args()
+
+    checks = []
+    for date, news in (("2027-01-01", "data/news.json"), ("2026-10-20", "data/archive/2026-10-20-pm.json")):
+        lens = f"data/lens/{date}.json"
+        rc, out = run([sys.executable, "scripts/lens/verify_lens.py", "--lens", lens, "--news", news])
+        checks.append((f"verify_lens {date}", rc == 0, out.splitlines()[-1] if out else ""))
+        rc, out = run([sys.executable, "scripts/lens/scan_gate.py", "--lens", lens])
+        checks.append((f"scan_gate {date}", rc == 0, out.splitlines()[-1] if out else ""))
+
+    rc, out = run([sys.executable, "scripts/check_contract.py"])
+    fatal = [l for l in out.splitlines() if "FATAL" in l and "FATAL: 无" not in l]
+    checks.append(("check_contract", not fatal, fatal[0] if fatal else "FATAL 无 ✓"))
+    rc, out = run([sys.executable, "scripts/test_locate.py"])
+    checks.append(("test_locate", rc == 0, out.splitlines()[-1] if out else ""))
+
+    # digest 段落引用对齐
+    bad_digest = []
+    for p in ["data/digest.json"] + sorted(glob.glob("data/archive/*-digest.json")):
+        d = json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
+        paras, refs = d.get("paragraphs"), d.get("paragraph_refs")
+        if d.get("mode") != "template" or not isinstance(paras, list) or not isinstance(refs, list) \
+                or len(paras) != len(refs):
+            bad_digest.append(p)
+    checks.append(("digest mode/paragraph_refs", not bad_digest,
+                   f"{1 + len(glob.glob(os.path.join(ROOT, 'data/archive/*-digest.json')))} 份对齐"
+                   if not bad_digest else f"异常 {len(bad_digest)}: {bad_digest[:3]}"))
+
+    # 问卷取消残留（不误伤"已取消问卷"的说明文字，只查题目/量表/结构文件/样本量旧口径）
+    rc, out = run(["grep", "-rln", "--exclude-dir=__pycache__", "--exclude=*.pyc", "--exclude=preflight_check.py",
+                   "WP7\\|每组不少于 30\\|每组 ≥30\\|知情同意页",
+                   "docs", "data/lens", "scripts", "tools", "api", "gateway", ".github"])
+    gone = not os.path.exists(os.path.join(ROOT, "data", "lens", "survey_schema.json"))
+    checks.append(("问卷结构与旧口径清零", rc != 0 and gone,
+                   "无残留且 survey_schema.json 已删除" if rc != 0 and gone else out.replace("\n", ", ")[:160]))
+
+    # 敏感文件
+    secrets = [p for p in (".env", ".env.local", ".env.production")
+               if os.path.exists(os.path.join(ROOT, p))]
+    rc, out = run(["git", "status", "--porcelain"])
+    staged_secrets = [l for l in out.splitlines() if ".env" in l]
+    checks.append(("密钥文件未入版本库", not staged_secrets,
+                   f"本地存在 {secrets}（已忽略）且未入暂存" if secrets and not staged_secrets else "无"))
+
+    print("提交前预检（B 侧）\n" + "=" * 60)
+    for name, ok, msg in checks:
+        print(f"{'PASS' if ok else 'FAIL'}  {name:<28} {msg}")
+    print("=" * 60)
+
+    if args.boundary:
+        rc, out = run(["git", "-c", "core.quotePath=false", "status", "--porcelain"])
+        lines = [l for l in out.splitlines() if l.strip()]
+        b_lines = [l for l in lines if any(l[3:].startswith(p) for p in B_OWNED)]
+        other = [l for l in lines if l not in b_lines]
+        print(f"改动边界清单：B 侧 {len(b_lines)} 项 / 其他 {len(other)} 项")
+        for l in other:
+            print("  [非 B 侧，合并前请互看]", l)
+
+    failed = [name for name, ok, _ in checks if not ok]
+    print(f"结果：{'全部通过' if not failed else '失败 ' + ', '.join(failed)}")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

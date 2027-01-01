@@ -4,10 +4,10 @@ period,2026-10-20,key_fact_coverage,0.8762,0.8,True,
 period,2026-10-20,unsupported_rate,0.0,0.05,True,
 period,2026-10-20,opinion_gap,,0.3,,
 period,2026-10-20,stance_support_rate,1.0,1.0,True,
-period,2026-10-20,stability,1.0,0.85,True,S0 确定性抽取为 1.0；S3 未做三次采样时为 null
+period,2026-10-20,stability,0.9812,0.85,True,S0 确定性抽取为 1.0；S3 同输入温度 0.2 三次采样、字符 bigram 余弦两两相似度均值；S3 已采样 9/11，均值 0.9687，目标 ≥ 0.85
 period,2026-10-20,conflict_rate,0.5294,,,
 period,2026-10-20,latency_cost,"{""avg_latency_s"": 1.867, ""avg_cost_cny"": 0.0}","{'max_latency_s': 20, 'max_cost_cny': 0.01}",True,
-period,2026-10-20,review_sample,1.0,1.0,True,"全量逐条核验 17/17=100%；初检 82.4%，3 条按 q1–q3 修订后复核；B 侧按用户授权证据核对，非真人主观评价"
+period,2026-10-20,review_sample,1.0,1.0,True,全量逐条核验 17/17=100%；初检 82.4%，3 条按 q1–q3 修订后复核；B 侧按用户授权证据核对，非真人主观评价
 article,143c5ebd451d,polarity_gap,1.0,,,
 article,143c5ebd451d,key_fact_coverage,1.0,,,
 article,143c5ebd451d,unsupported_rate,0.0,,,

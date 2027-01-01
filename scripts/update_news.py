@@ -1037,24 +1037,39 @@ def step9_build_digest(payload, now_bj):
     # —— paragraphs：给前端的"每日综述"段落（A 提的 P2） ——
     # 纯模板拼接，每一句都能回溯到某条数据，不含任何主观判断。
     # 前端如果嫌长可以只取前 N 段；不用这个字段也不影响任何现有功能。
-    paragraphs = [f"本期共收录 {total} 条国际新闻，来自 "
-                  f"{len({n['source'] for n in news})} 个来源。"]
+    # 2027-01-01 契约扩展（v3.1 表 28）：保留 paragraphs 字符串数组不破坏 A 现有渲染，
+    # 新增 mode:"template" 与 paragraph_refs（与 paragraphs 一一对应的新闻 id 数组），
+    # 供前端按段点击跳到对应新闻卡片；mode 为 llm 时才写 aigc 留痕。
+    all_ids = [n["id"] for n in news]
+    paragraphs = []
+    paragraph_refs = []
+
+    def add_paragraph(text, refs):
+        paragraphs.append(text)
+        paragraph_refs.append(sorted(set(refs)))
+
+    add_paragraph(f"本期共收录 {total} 条国际新闻，来自 "
+                  f"{len({n['source'] for n in news})} 个来源。", all_ids)
     cat_sentence = "、".join(f"{CATEGORY_CN[c]} {by_category[c]} 条"
                              for c in ("geopolitics", "politics", "markets")
                              if by_category[c])
     if cat_sentence:
-        paragraphs.append(f"按领域分布为：{cat_sentence}。")
+        add_paragraph(f"按领域分布为：{cat_sentence}。", all_ids)
     if top_country:
-        paragraphs.append(f"地理上看，{top_country}出现最多，共 {counter[top_country]} 条；"
-                          f"{len(set(countries))} 个国家/地区被提及。")
+        add_paragraph(f"地理上看，{top_country}出现最多，共 {counter[top_country]} 条；"
+                      f"{len(set(countries))} 个国家/地区被提及。",
+                      [n["id"] for n in news if n.get("country") == top_country])
     if city_counter:
         top_cities = sorted(city_counter.items(), key=lambda kv: (-kv[1], kv[0]))[:3]
-        paragraphs.append("涉及城市共 {} 个，其中 {}。".format(
+        add_paragraph("涉及城市共 {} 个，其中 {}。".format(
             len(city_counter),
-            "、".join(f"{c} {n} 条" for c, n in top_cities)))
-    for s in sections:
-        if s["text"]:
-            paragraphs.append(s["text"])
+            "、".join(f"{c} {n} 条" for c, n in top_cities)),
+            [n["id"] for n in news if n.get("city")])
+    for cat in ("geopolitics", "politics", "markets"):
+        cat_news = [n["id"] for n in news if n["category"] == cat]
+        s = next((x for x in sections if x["category"] == cat), None)
+        if s and s["text"]:
+            add_paragraph(s["text"], cat_news)
 
     return {
         "date": now_bj.strftime("%Y-%m-%d"),
@@ -1064,7 +1079,9 @@ def step9_build_digest(payload, now_bj):
         "top3": top3,
         "geo": geo,
         "sections": sections,
+        "mode": "template",
         "paragraphs": paragraphs,
+        "paragraph_refs": paragraph_refs,
     }
 
 

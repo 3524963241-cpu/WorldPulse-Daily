@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import load_config  # noqa: E402
 from compute_metrics import compute_article_metrics, compute_period_metrics  # noqa: E402
+from similarity import METHOD, pairwise_similarities, stability_score  # noqa: E402
 
 META_REQUIRED = [
     "mode", "mode_effective", "model", "prompt_version", "temperature", "max_tokens",
@@ -80,6 +81,29 @@ def main():
                     errors.append(f"{nid}: stance 支撑不足 {s.get('label')}")
             if op.get("validation", {}).get("supported_ratio") != 1.0:
                 errors.append(f"{nid}: opinion_summary.supported_ratio 不是 1.00")
+        # S3 三次采样留痕复算（与 sample_stability.py / compute_metrics.py 同口径）
+        ss = meta.get("stability_samples")
+        if meta.get("mode_effective") == "S3" and ss:
+            if ss.get("method") != METHOD:
+                errors.append(f"{nid}: stability_samples.method 不是 {METHOD}")
+            if ss.get("temperature") != cfg["summary"]["temperature"]:
+                errors.append(f"{nid}: stability_samples.temperature 与配置不一致")
+            samples = ss.get("samples") or []
+            valid = ss.get("valid")
+            if valid == 0:
+                # 三次采样未全部通过 S3 校验：如实留空 stability，门禁核对留痕自洽
+                if samples or meta.get("stability") is not None or not ss.get("errors"):
+                    errors.append(f"{nid}: 采样失败留痕不自洽（须 samples 空、stability=null、errors 非空）")
+            elif len(samples) != 3 or valid != 3:
+                errors.append(f"{nid}: stability_samples 不是有效 3 份")
+            else:
+                pw = pairwise_similarities(samples)
+                recomputed = stability_score(pw)
+                if ss.get("pairwise") != pw:
+                    errors.append(f"{nid}: stability_samples.pairwise 复算差异 cached={ss.get('pairwise')} recomputed={pw}")
+                cached = meta.get("stability")
+                if cached is None or abs(float(cached) - recomputed) > 1e-4:
+                    errors.append(f"{nid}: stability 复算差异 cached={cached} recomputed={recomputed}")
 
     # 指标复算
     for a in articles:
@@ -98,7 +122,7 @@ def main():
     period = compute_period_metrics(articles, cfg)
     cached_period = lens.get("metrics") or {}
     for key in ("polarity_gap", "key_fact_coverage", "unsupported_rate",
-                "opinion_gap", "stance_support_rate", "conflict_rate"):
+                "opinion_gap", "stance_support_rate", "stability", "conflict_rate"):
         cv = (cached_period.get(key) or {}).get("value")
         rv = period[key]["value"]
         if cv is None and rv is None:

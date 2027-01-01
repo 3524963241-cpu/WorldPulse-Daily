@@ -106,6 +106,10 @@ jobs:
             --summaries "data/lens/.raw/$DATE-summaries.json" \
             --opinions "data/lens/.raw/$DATE-opinions.json" \
             --news data/news.json --out "data/lens/$DATE.json" --update-news
+          # S3 稳定性三次采样（温度固定 0.2，同输入 3 次；best-effort，失败不阻塞发布）
+          python3 scripts/lens/sample_stability.py --lens "data/lens/$DATE.json" --news data/news.json \
+            || echo "S3 稳定性采样失败，stability 保留 null 并继续发布门禁"
+          python3 scripts/lens/compute_metrics.py --lens "data/lens/$DATE.json" --out "data/lens/$DATE.json" >/dev/null
         env:
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}

@@ -15,6 +15,7 @@ from common import (  # noqa: E402
 )
 from summarize_news import CITE_RE, NUM_RE, numeric_supported  # noqa: E402
 from summarize_comments import support_ok  # noqa: E402
+from similarity import METHOD, pairwise_similarities, stability_score  # noqa: E402
 
 
 def median_or_none(values: list[float]) -> float | None:
@@ -82,11 +83,17 @@ def compute_article_metrics(article: dict, cfg: dict) -> dict:
     supported = sum(1 for s in stances if support_ok(s.get("support_cids") or [], by_cid))
     stance_support_rate = round(supported / max(len(stances), 1), 4) if stances else 1.0
 
-    # 6. stability（确定性规则=S0 为 1.0；LLM 未做 3 次采样时为 None）
+    # 6. stability（S0 确定性抽取=1.0；S3 按三次采样两两相似度均值复算）
     if mode_effective == "S0":
         stability = 1.0
     else:
-        stability = (article.get("summary_meta") or {}).get("stability")
+        meta = article.get("summary_meta") or {}
+        ss = meta.get("stability_samples") or {}
+        samples = ss.get("samples") or []
+        if len(samples) == 3 and ss.get("method") == METHOD:
+            stability = stability_score(pairwise_similarities(samples))
+        else:
+            stability = meta.get("stability")
 
     flags = []
     if polarity_gap > th["polarity_gap"]:
@@ -172,7 +179,14 @@ def compute_period_metrics(articles: list[dict], cfg: dict, prior_review: dict |
         "stability": {
             "value": stability, "target": th["stability"],
             "pass": None if stability is None else stability >= th["stability"],
-            "note": "S0 确定性抽取为 1.0；S3 未做三次采样时为 null",
+            "note": ("S0 确定性抽取为 1.0；S3 按同输入温度 0.2 三次采样、"
+                     "字符 bigram 余弦两两相似度均值复算（char_bigram_cosine_v1），目标 ≥ 0.85；"
+                     "未采样时为 null"),
+            "s3_sampled": sum(1 for a in articles
+                              if (a.get("summary_meta") or {}).get("mode_effective") == "S3"
+                              and len(((a.get("summary_meta") or {}).get("stability_samples") or {}).get("samples") or []) == 3),
+            "s3_total": sum(1 for a in articles
+                            if (a.get("summary_meta") or {}).get("mode_effective") == "S3"),
         },
         "conflict_rate": {
             "value": conflict_rate, "target": None, "pass": None,
@@ -187,7 +201,7 @@ def compute_period_metrics(articles: list[dict], cfg: dict, prior_review: dict |
             "ratio": th["review_sample_ratio"],
             "reviewed": 0,
             "agreement": None,
-            "note": "待人工抽检 20% 后填写一致率，未抽检不虚报",
+            "note": "未核验不虚报；按全量出处逐条核验口径回填",
         }),
     }
 

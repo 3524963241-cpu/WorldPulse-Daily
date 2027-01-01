@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "date": "2026-10-20",
-  "generated_at": "2027-01-01T15:05:10Z",
+  "generated_at": "2027-01-01T15:37:52Z",
   "config_hash": "ab21a075fe2e",
   "metrics": {
     "polarity_gap": {
@@ -40,10 +40,12 @@
       "stances_total": 3
     },
     "stability": {
-      "value": 1.0,
+      "value": 0.9812,
       "target": 0.85,
       "pass": true,
-      "note": "S0 确定性抽取为 1.0；S3 未做三次采样时为 null"
+      "note": "S0 确定性抽取为 1.0；S3 按同输入温度 0.2 三次采样、字符 bigram 余弦两两相似度均值复算（char_bigram_cosine_v1），目标 ≥ 0.85；未采样时为 null",
+      "s3_sampled": 9,
+      "s3_total": 11
     },
     "conflict_rate": {
       "value": 0.5294,
@@ -186,7 +188,26 @@
           "latency_ms": 3130
         },
         "review_status": "verified_by_b_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 0.9254,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:28:56Z",
+          "samples": [
+            "周二，10年期国债收益率有所下降，投资者正在消化更多信息[q1]。基准收益率下降超过2个基点，报5.115%[q2]。同时，30年期国债债券收益率下降超过4个基点至5.426%[q3]。",
+            "周二，10年期国债收益率下跌，投资者消化了更多信息[q1]。基准收益率下降超过2个基点，报5.115%[q2]。同时，30年期国债债券收益率下跌超过4个基点至5.426%[q3]。",
+            "周二，10年期国债收益率下跌，投资者消化了更多信息[q1]。基准收益率下降超过2个基点，报5.115%[q2]。同时，30年期国债债券收益率下跌超过4个基点至5.426%[q3]。"
+          ],
+          "pairwise": [
+            0.8881,
+            0.8881,
+            1.0
+          ],
+          "valid": 3
+        }
       },
       "summary_metrics": {
         "polarity_gap": 1.0,
@@ -381,7 +402,26 @@
           "latency_ms": 2993
         },
         "review_status": "verified_by_b_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 0.9863,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:29:23Z",
+          "samples": [
+            "通用汽车缩减了2026年的盈利预期并提高了自由现金流...[q1]。这家底特律汽车制造商还宣布了一项新的多年股票回购计划，金额为20亿美元...[q2]。由于公司前景不明朗，通用汽车股价在周二交易中下跌了近7%...[q3]。",
+            "通用汽车缩小了2026年的盈利预期并提高了自由现金流...[q1]。这家底特律汽车制造商还宣布了一项新的多年股票回购计划，金额为20亿美元...[q2]。由于公司前景不明朗，通用汽车股价在周二交易中下跌了近7%...[q3]。",
+            "通用汽车缩减了2026年的盈利预期并提高了自由现金流...[q1]。这家底特律汽车制造商还宣布了一项新的多年股票回购计划，金额为20亿美元...[q2]。由于公司前景不明朗，通用汽车股价在周二交易中下跌了近7%...[q3]。"
+          ],
+          "pairwise": [
+            0.9794,
+            1.0,
+            0.9794
+          ],
+          "valid": 3
+        }
       },
       "summary_metrics": {
         "polarity_gap": 0.333,
@@ -607,7 +647,26 @@
           "latency_ms": 3188
         },
         "review_status": "revised_after_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 0.9781,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:34:31Z",
+          "samples": [
+            "CNBC 对 SpaceX 2026 年第三季度财报进行了直播报道[q1]。SpaceX 股票在周二盘后交易中上涨了约 8%[q2]。SpaceX 在一份声明中称，其录得了 2.8 亿美元的营业利润[q3]。",
+            "CNBC 对 SpaceX 2026 年第三季度财报进行了直播报道[q1]。SpaceX 的股价在周二盘后交易中上涨了约 8%[q2]。SpaceX 在一份声明中称，其录得了 2.8 亿美元的营业利润[q3]。",
+            "CNBC 对 SpaceX 2026 年第三季度财报进行了直播报道[q1]。SpaceX 股票在周二盘后交易中上涨了约 8%[q2]。SpaceX 在一份声明中称，其录得了 2.8 亿美元的营业利润[q3]。"
+          ],
+          "pairwise": [
+            0.9671,
+            1.0,
+            0.9671
+          ],
+          "valid": 3
+        }
       },
       "summary_metrics": {
         "polarity_gap": 0.0,
@@ -993,7 +1052,26 @@
           "latency_ms": 2448
         },
         "review_status": "verified_by_b_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 0.9286,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:30:29Z",
+          "samples": [
+            "韩国人工智能服务公司 Elice Group 的股票在首次公开募股后大幅下跌了 30%.[q1]。Elice 的首次公开募股表明，人工智能基础设施贸易已经从‘不惜一切代价建设’的时期过渡到‘风险溢价’时期[q2]。该地区未来的新上市企业可能会以这种风险溢价进行定价[q3]。",
+            "韩国人工智能服务公司 Elice Group 的股票在首次公开募股后大幅下跌了 30%.[q1]。Elice 的首次公开募股表明，人工智能基础设施贸易已经从‘不惜一切代价建设’的时期过渡到‘谨慎投资’的新阶段[q2]。该地区未来的新上市企业可能会在风险溢价的基础上定价[q3]。",
+            "韩国人工智能服务公司 Elice Group 的股票在首次公开募股后大幅下跌了 30%.[q1]。Elice 的首次公开募股表明，人工智能基础设施贸易已经从‘不惜一切代价建设’的时期过渡到‘风险溢价’时期[q2]。该地区未来的新上市企业可能会以这种风险溢价进行定价[q3]。"
+          ],
+          "pairwise": [
+            0.8929,
+            1.0,
+            0.8929
+          ],
+          "valid": 3
+        }
       },
       "summary_metrics": {
         "polarity_gap": 1.0,
@@ -1132,7 +1210,26 @@
           "latency_ms": 2305
         },
         "review_status": "verified_by_b_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 0.9845,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:30:51Z",
+          "samples": [
+            "花旗银行现在预计将提前加息 50 个基点至 6.25%[q1]。MSCI 周五表示正在考虑将印度尼西亚从…调入‘独立’板块[q2]。当局宣布采取措施后，该指数周二回升约 3%[q3]。",
+            "花旗银行现在预计将提前加息 50 个基点至 6.25%[q1]。MSCI 周五表示正在考虑将印度尼西亚从…调入‘独立’板块[q2]。在当局宣布采取措施后，该指数周二回升约 3%[q3]。",
+            "花旗银行现在预计将提前加息 50 个基点至 6.25%[q1]。MSCI 周五表示正在考虑将印度尼西亚从…调入‘独立’板块[q2]。在当局宣布采取措施后，该指数周二回升约 3%[q3]。"
+          ],
+          "pairwise": [
+            0.9768,
+            0.9768,
+            1.0
+          ],
+          "valid": 3
+        }
       },
       "summary_metrics": {
         "polarity_gap": 0.0,
@@ -1239,7 +1336,19 @@
           "latency_ms": 2230
         },
         "review_status": "verified_by_b_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": null,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "sampled_at": "2027-01-01T15:37:34Z",
+          "valid": 0,
+          "errors": [
+            "sample2:summary_v2 长度 74 不在 80—160 字范围",
+            "sample2:summary_v2 长度 77 不在 80—160 字范围",
+            "sample2:summary_v2 长度 78 不在 80—160 字范围"
+          ]
+        }
       },
       "summary_metrics": {
         "polarity_gap": 0.0,
@@ -1376,7 +1485,26 @@
           "latency_ms": 3013
         },
         "review_status": "verified_by_b_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 0.9921,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:32:03Z",
+          "samples": [
+            "也门亲伊朗的胡塞武装于周一表示，他们发起了多次攻击[q1]。布伦特原油期货上涨至每桶111.05美元，为5月以来的最高点[q2]。截至格林尼治标准时间0810分，原油价格为每桶110.80美元，上涨了1.25美元或1.1%[q3]。",
+            "也门亲伊朗的胡塞武装于周一表示，他们发起了多次攻击[q1]。布伦特原油期货上涨至每桶111.05美元，为5月以来的最高点[q2]。截至格林尼治标准时间0810分，原油价格为每桶110.80美元，上涨了1.25美元或1.1%[q3]。",
+            "也门亲伊朗胡塞武装于周一表示，他们发起了多次攻击[q1]。布伦特原油期货上涨至每桶111.05美元，为5月以来的最高点[q2]。截至格林尼治标准时间0810分，原油价格为每桶110.80美元，上涨了1.25美元或1.1%[q3]。"
+          ],
+          "pairwise": [
+            1.0,
+            0.9882,
+            0.9882
+          ],
+          "valid": 3
+        }
       },
       "summary_metrics": {
         "polarity_gap": 1.0,
@@ -1576,7 +1704,26 @@
           "latency_ms": 3135
         },
         "review_status": "verified_by_b_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 0.961,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:32:24Z",
+          "samples": [
+            "他在非常早的时候就已经起床并与我们交谈了[q1]。他在2018年与普京举行的一次非常著名的峰会上被质问，那是他第一次参加[q2]。在类似的情况下，我无法想到在过去100年里有过这样的时刻[q3]。",
+            "他在非常早的时候就已经起床并与我们交谈了[q1]。他在2018年与普京举行的一次非常著名的峰会上被质问[q2]。在类似的情况下，我无法想到在过去100年里有过这样的时刻[q3]。",
+            "他在非常早的时候就已经起床并与我们交谈了[q1]。他在2018年与普京举行的一次非常著名的峰会上被质问[q2]。在类似的情况下，我无法想到在过去100年里有过这样的时刻[q3]。"
+          ],
+          "pairwise": [
+            0.9415,
+            0.9415,
+            1.0
+          ],
+          "valid": 3
+        }
       },
       "summary_metrics": {
         "polarity_gap": 0.0,
@@ -1810,7 +1957,26 @@
           "latency_ms": 2969
         },
         "review_status": "verified_by_b_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 0.9625,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:32:44Z",
+          "samples": [
+            "2015年启动的一项国内军事行动是针对恐怖主义的[q1]。总理塞巴斯蒂安·勒科努表示当局计划动员更多力量[q2]。勒科努还表示，在情况需要的地方将实施新的宵禁[q3]。",
+            "2015年启动的一项国内军事行动是针对恐怖主义的[q1]。总理塞巴斯蒂安·勒科努表示当局计划动员更多力量[q2]。勒科努还表示，在情况需要的地方将实施新的宵禁[q3]。",
+            "2015年启动的一项国内军事行动是针对恐怖主义的[q1]。总理塞巴斯蒂安·勒科努表示当局计划动员部队[q2]。勒科努还表示，在情况需要的地方将实施新的宵禁[q3]。"
+          ],
+          "pairwise": [
+            1.0,
+            0.9438,
+            0.9438
+          ],
+          "valid": 3
+        }
       },
       "summary_metrics": {
         "polarity_gap": 0.0,
@@ -1922,7 +2088,26 @@
           "latency_ms": 2935
         },
         "review_status": "revised_after_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": 1.0,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-01T15:33:04Z",
+          "samples": [
+            "76% 的阿尔伯塔省居民支持保留立场，而 24% 的人支持分离[q1]。阿尔伯塔省居民做出了明确的选择[q2]。加拿大是一个比其各部分总和更伟大的国家[q3]。",
+            "76% 的阿尔伯塔省居民支持保留立场，而 24% 的人支持分离[q1]。阿尔伯塔省居民做出了明确的选择[q2]。加拿大是一个比其各部分总和更伟大的国家[q3]。",
+            "76% 的阿尔伯塔省居民支持保留立场，而 24% 的人支持分离[q1]。阿尔伯塔省居民做出了明确的选择[q2]。加拿大是一个比其各部分总和更伟大的国家[q3]。"
+          ],
+          "pairwise": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "valid": 3
+        }
       },
       "summary_metrics": {
         "polarity_gap": 0.0,
@@ -2021,7 +2206,19 @@
           "latency_ms": 3385
         },
         "review_status": "revised_after_review",
-        "config_hash": "ab21a075fe2e"
+        "config_hash": "ab21a075fe2e",
+        "stability": null,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "sampled_at": "2027-01-01T15:37:47Z",
+          "valid": 0,
+          "errors": [
+            "sample1:summary_v2 长度 64 不在 80—160 字范围",
+            "sample1:summary_v2 长度 61 不在 80—160 字范围",
+            "sample1:summary_v2 长度 64 不在 80—160 字范围"
+          ]
+        }
       },
       "summary_metrics": {
         "polarity_gap": 0.0,
