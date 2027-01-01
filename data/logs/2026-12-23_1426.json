@@ -1,0 +1,38 @@
+{
+  "run_at": "2026-12-23T14:26:23+08:00",
+  "ok_sources": 6,
+  "total_sources": 6,
+  "raw_count": 100,
+  "dedup_count": 97,
+  "time_filtered_count": 60,
+  "classified_count": 44,
+  "dropped_by_category": 16,
+  "located_count": 36,
+  "city_count": 3,
+  "with_image": 20,
+  "final_count": 20,
+  "category_dist": {
+    "geopolitics": 5,
+    "politics": 7,
+    "markets": 8
+  },
+  "source_dist": {
+    "NPR World": 5,
+    "CNBC World News": 12,
+    "MarketWatch Top": 1,
+    "NPR Politics": 2
+  },
+  "translate": {
+    "provider": "mymemory",
+    "provider_final": "mymemory",
+    "switched": false,
+    "title_ok": 20,
+    "title_fail": 0,
+    "summary_ok": 20,
+    "summary_fail": 0,
+    "fail_ratio": 0.0,
+    "skipped": false
+  },
+  "status": "success",
+  "message": "本次更新完成"
+}

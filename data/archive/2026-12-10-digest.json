@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-10",
+  "updated_at": "2026-12-10T14:47:10Z",
+  "total": 20,
+  "by_category": {
+    "geopolitics": 4,
+    "politics": 7,
+    "markets": 9
+  },
+  "top3": [
+    {
+      "id": "2158e74a3a1b",
+      "title": "共和党领导人在政府经费筹措问题上存在分歧。此外，以色列将宣誓成立新政府。",
+      "heat": 97
+    },
+    {
+      "id": "751f442d7835",
+      "title": "关于以色列新政府的须知事项",
+      "heat": 95
+    },
+    {
+      "id": "4f4de3e2a89c",
+      "title": "普京在年底新闻发布会上吹嘘俄罗斯在乌克兰的地位及其核武库",
+      "heat": 94
+    }
+  ],
+  "geo": {
+    "located": 17,
+    "has_country": 17,
+    "has_city": 0,
+    "countries": 6,
+    "top_country": "美国",
+    "cities": []
+  },
+  "sections": [
+    {
+      "category": "geopolitics",
+      "count": 4,
+      "text": "地缘冲突 4 条，最受关注的是《普京在年底新闻发布会上吹嘘俄罗斯在乌克兰的地位及其核武库》（热度 94），来自 NPR World。其余报道来自 CNBC World News。"
+    },
+    {
+      "category": "politics",
+      "count": 7,
+      "text": "国际政治 7 条，最受关注的是《共和党领导人在政府经费筹措问题上存在分歧。此外，以色列将宣誓成立新政府。》（热度 97），来自 NPR World。其余报道来自 CNBC World News、MarketWatch Top、NPR Politics。"
+    },
+    {
+      "category": "markets",
+      "count": 9,
+      "text": "金融市场 9 条，最受关注的是《人工智能终于赶上 Photoshop 了吗？Adobe 2027 年疲软的收入展望导致股价下跌。》（热度 92），来自 MarketWatch Top。其余报道来自 CNBC World News、NPR Business。"
+    }
+  ],
+  "paragraphs": [
+    "本期共收录 20 条国际新闻，来自 5 个来源。",
+    "按领域分布为：地缘冲突 4 条、国际政治 7 条、金融市场 9 条。",
+    "地理上看，美国出现最多，共 10 条；6 个国家/地区被提及。",
+    "地缘冲突 4 条，最受关注的是《普京在年底新闻发布会上吹嘘俄罗斯在乌克兰的地位及其核武库》（热度 94），来自 NPR World。其余报道来自 CNBC World News。",
+    "国际政治 7 条，最受关注的是《共和党领导人在政府经费筹措问题上存在分歧。此外，以色列将宣誓成立新政府。》（热度 97），来自 NPR World。其余报道来自 CNBC World News、MarketWatch Top、NPR Politics。",
+    "金融市场 9 条，最受关注的是《人工智能终于赶上 Photoshop 了吗？Adobe 2027 年疲软的收入展望导致股价下跌。》（热度 92），来自 MarketWatch Top。其余报道来自 CNBC World News、NPR Business。"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-22",
+  "updated_at": "2026-10-22T13:17:10Z",
+  "total": 20,
+  "by_category": {
+    "geopolitics": 5,
+    "politics": 7,
+    "markets": 8
+  },
+  "top3": [
+    {
+      "id": "1a56914e4544",
+      "title": "IBM股价下跌，因投资者难以摆脱7月盈利失误",
+      "heat": 93
+    },
+    {
+      "id": "5da9c18c8aa1",
+      "title": "BMO表示，美国国债收益率可能有望突破，美联储会议将成为催化剂",
+      "heat": 90
+    },
+    {
+      "id": "46165f3ed7c1",
+      "title": "布伦特原油价格突破112 $ ，因据报道美国和以色列权衡新的伊朗罢工",
+      "heat": 89
+    }
+  ],
+  "geo": {
+    "located": 17,
+    "has_country": 17,
+    "has_city": 0,
+    "countries": 5,
+    "top_country": "美国",
+    "cities": []
+  },
+  "sections": [
+    {
+      "category": "geopolitics",
+      "count": 5,
+      "text": "地缘冲突 5 条，最受关注的是《布伦特原油价格突破112 $ ，因据报道美国和以色列权衡新的伊朗罢工》（热度 89），来自 CNBC World News。其余报道来自 MarketWatch Top、NPR World。"
+    },
+    {
+      "category": "politics",
+      "count": 7,
+      "text": "国际政治 7 条，最受关注的是《西班牙指责特朗普盟友米莱“可耻”地干涉选举》（热度 89），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。"
+    },
+    {
+      "category": "markets",
+      "count": 8,
+      "text": "金融市场 8 条，最受关注的是《IBM股价下跌，因投资者难以摆脱7月盈利失误》（热度 93），来自 MarketWatch Top。其余报道来自 CNBC World News。"
+    }
+  ],
+  "paragraphs": [
+    "本期共收录 20 条国际新闻，来自 4 个来源。",
+    "按领域分布为：地缘冲突 5 条、国际政治 7 条、金融市场 8 条。",
+    "地理上看，美国出现最多，共 13 条；5 个国家/地区被提及。",
+    "地缘冲突 5 条，最受关注的是《布伦特原油价格突破112 $ ，因据报道美国和以色列权衡新的伊朗罢工》（热度 89），来自 CNBC World News。其余报道来自 MarketWatch Top、NPR World。",
+    "国际政治 7 条，最受关注的是《西班牙指责特朗普盟友米莱“可耻”地干涉选举》（热度 89），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。",
+    "金融市场 8 条，最受关注的是《IBM股价下跌，因投资者难以摆脱7月盈利失误》（热度 93），来自 MarketWatch Top。其余报道来自 CNBC World News。"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-29",
+  "updated_at": "2026-12-28T22:51:38Z",
+  "total": 20,
+  "by_category": {
+    "geopolitics": 6,
+    "politics": 6,
+    "markets": 8
+  },
+  "top3": [
+    {
+      "id": "ff5dc567488e",
+      "title": "继印度监管部门采取措施后，美国投资者加倍押注国内预测市场",
+      "heat": 92
+    },
+    {
+      "id": "f3b43f834e19",
+      "title": "特朗普称美联储是美国的头号敌人。以下是原因——以及他为何无法阻止加息。",
+      "heat": 90
+    },
+    {
+      "id": "978f6012d2be",
+      "title": "特朗普在美军袭击古巴后称该国对美国本土构成“直接威胁”",
+      "heat": 89
+    }
+  ],
+  "geo": {
+    "located": 18,
+    "has_country": 18,
+    "has_city": 0,
+    "countries": 4,
+    "top_country": "美国",
+    "cities": []
+  },
+  "sections": [
+    {
+      "category": "geopolitics",
+      "count": 6,
+      "text": "地缘冲突 6 条，最受关注的是《特朗普在美军袭击古巴后称该国对美国本土构成“直接威胁”》（热度 89），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。"
+    },
+    {
+      "category": "politics",
+      "count": 6,
+      "text": "国际政治 6 条，最受关注的是《特朗普援引《门罗主义》来为攻击古巴辩护。以下是该主义的历史》（热度 81），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。"
+    },
+    {
+      "category": "markets",
+      "count": 8,
+      "text": "金融市场 8 条，最受关注的是《继印度监管部门采取措施后，美国投资者加倍押注国内预测市场》（热度 92），来自 CNBC World News。其余报道来自 MarketWatch Top。"
+    }
+  ],
+  "paragraphs": [
+    "本期共收录 20 条国际新闻，来自 4 个来源。",
+    "按领域分布为：地缘冲突 6 条、国际政治 6 条、金融市场 8 条。",
+    "地理上看，美国出现最多，共 9 条；4 个国家/地区被提及。",
+    "地缘冲突 6 条，最受关注的是《特朗普在美军袭击古巴后称该国对美国本土构成“直接威胁”》（热度 89），来自 CNBC World News。其余报道来自 NPR Politics、NPR World。",
+    "国际政治 6 条，最受关注的是《特朗普援引《门罗主义》来为攻击古巴辩护。以下是该主义的历史》（热度 81），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。",
+    "金融市场 8 条，最受关注的是《继印度监管部门采取措施后，美国投资者加倍押注国内预测市场》（热度 92），来自 CNBC World News。其余报道来自 MarketWatch Top。"
+  ]
+}
