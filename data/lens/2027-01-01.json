@@ -1,0 +1,2297 @@
+{
+  "schema_version": "3.0",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T10:10:06Z",
+  "config_hash": "ab21a075fe2e",
+  "metrics": {
+    "polarity_gap": {
+      "value": 0.0,
+      "target": 0.25,
+      "pass": true,
+      "mean": 0.1765,
+      "over_target_count": 3
+    },
+    "key_fact_coverage": {
+      "value": 0.875,
+      "target": 0.8,
+      "pass": true,
+      "facts_covered": 77,
+      "facts_total": 88
+    },
+    "unsupported_rate": {
+      "value": 0.0,
+      "target": 0.05,
+      "pass": true,
+      "claims_unsupported": 0,
+      "claims_total": 20
+    },
+    "opinion_gap": {
+      "value": 0.14,
+      "target": 0.3,
+      "pass": true,
+      "available_count": 1,
+      "over_target_count": 0
+    },
+    "stance_support_rate": {
+      "value": 1.0,
+      "target": 1.0,
+      "pass": true,
+      "stances_supported": 2,
+      "stances_total": 2
+    },
+    "stability": {
+      "value": 1.0,
+      "target": 0.85,
+      "pass": true,
+      "note": "S0 确定性抽取为 1.0；S3 未做三次采样时为 null"
+    },
+    "conflict_rate": {
+      "value": 0.4706,
+      "target": null,
+      "pass": null,
+      "conflict_count": 8,
+      "compared_count": 17
+    },
+    "latency_cost": {
+      "value": {
+        "avg_latency_s": 1.543,
+        "avg_cost_cny": 0.0
+      },
+      "target": {
+        "max_latency_s": 20,
+        "max_cost_cny": 0.01
+      },
+      "pass": true
+    },
+    "review_sample": {
+      "ratio": 0.2,
+      "reviewed": 0,
+      "agreement": null,
+      "note": "待人工抽检 20% 后填写一致率，未抽检不虚报"
+    }
+  },
+  "articles": [
+    {
+      "id": "5cd6e3dd3317",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "President Donald Trump says EPA Administrator Lee Zeldin will also serve as…",
+          "para_index": 0,
+          "offset": 0
+        },
+        {
+          "qid": "q2",
+          "text": "ambassador to the United Nations",
+          "para_index": 0,
+          "offset": 88
+        },
+        {
+          "qid": "q3",
+          "text": "the latest example of a Trump cabinet member wearing multiple hats.",
+          "para_index": 0,
+          "offset": 122
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "who",
+          "value": "President Donald Trump",
+          "qid": "q1"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "NPR Politics",
+        "published_at": "2027-01-01T09:16:06Z",
+        "fetched_at": "2027-01-01T10:06:56Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "President Donald Trump says EPA Administrator Lee Zeldin will also serve as… ambassador to the United Nations the latest example of a Trump cabinet member wearing multiple hats.",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:08:29Z",
+        "input_chars": 175,
+        "output_tokens": 28,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "summary_v2 长度 62 不在 80—160 字范围"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": []
+    },
+    {
+      "id": "1909710c75c7",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "President Trump has suggested Taiwan is a part of China.",
+          "para_index": 0,
+          "offset": 0
+        },
+        {
+          "qid": "q2",
+          "text": "Does this signal a shift in U.S.",
+          "para_index": 0,
+          "offset": 57
+        },
+        {
+          "qid": "q3",
+          "text": "NPR's A Martinez asks Syaru Shirley Lin, author of \"Taiwan's China Dilemma.\"",
+          "para_index": 0,
+          "offset": 98
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "where",
+          "value": "中国",
+          "qid": "q1"
+        },
+        {
+          "type": "who",
+          "value": "President Trump",
+          "qid": "q1"
+        },
+        {
+          "type": "where",
+          "value": "美国",
+          "qid": "q2"
+        },
+        {
+          "type": "who",
+          "value": "Does",
+          "qid": "q2"
+        },
+        {
+          "type": "where",
+          "value": "中国",
+          "qid": "q3"
+        },
+        {
+          "type": "who",
+          "value": "NPR's",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "NPR World",
+        "published_at": "2027-01-01T09:15:16Z",
+        "fetched_at": "2027-01-01T10:06:57Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "President Trump has suggested Taiwan is a part of China. Does this signal a shift in U.S. NPR's A Martinez asks Syaru Shirley Lin, author of \"Taiwan's China Dilemma.\"",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:08:36Z",
+        "input_chars": 164,
+        "output_tokens": 29,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "zhipu:http_400:3289ms; zhipu-47:http_429:706ms; deepseek:no_key; dashscope:no_key"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 0.5,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": [
+        "M"
+      ]
+    },
+    {
+      "id": "a94c2e86a320",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "Taiwan pushes back against President Trump's recent suggestions that the…",
+          "para_index": 0,
+          "offset": 0
+        },
+        {
+          "qid": "q2",
+          "text": "NPR does not offer or accept money for coverage or interviews.",
+          "para_index": 1,
+          "offset": 124
+        },
+        {
+          "qid": "q3",
+          "text": "Anyone who makes such an offer or request is not an NPR employee and does not…",
+          "para_index": 1,
+          "offset": 187
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "where",
+          "value": "中国台湾地区",
+          "qid": "q1"
+        },
+        {
+          "type": "who",
+          "value": "Taiwan",
+          "qid": "q1"
+        },
+        {
+          "type": "who",
+          "value": "NPR",
+          "qid": "q2"
+        },
+        {
+          "type": "who",
+          "value": "Anyone",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "NPR World",
+        "published_at": "2027-01-01T09:14:39Z",
+        "fetched_at": "2027-01-01T10:06:58Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "Taiwan pushes back against President Trump's recent suggestions that the… NPR does not offer or accept money for coverage or interviews. Anyone who makes such an offer or request is not an NPR employee and does not…",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:08:41Z",
+        "input_chars": 213,
+        "output_tokens": 37,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "summary_v2 长度 63 不在 80—160 字范围"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 0.75,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": [
+        "M"
+      ]
+    },
+    {
+      "id": "1ad82fc1e443",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "NPR's A Martinez speaks with Ali Vaez",
+          "para_index": 0,
+          "offset": 0
+        },
+        {
+          "qid": "q2",
+          "text": "director of the Iran Project at the International Crisis Group",
+          "para_index": 0,
+          "offset": 39
+        },
+        {
+          "qid": "q3",
+          "text": "about the potential implications if President Trump decides to resume…",
+          "para_index": 0,
+          "offset": 103
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "who",
+          "value": "NPR's",
+          "qid": "q1"
+        },
+        {
+          "type": "where",
+          "value": "伊朗",
+          "qid": "q2"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "NPR World",
+        "published_at": "2027-01-01T09:05:40Z",
+        "fetched_at": "2027-01-01T10:06:59Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [
+        {
+          "text": "NPR 的 A Martinez 与国际危机集团伊朗项目主任 Ali Vaez 进行了对话。",
+          "qids": [
+            "q1",
+            "q2"
+          ]
+        },
+        {
+          "text": "Ali Vaez 探讨了如果特朗普总统决定恢复相关行动可能带来的影响。",
+          "qids": [
+            "q2",
+            "q3"
+          ]
+        }
+      ],
+      "summary_mode": "S3",
+      "summary_v2": "NPR 的 A Martinez 与国际危机集团伊朗项目主任 Ali Vaez 进行了对话[q1][q2]。Ali Vaez 探讨了如果特朗普总统决定恢复相关行动可能带来的影响[q2][q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:08:44Z",
+        "input_chars": 983,
+        "output_tokens": 26,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 2993
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 1.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": [
+        "P"
+      ]
+    },
+    {
+      "id": "f5fe7979e9d5",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "President Trump continues to contemplate big moves on the world stage after a…",
+          "para_index": 0,
+          "offset": 0
+        },
+        {
+          "qid": "q2",
+          "text": "NPR does not offer or accept money for coverage or interviews.",
+          "para_index": 1,
+          "offset": 95
+        },
+        {
+          "qid": "q3",
+          "text": "Anyone who makes such an offer or request is not an NPR employee and does not…",
+          "para_index": 1,
+          "offset": 158
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "who",
+          "value": "President Trump",
+          "qid": "q1"
+        },
+        {
+          "type": "who",
+          "value": "NPR",
+          "qid": "q2"
+        },
+        {
+          "type": "who",
+          "value": "Anyone",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "NPR World",
+        "published_at": "2027-01-01T09:04:59Z",
+        "fetched_at": "2027-01-01T10:06:59Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "President Trump continues to contemplate big moves on the world stage after a… NPR does not offer or accept money for coverage or interviews. Anyone who makes such an offer or request is not an NPR employee and does not…",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:08:50Z",
+        "input_chars": 218,
+        "output_tokens": 40,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "summary_v2 长度 62 不在 80—160 字范围"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": []
+    },
+    {
+      "id": "bb353413b18d",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "But 10 months after the first strikes, the conflict",
+          "para_index": 2,
+          "offset": 262
+        },
+        {
+          "qid": "q2",
+          "text": "but could it be a five-year war?\" Scaramucci said at the event",
+          "para_index": 9,
+          "offset": 1714
+        },
+        {
+          "qid": "q3",
+          "text": "you may get a resolution to this thing – but it's not going to end soon,\" he…",
+          "para_index": 12,
+          "offset": 2270
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "number",
+          "value": "10",
+          "qid": "q1"
+        },
+        {
+          "type": "what",
+          "value": "said",
+          "qid": "q2"
+        },
+        {
+          "type": "when",
+          "value": "may",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "CNBC World News",
+        "published_at": "2027-01-01T08:05:30Z",
+        "fetched_at": "2027-01-01T10:07:00Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [
+        {
+          "text": "伊朗战争自首次打击后已持续10个月，显示出冲突的长期性。",
+          "qids": [
+            "q1"
+          ]
+        },
+        {
+          "text": "专家Scaramucci曾质疑战争是否会持续五年，表明了对结束时间的广泛不确定性。",
+          "qids": [
+            "q2"
+          ]
+        },
+        {
+          "text": "另一位专家指出，尽管可能最终会有解决方案，但战争不会很快结束。",
+          "qids": [
+            "q3"
+          ]
+        }
+      ],
+      "summary_mode": "S3",
+      "summary_v2": "伊朗战争自首次打击后已持续10个月，显示出冲突的长期性[q1]。专家Scaramucci曾质疑战争是否会持续五年，表明了对结束时间的广泛不确定性[q2]。另一位专家指出，尽管可能最终会有解决方案，但战争不会很快结束[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:08:54Z",
+        "input_chars": 1022,
+        "output_tokens": 19,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 3308
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": []
+    },
+    {
+      "id": "474e49f92a18",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "The 2027 FIFA Women's World Cup will take place in Brazil in June and July",
+          "para_index": 14,
+          "offset": 3376
+        },
+        {
+          "qid": "q2",
+          "text": "Nigel Farage's anti-immigration Reform UK made gains in the May 2026 local…",
+          "para_index": 25,
+          "offset": 6469
+        },
+        {
+          "qid": "q3",
+          "text": "in 2027 is a reassessment of Brexit and how the Burnham administration is…",
+          "para_index": 26,
+          "offset": 6734
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "number",
+          "value": "2027",
+          "qid": "q1"
+        },
+        {
+          "type": "when",
+          "value": "June",
+          "qid": "q1"
+        },
+        {
+          "type": "where",
+          "value": "巴西",
+          "qid": "q1"
+        },
+        {
+          "type": "number",
+          "value": "2026",
+          "qid": "q2"
+        },
+        {
+          "type": "when",
+          "value": "May",
+          "qid": "q2"
+        },
+        {
+          "type": "who",
+          "value": "Nigel Farage's",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "2027",
+          "qid": "q3"
+        },
+        {
+          "type": "when",
+          "value": "2027",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "NPR World",
+        "published_at": "2027-01-01T05:00:00Z",
+        "fetched_at": "2027-01-01T10:07:01Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "The 2027 FIFA Women's World Cup will take place in Brazil in June and July Nigel Farage's anti-immigration Reform UK made gains in the May 2026 local… in 2027 is a reassessment of Brexit and how the Burnham administration is…",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:09:02Z",
+        "input_chars": 223,
+        "output_tokens": 40,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "数字 6 未在被引句中出现"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 0.875,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": []
+    },
+    {
+      "id": "eb6790015a1d",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "Treasury yields surged on the final trading day of 2026 as oil prices rose…",
+          "para_index": 0,
+          "offset": 0
+        },
+        {
+          "qid": "q2",
+          "text": "Treasury note yield rose more than 14 basis points to 5.20%.",
+          "para_index": 1,
+          "offset": 202
+        },
+        {
+          "qid": "q3",
+          "text": "This is the first time the key benchmark for mortgages and credit card debt…",
+          "para_index": 1,
+          "offset": 263
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "number",
+          "value": "2026",
+          "qid": "q1"
+        },
+        {
+          "type": "when",
+          "value": "2026",
+          "qid": "q1"
+        },
+        {
+          "type": "who",
+          "value": "Treasury",
+          "qid": "q1"
+        },
+        {
+          "type": "what",
+          "value": "rose",
+          "qid": "q1"
+        },
+        {
+          "type": "number",
+          "value": "5.20%",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "14 basis points",
+          "qid": "q2"
+        },
+        {
+          "type": "who",
+          "value": "Treasury",
+          "qid": "q2"
+        },
+        {
+          "type": "what",
+          "value": "rose",
+          "qid": "q2"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "CNBC World News",
+        "published_at": "2026-12-31T21:09:58Z",
+        "fetched_at": "2027-01-01T10:07:01Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "Treasury yields surged on the final trading day of 2026 as oil prices rose… Treasury note yield rose more than 14 basis points to 5.20%. This is the first time the key benchmark for mortgages and credit card debt…",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:09:07Z",
+        "input_chars": 211,
+        "output_tokens": 39,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "数字 10 未在被引句中出现"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": []
+    },
+    {
+      "id": "b4c96393ef75",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "who wants to grant clemency to all 548 people on California's death row…",
+          "para_index": 2,
+          "offset": 523
+        },
+        {
+          "qid": "q2",
+          "text": "and the Chief Justice must live with the consequences of allowing a court…",
+          "para_index": 4,
+          "offset": 1132
+        },
+        {
+          "qid": "q3",
+          "text": "the state Supreme Court said they were still split 3-2 on the decision",
+          "para_index": 10,
+          "offset": 2341
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "number",
+          "value": "548",
+          "qid": "q1"
+        },
+        {
+          "type": "number",
+          "value": "2",
+          "qid": "q3"
+        },
+        {
+          "type": "number",
+          "value": "3",
+          "qid": "q3"
+        },
+        {
+          "type": "what",
+          "value": "said",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "NPR Politics",
+        "published_at": "2027-01-01T05:22:10Z",
+        "fetched_at": "2027-01-01T10:07:02Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [
+        {
+          "text": "加州高等法院驳回了州长希望对所有 548 名死刑犯进行减刑的请求",
+          "qids": [
+            "q1"
+          ]
+        },
+        {
+          "text": "州最高法院在减刑决定上仍然存在分歧，以 3-2 的票数未达成一致",
+          "qids": [
+            "q3"
+          ]
+        },
+        {
+          "text": "州长希望对所有死刑犯进行减刑，但法院对此未予批准",
+          "qids": [
+            "q1"
+          ]
+        }
+      ],
+      "summary_mode": "S3",
+      "summary_v2": "加州高等法院驳回了州长希望对所有 548 名死刑犯进行减刑的请求[q1]。州最高法院在减刑决定上仍然存在分歧，以 3-2 的票数未达成一致[q3]。州长希望对所有死刑犯进行减刑，但法院对此未予批准[q1]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:09:13Z",
+        "input_chars": 1039,
+        "output_tokens": 23,
+        "validation": {
+          "passed": true,
+          "retries": 1,
+          "latency_ms": 3531
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": []
+    },
+    {
+      "id": "f4c8e1b271c3",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "Tariffs on Canadian passenger vehicles will increase to 35% from their…",
+          "para_index": 0,
+          "offset": 0
+        },
+        {
+          "qid": "q2",
+          "text": "While the tariff hike may further strain trade tensions between the U.S.",
+          "para_index": 1,
+          "offset": 163
+        },
+        {
+          "qid": "q3",
+          "text": "the new rate is lower than the 50% duty on Canadian car and auto-part imports…",
+          "para_index": 1,
+          "offset": 248
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "number",
+          "value": "35%",
+          "qid": "q1"
+        },
+        {
+          "type": "where",
+          "value": "加拿大",
+          "qid": "q1"
+        },
+        {
+          "type": "who",
+          "value": "Tariffs",
+          "qid": "q1"
+        },
+        {
+          "type": "when",
+          "value": "may",
+          "qid": "q2"
+        },
+        {
+          "type": "where",
+          "value": "美国",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "50%",
+          "qid": "q3"
+        },
+        {
+          "type": "where",
+          "value": "加拿大",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "CNBC World News",
+        "published_at": "2026-12-31T23:22:08Z",
+        "fetched_at": "2027-01-01T10:07:02Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [
+        {
+          "text": "加拿大乘用车关税将从原有水平上调至35%",
+          "qids": [
+            "q1"
+          ]
+        },
+        {
+          "text": "此举可能进一步加剧美加贸易紧张关系",
+          "qids": [
+            "q2"
+          ]
+        },
+        {
+          "text": "新的关税税率低于此前对加拿大汽车及汽车零部件进口征收的50%",
+          "qids": [
+            "q3"
+          ]
+        }
+      ],
+      "summary_mode": "S3",
+      "summary_v2": "加拿大乘用车关税将从原有水平上调至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于此前对加拿大汽车及汽车零部件进口征收的50%[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:09:17Z",
+        "input_chars": 1038,
+        "output_tokens": 19,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 3861
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": []
+    },
+    {
+      "id": "bd5e60df52e3",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "In a proclamation issued on New Year's Eve, President Trump said the U.S.",
+          "para_index": 1,
+          "offset": 205
+        },
+        {
+          "qid": "q2",
+          "text": "At the time, he said they would rise to 50%.In the Dec.",
+          "para_index": 2,
+          "offset": 511
+        },
+        {
+          "qid": "q3",
+          "text": "31 proclamation, Trump wrote: \"Canada has been ripping us off for years",
+          "para_index": 2,
+          "offset": 0
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "where",
+          "value": "美国",
+          "qid": "q1"
+        },
+        {
+          "type": "what",
+          "value": "said",
+          "qid": "q1"
+        },
+        {
+          "type": "number",
+          "value": "50%",
+          "qid": "q2"
+        },
+        {
+          "type": "what",
+          "value": "said",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "31",
+          "qid": "q3"
+        },
+        {
+          "type": "where",
+          "value": "加拿大",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "NPR Business",
+        "published_at": "2026-12-31T22:50:49Z",
+        "fetched_at": "2027-01-01T10:07:03Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "In a proclamation issued on New Year's Eve, President Trump said the U.S. At the time, he said they would rise to 50%.In the Dec. 31 proclamation, Trump wrote: \"Canada has been ripping us off for years",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:09:28Z",
+        "input_chars": 199,
+        "output_tokens": 37,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "数字 12 未在被引句中出现"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 0.6667,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": [
+        "M"
+      ]
+    },
+    {
+      "id": "d2ea4e1e8647",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "with Wall Street wrapping up a winning 2026 despite posting a four-day losing…",
+          "para_index": 0,
+          "offset": 25
+        },
+        {
+          "qid": "q2",
+          "text": "while the Nasdaq Composite fell 0.96% to 24,493.17.",
+          "para_index": 1,
+          "offset": 276
+        },
+        {
+          "qid": "q3",
+          "text": "The S&P 500 was up 6.1% for the year, while the Nasdaq added 5.4%",
+          "para_index": 3,
+          "offset": 941
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "number",
+          "value": "2026",
+          "qid": "q1"
+        },
+        {
+          "type": "when",
+          "value": "2026",
+          "qid": "q1"
+        },
+        {
+          "type": "number",
+          "value": "0.96%",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "24,493",
+          "qid": "q2"
+        },
+        {
+          "type": "what",
+          "value": "fell",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "5.4%",
+          "qid": "q3"
+        },
+        {
+          "type": "number",
+          "value": "6.1%",
+          "qid": "q3"
+        },
+        {
+          "type": "who",
+          "value": "The S&P",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "CNBC World News",
+        "published_at": "2027-01-01T00:28:12Z",
+        "fetched_at": "2027-01-01T10:07:04Z"
+      },
+      "comments": [
+        {
+          "cid": "c1",
+          "text": "> Plummets Still +4% YoY. 24/7 sensationalist news is just exhausting.",
+          "created_at": "2026-11-05T17:38:11.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c2",
+          "text": "Alot going on today. a 4% drop in a day is pretty darn big. 3 different pods are being liquidated that i've heard of. And the data center trade has been unwound in just 2 days is a pretty violent shock. Lots of rumors about situational awareness also in alot of trouble. I feel f…",
+          "created_at": "2026-11-05T17:47:56.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c3",
+          "text": "Reporting on the stock market generally is overwrought (stocks always \"soar!\" , \"plummet!\" , \"rocket!\" ) because the kind of typical events are inherently repetitive. Sports reporting is the same. That said, the Nasdaq hasn't seen a lot of -4.8% days recently. This particular ar…",
+          "created_at": "2026-11-05T17:49:03.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c4",
+          "text": "+4% YoY and -4% in a day are vastly different in timescale.",
+          "created_at": "2026-11-05T17:49:30.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c5",
+          "text": "No new frontier (Astra / Fable) releases in a while. Actually none since the “pacing the frontier” post. Safety maxxers might cause an AI winter if this is what’s holding them back.",
+          "created_at": "2026-11-05T17:50:59.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c6",
+          "text": "Seriously, according to the headlines I've seen shared here since June you'd think the market got wiped out 5 or 6 times. This is a bigger jump, but it's also immediately after elections and other activity so I'd expect higher volatility than normal.",
+          "created_at": "2026-11-05T17:58:00.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c7",
+          "text": "> He did really well to get a good slug of Anthropic shares that made his investors alot of money. His wife is chief of staff to Dario isn't she? Not saying this guy isn't smart but let's call a spade a spade here.",
+          "created_at": "2026-11-05T18:04:41.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c8",
+          "text": "According to the Googles, there have been approximately 14,000 trading days since the Nasdaq Composite was founded, and it has fallen four-percent or more 147 days, meaning that we get a decline like this roughly every 100 trading days, which means about twice a calendar year, v…",
+          "created_at": "2026-11-05T18:07:12.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c9",
+          "text": "> And the data center trade has been unwound in just 2 days is a pretty violent shock Is this true? Coreweave is down ~66% over the last 6 months, with that decline occurring somewhat linearly over that period (i.e. not last 2 days). Very similar chart for Applied Digital.",
+          "created_at": "2026-11-05T18:08:22.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c10",
+          "text": "Last I heard he was buying options... but maybe he ended up buying the dipping dip.",
+          "created_at": "2026-11-05T18:08:46.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c11",
+          "text": "Do you have sources to share on this besides Reddit?",
+          "created_at": "2026-11-05T18:08:52.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c12",
+          "text": "Happens every time Democrats win office, then it slowly trickles back up. The anti-datacenter vote screws up a lot of plans but the lack of power generation had already screwed up much of them anyway. He who shouldn't be named said that all these software people are in for a rud…",
+          "created_at": "2026-11-05T18:09:35.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c13",
+          "text": "Presumably it's more directly the fear of data center projects being blocked",
+          "created_at": "2026-11-05T18:10:36.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c14",
+          "text": "Given the election result the AI bailout ain’t coming, combined with growing concern AI spending has gotten too forward on its skis. That’s freaking out the markets.",
+          "created_at": "2026-11-05T18:13:02.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c15",
+          "text": "There's always market volatility in the time surrounding elections, no matter which party dominates. Once the uncertainty settles down, the markets usually do as well.",
+          "created_at": "2026-11-05T18:15:12.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c16",
+          "text": "And at 4% suddenly not keeping up with inflation or treasuries",
+          "created_at": "2026-11-05T18:17:50.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c17",
+          "text": "Intel lost 50% of its value in a week. But it's up 50% from last year. Anyone paying attention knows the market is in a weird place, and large swings today are the small swings of the past. It's hardly a \"plummet\" when the amortized line for the past month, including today, is m…",
+          "created_at": "2026-11-05T18:19:15.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c18",
+          "text": "Are we still in the golden age ?",
+          "created_at": "2026-11-05T18:21:58.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c19",
+          "text": "The fate of the Bipartisan American Affordability and Jobs Act will be highly instructive. It's a bill that's fabulous for renewable energy, good for affordability, good for fossil fuel interests, and could likely pass with a filibuster-proof and veto-proof majority if the Dems…",
+          "created_at": "2026-11-05T18:22:08.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c20",
+          "text": "> Could it be a market correction? That term has a very specific meaning in that context. [ For the record, the link I originally included: ]",
+          "created_at": "2026-11-05T18:22:37.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c21",
+          "text": "it's the same pattern too. except for 2000 or 2008 it tends to come back really fast too .",
+          "created_at": "2026-11-05T18:23:00.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c22",
+          "text": "> meaning that we get a decline like this roughly every 100 trading days, which means about twice a calendar year, very roughly. Stock volatility is typically clustered. So, we can't make this type of claim. Just like this statement is flawed: Chicago experiences below freezing…",
+          "created_at": "2026-11-05T18:23:08.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c23",
+          "text": "JSYK, that's a paywalled link.",
+          "created_at": "2026-11-05T18:23:59.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c24",
+          "text": "Too much leverage if I had to guess. Stop losses got triggered at the correction threshold.",
+          "created_at": "2026-11-05T18:24:01.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c25",
+          "text": "> No new frontier (Astra / Fable) releases in a while. Am I crazy? Wasn't Astra released just over a month ago? And wasn't Fable 5.1 released around the same time? How often do we expect frontier models to be released?",
+          "created_at": "2026-11-05T18:24:07.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c26",
+          "text": "even if frontier AI development stops where it is today, i would have a hard time calling this an AI winter. I cant imagine AI wont be a major part of my dayjob for the forseeable future",
+          "created_at": "2026-11-05T18:25:34.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c27",
+          "text": "The Nasdaq rebounds so fast though. it's not that big of a deal. bought the dip. I think it's just noise. markets sometimes look for any reason to sell",
+          "created_at": "2026-11-05T18:25:36.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c28",
+          "text": "Agree. it's not that big of a deal. i will be buying dip",
+          "created_at": "2026-11-05T18:26:21.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c29",
+          "text": "It happened in 2016, 2018, 2020, 2022, 2025 and 2026, so 6 out of last 11 years. Not sure if I would count it as too rare.",
+          "created_at": "2026-11-05T18:32:29.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c30",
+          "text": "GPT-5.6 Sol was July 9 > GPT-6 Sol was September 22 (75 days) Fable 5 was June 9 > Fable 5.1 was September 1 (85 days) Opus 5 was July 24 > Opus 5.5 was September 22 (61 days) Yeah, we're not due for a model refresh until the end of month if current release roadmaps of 2-3 month…",
+          "created_at": "2026-11-05T18:36:04.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c31",
+          "text": "Depending on how long the bloodbath goes on this could be a massive buy moment similar to: dot bomb, 9/11, 2008, covid panic. AI is not going anywhere and will only grow more and more.",
+          "created_at": "2026-11-05T18:37:23.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c32",
+          "text": "> investors accelerated their move away from technology stocks on fears of a data-center buildout slowdown. So, approximately how many of those investors are going to lose their jobs and their money for betting on data center buildout while also going about the data center build…",
+          "created_at": "2026-11-05T18:38:03.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c33",
+          "text": "That's every other year, which is quite different from 2+yearly, which is exactly the point the gp was making.",
+          "created_at": "2026-11-05T18:38:42.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c34",
+          "text": "Every other year is much less frequent than twice a year?",
+          "created_at": "2026-11-05T18:39:45.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c35",
+          "text": "Thinking a 5% drop in one day is a big deal is recency bias. Other people have pointed out that statistically it is not that rare. We just have been living through an amazing run for equities. I am not saying I know it will be fine or I know it will be terrible. I am saying I ha…",
+          "created_at": "2026-11-05T18:40:45.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c36",
+          "text": "It's funny: for all the \"pattern recognition\" people try to apply to markets, they often miss the very basic ones. \"Record highs\" are incredibly common, and \"corrections\" also happen regularly. June had two similar NASDAQ corrections, July had one as well. Sept was flat, but Oct…",
+          "created_at": "2026-11-05T18:41:27.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c37",
+          "text": "\"Four times every two years\" isn't exactly the same as \"twice every year\", but also reflects a similar, \"not that unusual\" answer. Although I didn't claim \"twice every year like clockwork\" in my top-level comment either. It's just a very basic statement of the base rate. Make it…",
+          "created_at": "2026-11-05T18:45:07.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c38",
+          "text": "Probably more helpful to see the Z-score.",
+          "created_at": "2026-11-05T18:48:41.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c39",
+          "text": "Additionally voters rebuffed data centers in every ballot measure See",
+          "created_at": "2026-11-05T18:50:09.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c40",
+          "text": "Multiple times every other year.",
+          "created_at": "2026-11-05T18:53:47.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c41",
+          "text": "Leaks, for what they're worth, indicate that the next GPT model is soon (tomorrow rumored), and that Fable 5.5 is already ready-to-go. That said Fable is likely being held to drown out said GPT release, since Anthropic is already ahead w/ Opus 5.5.",
+          "created_at": "2026-11-05T18:55:59.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c42",
+          "text": "Tuesday - \"Market falls because of election\" Wednesday - \"Market soars because of election\" Thursday - \"Market plummets because of election\" Can we at least agree that no one has any idea what is going on?",
+          "created_at": "2026-11-05T19:00:38.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c43",
+          "text": "It does change the point! If it happened roughly twice a year, it's not as noteworthy when it happens than if tends to happen every other year, but four times. It's more noteworthy when it happens the more clustered it tends to be. If it were typical that we'd go ~7 years with n…",
+          "created_at": "2026-11-05T19:04:04.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c44",
+          "text": "> Thinking a 5% drop in one day is a big deal is recency bias In the past 5 years the S&P 500 has dropped 5% 1 time. the Nasdaq has done it 3 times. You are ofcourse welcome to your own definition of a big deal but to me something that happens that rarely is a big deal. At worst…",
+          "created_at": "2026-11-05T19:07:34.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c45",
+          "text": "Everyday “Our newspaper makes money by editorializing every tick change in the [$index] market by attributing unverifiable context and not referencing the previous tick we editorialized.”",
+          "created_at": "2026-11-05T19:14:22.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c46",
+          "text": "> Do you have sources to share on this besides Reddit? Sources for what specifically? If you meant for pods and funds blowing up: Gives a decent list. Though most of the ones i know of are from contacts on the sell side who are assisting with wind downs. And I don't think i ment…",
+          "created_at": "2026-11-05T19:19:57.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c47",
+          "text": "Trump is/was the very agent of uncertainty himself. Destroyed years of corporate plans and preparations every waking hour with random tariff announcements. Literally a one-man recession.",
+          "created_at": "2026-11-05T19:27:35.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c48",
+          "text": "It seems what happens, because of regime change, is investors will take profit moving to cash, and in the coming weeks reposition. For example, Elon is going to have to pay for Doge so he is a political loser. Moving out of SpaceX is pragmatic and expect those who do drive up de…",
+          "created_at": "2026-11-05T19:33:26.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c49",
+          "text": "Bags getting heavy?",
+          "created_at": "2026-11-05T19:36:08.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        },
+        {
+          "cid": "c50",
+          "text": "Lots of rumors about situational awareness also in alot of trouble. I feel for this guy a bit. He did really well to get a good slug of Anthropic shares that made his investors alot of money. What is there to feel for him? he took huge bets and lost , although he will still be w…",
+          "created_at": "2026-11-05T19:36:56.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        }
+      ],
+      "comment_stats": {
+        "total": 50,
+        "used": 50,
+        "platforms": [
+          "hackernews"
+        ],
+        "status": "ok"
+      },
+      "claims": [
+        {
+          "text": "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌。",
+          "qids": [
+            "q1"
+          ]
+        },
+        {
+          "text": "纳斯达克综合指数下跌了0.96%，报收于24,493.17点。",
+          "qids": [
+            "q2"
+          ]
+        },
+        {
+          "text": "标普500指数全年上涨了6.1%，而纳斯达克指数上涨了5.4%。",
+          "qids": [
+            "q3"
+          ]
+        }
+      ],
+      "summary_mode": "S3",
+      "summary_v2": "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌[q1]。纳斯达克综合指数下跌了0.96%，报收于24,493.17点[q2]。标普500指数全年上涨了6.1%，而纳斯达克指数上涨了5.4%[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:09:31Z",
+        "input_chars": 1026,
+        "output_tokens": 19,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 3570
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 1.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": 0.14,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": {
+        "text": "评论总体态度偏向对市场波动表示担忧，主要分歧在于对波动原因和频率的看法。部分评论认为当前波动是正常现象，而另一些则担忧其背后可能存在更深层次的问题。",
+        "stances": [
+          {
+            "label": "认为市场波动是正常现象",
+            "support_cids": [
+              "c8",
+              "c25",
+              "c35",
+              "c36",
+              "c37"
+            ],
+            "support_count": 5
+          },
+          {
+            "label": "担忧市场波动背后存在更深层次问题",
+            "support_cids": [
+              "c5",
+              "c14",
+              "c16",
+              "c31",
+              "c39"
+            ],
+            "support_count": 5
+          }
+        ],
+        "representative_cids": [
+          "c2",
+          "c5",
+          "c14"
+        ],
+        "sentiment": {
+          "pos": 0.04,
+          "neg": 0.18,
+          "neu": 0.78,
+          "score": -0.14
+        },
+        "volume": {
+          "total": 50,
+          "used": 50,
+          "platforms": [
+            "hackernews"
+          ]
+        },
+        "coverage_note": "评论非全量，可能受平台与时间影响；基于 50 条公开评论。AI 摘要，不代表本台立场。",
+        "validation": {
+          "supported_ratio": 1.0,
+          "passed": true,
+          "latency_ms": 4700
+        },
+        "aigc": {
+          "model": "glm-4-flash-250414",
+          "prompt_version": "opinion_summary.v1-238af961",
+          "generated_at": "2027-01-01T10:10:06Z",
+          "generation_mode": "llm"
+        }
+      },
+      "conflict_flags": [
+        "P"
+      ]
+    },
+    {
+      "id": "4ca95e7aca26",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "Putin's ugly war on Ukraine enters its fifth year on February 24th.",
+          "para_index": 8,
+          "offset": 3025
+        },
+        {
+          "qid": "q2",
+          "text": "If you're reading this from America you know this may be the big energy theme…",
+          "para_index": 11,
+          "offset": 4378
+        },
+        {
+          "qid": "q3",
+          "text": "It doesn't get much attention but 2027 should welcome the largest ever jump…",
+          "para_index": 15,
+          "offset": 5814
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "number",
+          "value": "24",
+          "qid": "q1"
+        },
+        {
+          "type": "when",
+          "value": "February",
+          "qid": "q1"
+        },
+        {
+          "type": "where",
+          "value": "乌克兰",
+          "qid": "q1"
+        },
+        {
+          "type": "who",
+          "value": "Putin's",
+          "qid": "q1"
+        },
+        {
+          "type": "when",
+          "value": "may",
+          "qid": "q2"
+        },
+        {
+          "type": "where",
+          "value": "美国",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "2027",
+          "qid": "q3"
+        },
+        {
+          "type": "when",
+          "value": "2027",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "CNBC World News",
+        "published_at": "2026-12-31T17:02:05Z",
+        "fetched_at": "2027-01-01T10:07:05Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "Putin's ugly war on Ukraine enters its fifth year on February 24th. If you're reading this from America you know this may be the big energy theme… It doesn't get much attention but 2027 should welcome the largest ever jump…",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:09:39Z",
+        "input_chars": 221,
+        "output_tokens": 40,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "数字 2024 未在被引句中出现"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 0.75,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": [
+        "M"
+      ]
+    },
+    {
+      "id": "1dd87d29f052",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "China's military rehearsed operations in 2025 aimed at preventing U.S.",
+          "para_index": 0,
+          "offset": 0
+        },
+        {
+          "qid": "q2",
+          "text": "says Beijing wants the People's Liberation Army to be able to prevail in a…",
+          "para_index": 1,
+          "offset": 319
+        },
+        {
+          "qid": "q3",
+          "text": "By the PLA's centenary in August 2027",
+          "para_index": 2,
+          "offset": 446
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "number",
+          "value": "2025",
+          "qid": "q1"
+        },
+        {
+          "type": "when",
+          "value": "2025",
+          "qid": "q1"
+        },
+        {
+          "type": "where",
+          "value": "中国",
+          "qid": "q1"
+        },
+        {
+          "type": "who",
+          "value": "China's",
+          "qid": "q1"
+        },
+        {
+          "type": "where",
+          "value": "北京",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "2027",
+          "qid": "q3"
+        },
+        {
+          "type": "when",
+          "value": "August",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "CNBC World News",
+        "published_at": "2026-12-31T17:03:21Z",
+        "fetched_at": "2027-01-01T10:07:06Z"
+      },
+      "comments": [
+        {
+          "cid": "c1",
+          "text": ">> WASHINGTON — China is ramping up production of nuclear weapons, increasing pressure on Taiwan and becoming more distrustful of other nations, the Pentagon revealed Thursday in its annual report on the strength of the Chinese military. But why? All was well up until now ... Ro…",
+          "created_at": "2023-10-21T05:47:47.000Z",
+          "platform": "hackernews",
+          "likes": 0,
+          "lang": "en"
+        }
+      ],
+      "comment_stats": {
+        "total": 1,
+        "used": 0,
+        "platforms": [
+          "hackernews"
+        ],
+        "status": "insufficient"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "China's military rehearsed operations in 2025 aimed at preventing U.S. says Beijing wants the People's Liberation Army to be able to prevail in a… By the PLA's centenary in August 2027",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:09:46Z",
+        "input_chars": 182,
+        "output_tokens": 31,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "zhipu:http_400:3559ms; zhipu-47:http_429:691ms; deepseek:no_key; dashscope:no_key"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 0.7143,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": [
+        "M"
+      ]
+    },
+    {
+      "id": "3bb5155a866f",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "West Texas Intermediate futures gained 5.9% to settle at $80.87 a barrel.",
+          "para_index": 1,
+          "offset": 246
+        },
+        {
+          "qid": "q2",
+          "text": "Oil prices have cooled drastically from their 2026 highs",
+          "para_index": 2,
+          "offset": 320
+        },
+        {
+          "qid": "q3",
+          "text": "which saw both Brent and WTI futures trade well above $100",
+          "para_index": 2,
+          "offset": 379
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "number",
+          "value": "5.9%",
+          "qid": "q1"
+        },
+        {
+          "type": "number",
+          "value": "$80.87",
+          "qid": "q1"
+        },
+        {
+          "type": "who",
+          "value": "West Texas Intermediate",
+          "qid": "q1"
+        },
+        {
+          "type": "number",
+          "value": "2026",
+          "qid": "q2"
+        },
+        {
+          "type": "when",
+          "value": "2026",
+          "qid": "q2"
+        },
+        {
+          "type": "who",
+          "value": "Oil",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "$100",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "CNBC World News",
+        "published_at": "2026-12-31T20:07:56Z",
+        "fetched_at": "2027-01-01T10:07:06Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [
+        {
+          "text": "西德克萨斯中质原油期货上涨5.9%，收于每桶80.87美元。",
+          "qids": [
+            "q1"
+          ]
+        },
+        {
+          "text": "油价从2026年的高点大幅回落，当时布伦特和WTI期货都远超每桶100美元。",
+          "qids": [
+            "q2",
+            "q3"
+          ]
+        },
+        {
+          "text": "此次油价上涨是近五年来的最大年度涨幅。",
+          "qids": [
+            "q1"
+          ]
+        }
+      ],
+      "summary_mode": "S3",
+      "summary_v2": "西德克萨斯中质原油期货上涨5.9%，收于每桶80.87美元[q1]。油价从2026年的高点大幅回落，当时布伦特和WTI期货都远超每桶100美元[q2][q3]。此次油价上涨是近五年来的最大年度涨幅[q1]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:09:51Z",
+        "input_chars": 1017,
+        "output_tokens": 20,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 4728
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 1.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": [
+        "P"
+      ]
+    },
+    {
+      "id": "820509931043",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "The National Capital Planning Commission is holding an unusual gathering on…",
+          "para_index": 0,
+          "offset": 0
+        },
+        {
+          "qid": "q2",
+          "text": "NPR does not offer or accept money for coverage or interviews.",
+          "para_index": 1,
+          "offset": 166
+        },
+        {
+          "qid": "q3",
+          "text": "Anyone who makes such an offer or request is not an NPR employee and does not…",
+          "para_index": 1,
+          "offset": 229
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "who",
+          "value": "The National Capital Planning",
+          "qid": "q1"
+        },
+        {
+          "type": "who",
+          "value": "NPR",
+          "qid": "q2"
+        },
+        {
+          "type": "who",
+          "value": "Anyone",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "NPR Politics",
+        "published_at": "2026-12-31T22:52:55Z",
+        "fetched_at": "2027-01-01T10:07:08Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "The National Capital Planning Commission is holding an unusual gathering on… NPR does not offer or accept money for coverage or interviews. Anyone who makes such an offer or request is not an NPR employee and does not…",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:09:57Z",
+        "input_chars": 216,
+        "output_tokens": 38,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "summary_v2 长度 52 不在 80—160 字范围"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": []
+    },
+    {
+      "id": "9577991b84a8",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "despite overwhelming public comment opposing the project.",
+          "para_index": 0,
+          "offset": 195
+        },
+        {
+          "qid": "q2",
+          "text": "The 7-4 vote on both the preliminary and final approval for the proposal at…",
+          "para_index": 1,
+          "offset": 253
+        },
+        {
+          "qid": "q3",
+          "text": "3 meeting that advanced the concept proposal.",
+          "para_index": 1,
+          "offset": 422
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "number",
+          "value": "4",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "7",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "3",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "CNBC World News",
+        "published_at": "2026-12-31T23:47:54Z",
+        "fetched_at": "2027-01-01T10:07:08Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [
+        {
+          "text": "尽管公众强烈反对该项目，规划委员会仍批准了特朗普的华盛顿高尔夫球场项目。",
+          "qids": [
+            "q1"
+          ]
+        },
+        {
+          "text": "规划委员会以7-4的投票结果，在初步和最终审批阶段均批准了该提案。",
+          "qids": [
+            "q2"
+          ]
+        },
+        {
+          "text": "该项目概念提案的推进经过了3次会议的讨论。",
+          "qids": [
+            "q3"
+          ]
+        }
+      ],
+      "summary_mode": "S3",
+      "summary_v2": "尽管公众强烈反对该项目，规划委员会仍批准了特朗普的华盛顿高尔夫球场项目[q1]。规划委员会以7-4的投票结果，在初步和最终审批阶段均批准了该提案[q2]。该项目概念提案的推进经过了3次会议的讨论[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T10:10:01Z",
+        "input_chars": 1010,
+        "output_tokens": 19,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 4240
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": []
+    }
+  ]
+}
