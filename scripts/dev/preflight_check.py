@@ -36,8 +36,10 @@ def main():
     args = ap.parse_args()
 
     checks = []
-    for date, news in (("2027-01-01", "data/news.json"), ("2026-10-20", "data/archive/2026-10-20-pm.json")):
+    # 每期 lens 必须与该期归档 news 对照，不能拿当期 data/news.json 校验历史期次
+    for date in ("2027-01-02", "2027-01-01", "2026-10-20"):
         lens = f"data/lens/{date}.json"
+        news = f"data/archive/{date}.json"
         rc, out = run([sys.executable, "scripts/lens/verify_lens.py", "--lens", lens, "--news", news])
         checks.append((f"verify_lens {date}", rc == 0, out.splitlines()[-1] if out else ""))
         rc, out = run([sys.executable, "scripts/lens/scan_gate.py", "--lens", lens])
