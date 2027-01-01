@@ -1,0 +1,115 @@
+{
+  "schema_version": "3.0",
+  "date": "2026-10-20",
+  "generated_at": "2027-01-01T09:48:48Z",
+  "notice": "静态预生成问答，非实时 AI 对话；网关未配置时用于降级展示。",
+  "items": [
+    {
+      "news_id": "143c5ebd451d",
+      "q": "这条摘要的依据是什么？",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 CNBC World News 原文关键句：The 10-year Treasury note yield fell on Tuesday as investors digested more…。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
+    },
+    {
+      "news_id": "143c5ebd451d",
+      "q": "原文里有哪些关键数字？",
+      "a": "已抽取的关键数字包括：10、5.115%、2 basis points。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        },
+        {
+          "type": "quote",
+          "ref": "q2"
+        },
+        {
+          "type": "quote",
+          "ref": "q2"
+        }
+      ]
+    },
+    {
+      "news_id": "83412812302c",
+      "q": "这条摘要的依据是什么？",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 CNBC World News 原文关键句：General Motors narrowed its 2026 earnings guidance and raised its free cash…。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
+    },
+    {
+      "news_id": "83412812302c",
+      "q": "原文里有哪些关键数字？",
+      "a": "已抽取的关键数字包括：2026、$20、7%。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        },
+        {
+          "type": "quote",
+          "ref": "q2"
+        },
+        {
+          "type": "quote",
+          "ref": "q3"
+        }
+      ]
+    },
+    {
+      "news_id": "6fdb35e51762",
+      "q": "这条摘要的依据是什么？",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 CNBC World News 原文关键句：This is CNBC's live coverage of SpaceX's 2026 third-quarter earnings.。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
+    },
+    {
+      "news_id": "6fdb35e51762",
+      "q": "原文里有哪些关键数字？",
+      "a": "已抽取的关键数字包括：2026、8%、$2.8 billion。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        },
+        {
+          "type": "quote",
+          "ref": "q2"
+        },
+        {
+          "type": "quote",
+          "ref": "q3"
+        }
+      ]
+    },
+    {
+      "news_id": "07e0e0a0cf9d",
+      "q": "这条摘要的依据是什么？",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 CNBC World News 原文关键句：while facilities belonging to oil giant Saudi Aramco were targeted last week.。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
+    },
+    {
+      "news_id": "07e0e0a0cf9d",
+      "q": "原文里有哪些关键数字？",
+      "a": "材料不足以判断：原文摘录中未识别到明确数字。",
+      "citations": []
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "_sample": true,
+  "_notice": "合成联调样例，仅用于 A 侧前端开发与 --strict --lens 校验，不代表真实抓取结果。",
+  "_purpose": "S3 证据绑定完整 + 评论充足 + 无冲突",
+  "schema_version": "3.0",
+  "date": "2026-10-20",
+  "generated_at": "2027-01-01T09:10:17Z",
+  "config_hash": "dec598d233d9",
+  "articles": [
+    {
+      "id": "143c5ebd451d",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "10年期美债收益率周二下行逾2个基点至5.115%，30年期跌逾4个基点至5.426%。",
+          "para_index": 0,
+          "offset": 0
+        },
+        {
+          "qid": "q2",
+          "text": "9月新屋开工为122万套，低于经济学家预期的130万套。",
+          "para_index": 1,
+          "offset": 0
+        },
+        {
+          "qid": "q3",
+          "text": "投资者正等待本周初请失业金人数与下周美联储利率决议。",
+          "para_index": 2,
+          "offset": 0
+        },
+        {
+          "qid": "q4",
+          "text": "交易员预计美联储下周按兵不动的概率为82%，高于一个月前的42.4%。",
+          "para_index": 3,
+          "offset": 0
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "number",
+          "value": "5.115%",
+          "qid": "q1"
+        },
+        {
+          "type": "number",
+          "value": "5.426%",
+          "qid": "q1"
+        },
+        {
+          "type": "when",
+          "value": "9月",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "122万套",
+          "qid": "q2"
+        },
+        {
+          "type": "number",
+          "value": "82%",
+          "qid": "q4"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "CNBC World News",
+        "published_at": "2026-10-20T10:00:00Z",
+        "fetched_at": "2026-10-20T15:00:00Z"
+      },
+      "comments": [
+        {
+          "cid": "c1",
+          "text": "收益率走低主要是房市数据偏弱，不是政策转向。",
+          "created_at": "2026-10-20T12:00:00Z",
+          "platform": "hackernews",
+          "likes": 24,
+          "lang": "zh"
+        },
+        {
+          "cid": "c2",
+          "text": "82% 的定价变化一个月内从 42.4% 升上来，幅度很大。",
+          "created_at": "2026-10-20T12:00:00Z",
+          "platform": "hackernews",
+          "likes": 18,
+          "lang": "zh"
+        },
+        {
+          "cid": "c3",
+          "text": "仍然要等 PCE，通胀没下来之前不宜下结论。",
+          "created_at": "2026-10-20T12:00:00Z",
+          "platform": "hackernews",
+          "likes": 15,
+          "lang": "zh"
+        },
+        {
+          "cid": "c4",
+          "text": "30年期跌得比10年期多，曲线在变平。",
+          "created_at": "2026-10-20T12:00:00Z",
+          "platform": "hackernews",
+          "likes": 12,
+          "lang": "zh"
+        },
+        {
+          "cid": "c5",
+          "text": "新屋开工 122 万套确实低于预期，建筑商情绪也差。",
+          "created_at": "2026-10-20T12:00:00Z",
+          "platform": "hackernews",
+          "likes": 9,
+          "lang": "zh"
+        },
+        {
+          "cid": "c6",
+          "text": "这篇文章把基点和百分比解释得比较清楚。",
+          "created_at": "2026-10-20T12:00:00Z",
+          "platform": "hackernews",
+          "likes": 7,
+          "lang": "zh"
+        },
+        {
+          "cid": "c7",
+          "text": "美联储下周大概率按兵不动，市场已经price in。",
+          "created_at": "2026-10-20T12:00:00Z",
+          "platform": "hackernews",
+          "likes": 6,
+          "lang": "zh"
+        },
+        {
+          "cid": "c8",
+          "text": "劳动力短缺对建筑成本的影响被低估了。",
+          "created_at": "2026-10-20T12:00:00Z",
+          "platform": "hackernews",
+          "likes": 5,
+          "lang": "zh"
+        },
+        {
+          "cid": "c9",
+          "text": "关注周四初请数据，可能比房市更直接。",
+          "created_at": "2026-10-20T12:00:00Z",
+          "platform": "hackernews",
+          "likes": 4,
+          "lang": "zh"
+        },
+        {
+          "cid": "c10",
+          "text": "利率维持高位对房贷压力仍然明显。",
+          "created_at": "2026-10-20T12:00:00Z",
+          "platform": "hackernews",
+          "likes": 3,
+          "lang": "zh"
+        },
+        {
+          "cid": "c11",
+          "text": "数据本身有滞后性，别过度解读单月读数。",
+          "created_at": "2026-10-20T12:00:00Z",
+          "platform": "hackernews",
+          "likes": 2,
+          "lang": "zh"
+        },
+        {
+          "cid": "c12",
+          "text": "希望后续能附上不同期限收益率的完整曲线。",
+          "created_at": "2026-10-20T12:00:00Z",
+          "platform": "hackernews",
+          "likes": 1,
+          "lang": "zh"
+        }
+      ],
+      "comment_stats": {
+        "total": 12,
+        "used": 12,
+        "platforms": [
+          "hackernews"
+        ],
+        "status": "ok"
+      },
+      "claims": [
+        {
+          "text": "10年期美债收益率周二下行逾2个基点至5.115%，30年期跌逾4个基点至5.426%。",
+          "qids": [
+            "q1"
+          ]
+        },
+        {
+          "text": "9月新屋开工为122万套，低于经济学家预期的130万套。",
+          "qids": [
+            "q2"
+          ]
+        },
+        {
+          "text": "交易员预计美联储下周按兵不动的概率为82%，高于一个月前的42.4%。",
+          "qids": [
+            "q4"
+          ]
+        }
+      ],
+      "summary_mode": "S3",
+      "summary_v2": "10年期美债收益率周二下行逾2个基点至5.115%，30年期跌逾4个基点至5.426%[q1]。9月新屋开工为122万套，低于预期130万套[q2]。交易员预计美联储下周维持利率不变的概率为82%，高于一个月前的42.4%[q4]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "sample-fixture",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2026-10-20T15:00:00Z",
+        "input_chars": 420,
+        "output_tokens": 180,
+        "validation": {
+          "passed": true,
+          "retries": 0
+        },
+        "review_status": "auto",
+        "config_hash": "a1b2c3d4e5f6"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": 0.08,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": {
+        "text": "多数公开评论认为房市数据偏弱解释了收益率回落，但反复提醒不要据此断定政策转向；分歧集中在通胀与劳动力短缺的后续影响。",
+        "stances": [
+          {
+            "label": "数据偏弱主导，仍待通胀确认",
+            "support_cids": [
+              "c1",
+              "c3",
+              "c9"
+            ],
+            "support_count": 3
+          },
+          {
+            "label": "市场已提前定价按兵不动",
+            "support_cids": [
+              "c2",
+              "c7"
+            ],
+            "support_count": 2
+          }
+        ],
+        "representative_cids": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "sentiment": {
+          "pos": 0.25,
+          "neg": 0.33,
+          "neu": 0.42,
+          "score": -0.08
+        },
+        "volume": {
+          "total": 12,
+          "used": 12,
+          "platforms": [
+            "hackernews"
+          ]
+        },
+        "coverage_note": "评论非全量，可能受平台与时间影响；基于 12 条公开评论。",
+        "validation": {
+          "supported_ratio": 1.0,
+          "passed": true
+        },
+        "aigc": {
+          "model": "sample-fixture",
+          "prompt_version": "opinion_summary.v1-238af961",
+          "generated_at": "2026-10-20T15:00:00Z"
+        }
+      },
+      "conflict_flags": []
+    }
+  ],
+  "metrics": {
+    "polarity_gap": {
+      "value": 0.0,
+      "target": 0.25,
+      "pass": true,
+      "mean": 0.0,
+      "over_target_count": 0
+    },
+    "key_fact_coverage": {
+      "value": 1.0,
+      "target": 0.8,
+      "pass": true,
+      "facts_covered": 5,
+      "facts_total": 5
+    },
+    "unsupported_rate": {
+      "value": 0.0,
+      "target": 0.05,
+      "pass": true,
+      "claims_unsupported": 0,
+      "claims_total": 3
+    },
+    "opinion_gap": {
+      "value": 0.08,
+      "target": 0.3,
+      "pass": true,
+      "available_count": 1,
+      "over_target_count": 0
+    },
+    "stance_support_rate": {
+      "value": 1.0,
+      "target": 1.0,
+      "pass": true,
+      "stances_supported": 2,
+      "stances_total": 2
+    },
+    "stability": {
+      "value": null,
+      "target": 0.85,
+      "pass": null,
+      "note": "S0 确定性抽取为 1.0；S3 未做三次采样时为 null"
+    },
+    "conflict_rate": {
+      "value": 0.0,
+      "target": null,
+      "pass": null,
+      "conflict_count": 0,
+      "compared_count": 1
+    },
+    "latency_cost": {
+      "value": {
+        "avg_latency_s": 0.0,
+        "avg_cost_cny": 0.0
+      },
+      "target": {
+        "max_latency_s": 20,
+        "max_cost_cny": 0.01
+      },
+      "pass": true
+    },
+    "review_sample": {
+      "ratio": 0.2,
+      "reviewed": 0,
+      "agreement": null,
+      "note": "待人工抽检 20% 后填写一致率，未抽检不虚报"
+    }
+  }
+}

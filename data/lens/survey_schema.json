@@ -1,0 +1,162 @@
+{
+  "schema_version": "3.0",
+  "generated_at": "2027-01-01T09:03:59Z",
+  "title": "WorldPulse Daily 读者信任轻实验（课程研究）",
+  "consent": {
+    "required": true,
+    "text": "本问卷仅用于《人工智能与电子商务》课程论文研究，匿名收集，不收集姓名、学号、手机号；IP 仅存哈希；可随时退出，数据保留不超过 6 个月。勾选同意后方可进入。",
+    "non_official_notice": "本页为课程研究，非新闻平台官方调研。"
+  },
+  "groups": [
+    {
+      "id": "C1",
+      "label": "仅摘要",
+      "show": [
+        "summary_v2"
+      ]
+    },
+    {
+      "id": "C2",
+      "label": "仅原文与评论",
+      "show": [
+        "source_quotes",
+        "opinion_summary"
+      ]
+    },
+    {
+      "id": "C3",
+      "label": "并排三信号",
+      "show": [
+        "summary_v2",
+        "source_quotes",
+        "opinion_summary"
+      ]
+    }
+  ],
+  "assignment": "组间随机，页内等概率",
+  "materials": {
+    "fixed_conflict": "从 cases.json 选 1 条高冲突新闻作固定题",
+    "baseline": "另选 1 条无冲突新闻作基线"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "scale",
+      "min": 1,
+      "max": 7,
+      "text": "这条新闻摘要的可信度如何？",
+      "construct": "可信度"
+    },
+    {
+      "id": "Q2",
+      "type": "scale",
+      "min": 1,
+      "max": 7,
+      "text": "你觉得这条摘要准确反映原文的程度如何？",
+      "construct": "感知准确性"
+    },
+    {
+      "id": "Q3",
+      "type": "scale",
+      "min": 1,
+      "max": 7,
+      "text": "你愿意转发这条新闻的程度如何？",
+      "construct": "转发意愿"
+    },
+    {
+      "id": "Q4",
+      "type": "boolean",
+      "text": "你是否点开了原文链接？",
+      "construct": "是否打开原文"
+    },
+    {
+      "id": "Q5",
+      "type": "multi",
+      "options": [
+        "摘要",
+        "原文",
+        "评论",
+        "热度",
+        "来源"
+      ],
+      "text": "做判断时你主要依据哪些信息？",
+      "construct": "判断依据"
+    },
+    {
+      "id": "Q6",
+      "type": "scale",
+      "min": 1,
+      "max": 7,
+      "text": "我能够分辨新闻摘要与原文事实的差别。",
+      "construct": "新闻素养"
+    },
+    {
+      "id": "Q7",
+      "type": "scale",
+      "min": 1,
+      "max": 7,
+      "text": "我了解新闻摘要通常由算法或 AI 生成。",
+      "construct": "新闻素养"
+    },
+    {
+      "id": "Q8",
+      "type": "scale",
+      "min": 1,
+      "max": 7,
+      "text": "遇到冲突信息时，我会主动核对多个来源。",
+      "construct": "新闻素养"
+    },
+    {
+      "id": "Q9",
+      "type": "scale",
+      "min": 1,
+      "max": 7,
+      "text": "我日常使用 AI 摘要类工具的频率。",
+      "construct": "AI 使用频率"
+    },
+    {
+      "id": "Q10",
+      "type": "scale",
+      "min": 1,
+      "max": 7,
+      "text": "我对这类新闻聚合平台的整体信任程度。",
+      "construct": "平台信任"
+    },
+    {
+      "id": "ATTN",
+      "type": "single",
+      "options": [
+        "完全没有注意",
+        "注意到了：请选择本项以确认认真作答"
+      ],
+      "text": "注意力检查：阅读本页时你是否看到这句话？",
+      "construct": "注意力检查"
+    }
+  ],
+  "sample_target": {
+    "per_group_min": 30,
+    "total": "90—120"
+  },
+  "privacy": {
+    "collect": [
+      "group",
+      "answers",
+      "material_news_id",
+      "result_code",
+      "ip_hash"
+    ],
+    "forbid": [
+      "姓名",
+      "学号",
+      "手机号",
+      "邮箱",
+      "原始 IP"
+    ],
+    "retention_days": 180
+  },
+  "submission": {
+    "online_endpoint": "/api/survey",
+    "offline_export": "survey_<date>.csv",
+    "result_code": "提交后显示 8 位结果码，不回传身份信息"
+  }
+}

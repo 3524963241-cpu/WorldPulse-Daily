@@ -18,7 +18,26 @@
       "published_at": "2026-10-20T13:13:45Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/10/20/us-treasury-yields-investors-economy.html",
-      "heat": 96
+      "heat": 96,
+      "summary_v2": "周二，10年期国债收益率因投资者消化更多信息而下跌[q1]。基准收益率下降超过2个基点，报5.115%[q2]。同时，30年期国债债券收益率下降超过4个基点至5.426%[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T09:47:22Z",
+        "input_chars": 1028,
+        "output_tokens": 19,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 3130
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      }
     },
     {
       "id": "da1ef6ccfeae",
@@ -50,7 +69,26 @@
       "published_at": "2026-10-20T13:46:36Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/10/20/general-motors-gm-earnings-q3-2026.html",
-      "heat": 91
+      "heat": 91,
+      "summary_v2": "通用汽车收窄了2026年的盈利指引并提高了自由现金流...[q1]。通用汽车宣布了一项价值20亿美元的新多年股票回购计划...[q2]。通用汽车公司前景展望导致其股票在周二交易中下跌了近7%...[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T09:47:25Z",
+        "input_chars": 1046,
+        "output_tokens": 19,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 2993
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      }
     },
     {
       "id": "c8aa790019fa",
@@ -82,7 +120,26 @@
       "published_at": "2026-10-20T13:33:06Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/10/20/spacex-spcx-earnings-live-updates-q3-2026html.html",
-      "heat": 90
+      "heat": 90,
+      "summary_v2": "SpaceX 于 2026 年第三季度发布了财报，这是 CNBC 的实时报道[q1]。财报发布后，SpaceX 股票在周二盘后交易中上涨了约 8%[q2]。SpaceX 在一份声明中称，其录得了 2.8 亿美元的营业收入[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T09:47:28Z",
+        "input_chars": 1052,
+        "output_tokens": 29,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 3188
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      }
     },
     {
       "id": "07e0e0a0cf9d",
@@ -146,7 +203,26 @@
       "published_at": "2026-10-20T07:03:02Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/10/20/south-korea-elice-plunges-in-market-debut.html",
-      "heat": 86
+      "heat": 86,
+      "summary_v2": "韩国人工智能服务公司 Elice Group 的股票在市场首次亮相时暴跌了 30%.[q1]。Elice 的首次亮相表明，人工智能基础设施贸易已经从 '不惜一切代价建设' 的阶段转移.[q2]。该地区的新上市可能将以这种风险溢价定价.[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T09:47:46Z",
+        "input_chars": 1067,
+        "output_tokens": 26,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 2448
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      }
     },
     {
       "id": "25bbe8b519e3",
@@ -162,7 +238,26 @@
       "published_at": "2026-10-20T03:59:35Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/10/20/indonesia-msci-inflation-interest-rate-.html",
-      "heat": 86
+      "heat": 86,
+      "summary_v2": "花旗银行预计印尼央行将提前加息 50 个基点至 6.25%[q1]。MSCI 考虑将印度尼西亚评级从‘关联’调整为‘独立’[q2]。印尼股市在当局宣布采取措施后周二回升约 3%[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T09:47:48Z",
+        "input_chars": 1049,
+        "output_tokens": 24,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 2305
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      }
     },
     {
       "id": "1fe44c6c0b60",
@@ -178,7 +273,26 @@
       "published_at": "2026-10-20T11:03:52Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/10/20/nx-s1-6007897/trump-makes-russia-friendly-moves-as-he-looks-for-a-way-to-end-the-war-with-ukraine",
-      "heat": 85
+      "heat": 85,
+      "summary_v2": "特朗普与俄罗斯的关系出现波动，他近期采取了友好的立场[q1]。民主党和共和党都反对特朗普采取更友好的立场[q2]。两党参议员都批评了特朗普决定解除柴油限制[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T09:47:50Z",
+        "input_chars": 1054,
+        "output_tokens": 19,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 2230
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      }
     },
     {
       "id": "0bff96f0f8a4",
@@ -194,7 +308,26 @@
       "published_at": "2026-10-20T09:50:15Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/10/20/brent-crude-holds-near-five-month-high-middle-east-tension.html",
-      "heat": 85
+      "heat": 85,
+      "summary_v2": "也门胡塞武装于周一表示，他们发起了多次袭击[q1]。布伦特原油期货价格上涨至每桶 111.05 美元，创五个月新高[q2]。截至格林尼治标准时间 0810 分，布伦特原油期货价格为每桶 110.80 美元，上涨了 1.25 美元或 1.1%[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T09:47:53Z",
+        "input_chars": 1037,
+        "output_tokens": 28,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 3013
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      }
     },
     {
       "id": "70004515a034",
@@ -226,7 +359,26 @@
       "published_at": "2026-10-20T11:03:48Z",
       "source": "NPR World",
       "url": "https://www.npr.org/2026/10/20/nx-s1-6007865/former-u-s-ambassador-on-trumps-recent-moves-to-embrace-russia",
-      "heat": 81
+      "heat": 81,
+      "summary_v2": "特朗普在非常出人意料的时间点主动与俄罗斯大使交谈[q1]。特朗普在2018年与普京的著名峰会上首次被质询[q2]。在类似情况下，特朗普的行为在100年来的外交史上都极为罕见[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T09:48:04Z",
+        "input_chars": 1037,
+        "output_tokens": 19,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 3135
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      }
     },
     {
       "id": "37ca137d145b",
@@ -258,7 +410,26 @@
       "published_at": "2026-10-20T10:02:57Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/10/20/france-protests-curfews-macron-gulf-trip.html",
-      "heat": 81
+      "heat": 81,
+      "summary_v2": "法国在 2015 年启动了国内军事行动以应对恐怖主义威胁[q1]。总理 Sébastien Lecornu 表示当局计划动员更多力量维护秩序[q2]。Lecornu 还提到，将在必要时实施新的宵禁措施[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T09:48:17Z",
+        "input_chars": 1046,
+        "output_tokens": 25,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 2969
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      }
     },
     {
       "id": "6f603fa18881",
@@ -274,7 +445,26 @@
       "published_at": "2026-10-20T12:32:19Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/10/20/alberta-canada-vote-remain.html",
-      "heat": 79
+      "heat": 79,
+      "summary_v2": "76% 的艾伯塔省居民支持卡尼留在加拿大，而 24% 的居民持相反意见[q1]。卡尼表示，艾伯塔省居民做出了明确的选择[q2]。卡尼认为，加拿大比其组成部分的总和更强大[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T09:48:20Z",
+        "input_chars": 1008,
+        "output_tokens": 22,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 2935
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      }
     },
     {
       "id": "6480d3c0fc5f",
@@ -290,7 +480,26 @@
       "published_at": "2026-10-20T01:53:34Z",
       "source": "CNBC World News",
       "url": "https://www.cnbc.com/2026/10/20/vance-israel-netanyahu-midterms-election-.html",
-      "heat": 76
+      "heat": 76,
+      "summary_v2": "特朗普表示支持以色列领导人内塔尼亚胡的连任，这是美国政坛最有力的背书之一[q1][q2]。特朗普的表态对中期选举的焦点产生影响，JD Vance对此表示关注[q1][q3]。特朗普认为他的支持是内塔尼亚胡连任的最有效背书[q2]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-01T09:48:24Z",
+        "input_chars": 1032,
+        "output_tokens": 22,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 3385
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      }
     },
     {
       "id": "47a59471f3d4",

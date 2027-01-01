@@ -1,0 +1,27 @@
+{
+  "schema_version": "3.0",
+  "generated_at": "2027-01-01T09:03:59Z",
+  "cases": [],
+  "_template": {
+    "case_id": "P-20261020-01",
+    "scope": "own",
+    "platform": "CNBC World News",
+    "signals": {
+      "summary": "摘要原文短句，≤ 80 字",
+      "raw_a": "原文关键句或聚合评分描述，≤ 80 字",
+      "raw_b": "高赞评论或另一原始信号短句，≤ 80 字"
+    },
+    "conflict_type": "P",
+    "evidence": {
+      "quotes": [
+        "短引文"
+      ],
+      "screenshot_files": [
+        "截图文件名，仅人工摘录外部案例使用"
+      ]
+    },
+    "captured_at": "YYYY-MM-DD",
+    "url": "https://..."
+  },
+  "_notice": "外部五平台案例必须人工摘录，不批量采集；本模板仅作字段示例，不计入 cases 数组。"
+}
