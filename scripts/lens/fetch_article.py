@@ -77,7 +77,11 @@ def _jsonld_article_body(soup: BeautifulSoup) -> str:
 
 
 def _extract_paragraphs(html: str) -> list[str]:
-    soup = BeautifulSoup(html, "lxml")
+    # lxml 优先（容错更好），缺失时回退标准库 html.parser，避免环境差异导致整批失败
+    try:
+        soup = BeautifulSoup(html, "lxml")
+    except Exception:
+        soup = BeautifulSoup(html, "html.parser")
     for tag in soup(["script", "style", "noscript", "svg", "form", "iframe"]):
         tag.decompose()
 
