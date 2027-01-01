@@ -79,6 +79,15 @@ def main():
                    "console.log('CORS OK');"])
     checks.append(("CORS 白名单与 Retry-After", rc == 0, out.splitlines()[-1] if out else ""))
 
+    # 翻译备用链与退出码 3 受控降级（防止配额耗尽再次触发失败邮件）
+    upd = open(os.path.join(ROOT, "scripts", "update_news.py"), encoding="utf-8").read()
+    yml = open(os.path.join(ROOT, ".github", "workflows", "update.yml"), encoding="utf-8").read()
+    tr_ok = ('"zhipu,gtx"' in upd and 'provider == "zhipu"' in upd
+             and 'if [ "$code" -eq 3 ]' in yml and 'degraded=true' in yml
+             and "ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}" in yml)
+    checks.append(("翻译备用链与退出码3降级", tr_ok,
+                   "zhipu 备用 + 退出码 3 warning 降级" if tr_ok else "备用链或降级逻辑缺失"))
+
     # 敏感文件
     secrets = [p for p in (".env", ".env.local", ".env.production")
                if os.path.exists(os.path.join(ROOT, p))]
