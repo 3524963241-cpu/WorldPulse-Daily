@@ -1,0 +1,76 @@
+{
+  "schema_version": "3.0",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T10:10:06Z",
+  "notice": "静态预生成问答，非实时 AI 对话；网关未配置时用于降级展示。",
+  "items": [
+    {
+      "news_id": "5cd6e3dd3317",
+      "q": "这条摘要的依据是什么？",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 NPR Politics 原文关键句：President Donald Trump says EPA Administrator Lee Zeldin will also serve as…。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
+    },
+    {
+      "news_id": "5cd6e3dd3317",
+      "q": "原文里有哪些关键数字？",
+      "a": "材料不足以判断：原文摘录中未识别到明确数字。",
+      "citations": []
+    },
+    {
+      "news_id": "1909710c75c7",
+      "q": "这条摘要的依据是什么？",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 NPR World 原文关键句：President Trump has suggested Taiwan is a part of China.。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
+    },
+    {
+      "news_id": "1909710c75c7",
+      "q": "原文里有哪些关键数字？",
+      "a": "材料不足以判断：原文摘录中未识别到明确数字。",
+      "citations": []
+    },
+    {
+      "news_id": "a94c2e86a320",
+      "q": "这条摘要的依据是什么？",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 NPR World 原文关键句：Taiwan pushes back against President Trump's recent suggestions that the…。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
+    },
+    {
+      "news_id": "a94c2e86a320",
+      "q": "原文里有哪些关键数字？",
+      "a": "材料不足以判断：原文摘录中未识别到明确数字。",
+      "citations": []
+    },
+    {
+      "news_id": "1ad82fc1e443",
+      "q": "这条摘要的依据是什么？",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 NPR World 原文关键句：NPR's A Martinez speaks with Ali Vaez。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
+    },
+    {
+      "news_id": "1ad82fc1e443",
+      "q": "原文里有哪些关键数字？",
+      "a": "材料不足以判断：原文摘录中未识别到明确数字。",
+      "citations": []
+    }
+  ]
+}

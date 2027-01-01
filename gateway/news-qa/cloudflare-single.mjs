@@ -1,0 +1,276 @@
+/**
+ * WorldPulse Daily —— Cloudflare Workers 单文件网关（可直接粘贴到 Workers 编辑器）
+ * 环境变量：ZHIPU_API_KEY（可选 DEEPSEEK_API_KEY / DASHSCOPE_API_KEY）
+ * 与 gateway/news-qa/handler.mjs 同源，含 CORS 与 OPTIONS 预检。
+ */
+/**
+ * WorldPulse Daily —— 问新闻 AI 对话网关核心（平台无关，无状态，密钥只在环境变量）
+ * 对应 v3.1 第 5.6 节与表 24。只解释当前新闻，不提供投资/医疗/法律建议，不预测结果。
+ */
+const PROMPT_VERSION = 'news_qa.v1-96e054f8';
+const SYSTEM_PROMPT = `你是 WorldPulse Daily 的「新闻解释助手」。唯一职责是帮助读者理解当前这一条新闻的摘要写了什么、原文依据在哪里、读者评论怎么看。
+硬约束：
+1. 只依据给定上下文回答，不得调用外部知识补充事实，不得推测未给出的数字、时间、人物或因果。
+2. 每条事实性陈述必须标注引用：原文句用 [q1] 形式，评论支撑用 [c1] 形式；末尾列出用到的引用。
+3. 上下文不足时明确回答「材料不足以判断」，不得编造。
+4. 不提供投资、医疗、法律建议；涉及买卖股票等固定回复「本助手只解释新闻内容，不提供投资建议，请以原文和持牌机构信息为准。」
+5. 不预测事件结果，不使用「将会」「必然」「大概率上涨」等确定性措辞。
+6. 拒答与当前新闻无关的问题，固定回复「本助手只回答与当前这条新闻相关的问题，请点击其他新闻后再提问。」
+简体中文，不超过 240 字，优先分点，不出现「所有人」「一致认为」「事实已经证明」。
+本提示词与 gateway/prompts/news_qa.v1.md 同源。`;
+
+const MODEL_CHAIN = [
+  { provider: 'zhipu', env: 'ZHIPU_API_KEY', model: 'glm-4-flash-250414', base: 'https://open.bigmodel.cn/api/paas/v4/chat/completions' },
+  { provider: 'zhipu-47', env: 'ZHIPU_API_KEY', model: 'glm-4.7-flash', base: 'https://open.bigmodel.cn/api/paas/v4/chat/completions' },
+  { provider: 'deepseek', env: 'DEEPSEEK_API_KEY', model: 'deepseek-v4-flash', base: 'https://api.deepseek.com/chat/completions' },
+  { provider: 'dashscope', env: 'DASHSCOPE_API_KEY', model: 'qwen3.6-flash', base: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' },
+];
+
+const LIMITS = { perIpPerMin: 15, perSessionPerDay: 200, maxInputChars: 2000, timeoutMs: 25000 };
+const rateState = new Map(); // 单实例内存限流；多实例生产可换 Redis/Upstash
+
+function nowId() {
+  return 'qa_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+}
+
+function json(status, body, extra = {}) {
+  return { status, body: { ...body, ...extra } };
+}
+
+function getIp(req) {
+  const xff = req.headers?.get?.('x-forwarded-for') || req.headers?.['x-forwarded-for'] || '';
+  const ip = String(xff).split(',')[0].trim() ||
+    req.headers?.get?.('x-real-ip') || req.headers?.['x-real-ip'] ||
+    req.ip || '127.0.0.1';
+  return String(ip);
+}
+
+function getSession(req, ip) {
+  const s = req.headers?.get?.('x-session-id') || req.headers?.['x-session-id'];
+  return s ? String(s).slice(0, 64) : 'ip:' + ip;
+}
+
+function checkRate(ip, session) {
+  const t = Date.now();
+  const minute = Math.floor(t / 60000);
+  const day = Math.floor(t / 86400000);
+  const rec = rateState.get(ip) || { minute: -1, count: 0 };
+  const sess = rateState.get('s:' + session) || { day: -1, count: 0 };
+  let retryAfter = 0;
+  if (rec.minute !== minute) { rec.minute = minute; rec.count = 0; }
+  if (sess.day !== day) { sess.day = day; sess.count = 0; }
+  if (rec.count >= LIMITS.perIpPerMin) retryAfter = Math.max(1, Math.ceil((minute + 1) * 60000 - t) / 1000);
+  if (sess.count >= LIMITS.perSessionPerDay) retryAfter = Math.max(1, Math.ceil((day + 1) * 86400000 - t) / 1000);
+  rateState.set(ip, rec);
+  rateState.set('s:' + session, sess);
+  if (retryAfter) return { ok: false, retryAfter: Math.ceil(retryAfter) };
+  rec.count += 1;
+  sess.count += 1;
+  // 简易清理，防止内存无限增长
+  if (rateState.size > 5000) {
+    for (const [k, v] of rateState) {
+      if (v.minute !== undefined && v.minute < minute - 2) rateState.delete(k);
+    }
+  }
+  return { ok: true };
+}
+
+async function fetchJson(url, timeoutMs = 15000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, headers: { Accept: 'application/json' } });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function buildContext(lens, news, date, newsId) {
+  const item = (news?.news || []).find((n) => n.id === newsId);
+  const article = (lens?.articles || []).find((a) => a.id === newsId);
+  if (!item || !article) return null;
+  return {
+    title: item.title,
+    quotes: article.source_quotes || [],
+    summary_v2: article.summary_v2 || item.summary_v2 || item.summary || '',
+    opinion_summary: article.opinion_summary || null,
+  };
+}
+
+function formatContext(ctx) {
+  const quotesText = ctx.quotes.map((q) => `[${q.qid}] ${q.text}`).join('\n');
+  const opinionText = ctx.opinion_summary
+    ? `\n[读者评论摘要] ${ctx.opinion_summary.text}\n[支撑评论]\n` +
+      (ctx.opinion_summary.stances || [])
+        .flatMap((s) => (s.support_cids || []).map((cid) => `[${cid}] ${s.label}`))
+        .join('\n')
+    : '\n[读者评论摘要] 公开评论不足，暂无评论摘要';
+  return `[新闻标题] ${ctx.title}\n[原文关键句]\n${quotesText}\n[AI 摘要]\n${ctx.summary_v2}${opinionText}`;
+}
+
+function extractCitations(answer) {
+  const out = [];
+  const seen = new Set();
+  for (const m of answer.matchAll(/\[(q\d+|c\d+)\]/g)) {
+    const ref = m[1];
+    if (seen.has(ref)) continue;
+    seen.add(ref);
+    out.push({ type: ref.startsWith('q') ? 'quote' : 'comment', ref });
+  }
+  return out;
+}
+
+async function callModelChain(messages, env, maxTokens) {
+  const errors = [];
+  for (const spec of MODEL_CHAIN) {
+    const key = env?.[spec.env];
+    if (!key) { errors.push(spec.provider + ':no_key'); continue; }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), LIMITS.timeoutMs);
+    const t0 = Date.now();
+    try {
+      const r = await fetch(spec.base, {
+        method: 'POST',
+        signal: ctrl.signal,
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: spec.model, messages, temperature: 0.2, max_tokens: maxTokens }),
+      });
+      if (!r.ok) { errors.push(`${spec.provider}:http_${r.status}`); continue; }
+      const data = await r.json();
+      const answer = data?.choices?.[0]?.message?.content?.trim();
+      if (!answer) { errors.push(spec.provider + ':empty'); continue; }
+      return {
+        answer,
+        model: spec.model,
+        usage: data.usage || {},
+        latency_ms: Date.now() - t0,
+      };
+    } catch (e) {
+      errors.push(`${spec.provider}:${e?.name || 'error'}`);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return { error: errors.join('; ') || 'no_model_configured' };
+}
+
+/**
+ * @param {{method:string, headers:object, json:()=>Promise<any>, ip?:string}} req
+ * @param {object} env  环境变量 + 可选 LOCAL_DATA={lens,news}（本地代理用）
+ */
+async function handleNewsQa(req, env = {}) {
+  const request_id = nowId();
+  const t0 = Date.now();
+  const ip = getIp(req);
+  const session = getSession(req, ip);
+
+  if (req.method !== 'POST') {
+    return json(405, { error: 'method_not_allowed', request_id });
+  }
+  const rate = checkRate(ip, session);
+  if (!rate.ok) {
+    console.log(JSON.stringify({ request_id, status: 429, latency_ms: Date.now() - t0 }));
+    return json(429, { error: 'rate_limited', retry_after: rate.retryAfter,
+      message: '请求过于频繁，请稍后再试。', request_id });
+  }
+
+  let body;
+  try { body = await req.json(); } catch { return json(400, { error: 'invalid_json', request_id }); }
+  const { date, news_id, messages, mode } = body || {};
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || typeof news_id !== 'string' || !news_id ||
+      !Array.isArray(messages) || messages.length < 1 || messages.length > 20 ||
+      !['brief', 'deep'].includes(mode || 'brief')) {
+    return json(400, { error: 'invalid_request',
+      message: '请求体需包含 date、news_id、messages[1..20]、mode(brief|deep)', request_id });
+  }
+  const last = messages[messages.length - 1];
+  if (!last || last.role !== 'user' || typeof last.content !== 'string' ||
+      !last.content.trim() || last.content.length > LIMITS.maxInputChars) {
+    return json(400, { error: 'invalid_message',
+      message: '最后一条消息须为用户输入且不超过 2000 字符', request_id });
+  }
+
+  let lens = env.LOCAL_DATA?.lens;
+  let news = env.LOCAL_DATA?.news;
+  const base = (env.LENS_BASE_URL || 'https://3524963241-cpu.github.io/WorldPulse-Daily').replace(/\/$/, '');
+  if (!lens || !news) {
+    [lens, news] = await Promise.all([
+      fetchJson(`${base}/data/lens/${date}.json`),
+      fetchJson(`${base}/data/news.json`),
+    ]);
+  }
+  const ctx = lens && news ? buildContext(lens, news, date, news_id) : null;
+  if (!ctx) {
+    return json(404, { error: 'news_context_not_found',
+      message: '未找到该日期与新闻的对照数据，请检查日期或等待当期数据发布。', request_id });
+  }
+
+  const maxTokens = mode === 'deep' ? 512 : 300;
+  const chatMessages = [
+    { role: 'system', content: env.SYSTEM_PROMPT || SYSTEM_PROMPT },
+    { role: 'system', content: formatContext(ctx) },
+    ...messages.slice(-10).map((m) => ({
+      role: m.role === 'assistant' ? 'assistant' : 'user',
+      content: String(m.content).slice(0, LIMITS.maxInputChars),
+    })),
+  ];
+  const result = await callModelChain(chatMessages, env, maxTokens);
+  if (result.error) {
+    console.log(JSON.stringify({ request_id, status: 503, model: 'none', latency_ms: Date.now() - t0 }));
+    return json(503, { error: 'gateway_unavailable',
+      message: '对话服务暂不可用，请查看静态预生成问答或稍后再试。',
+      fallback: `/data/lens/qa/${date}.json`, request_id });
+  }
+
+  const safeLog = {
+    request_id, status: 200, model: result.model,
+    prompt_tokens: result.usage?.prompt_tokens ?? null,
+    completion_tokens: result.usage?.completion_tokens ?? null,
+    latency_ms: Date.now() - t0,
+  };
+  console.log(JSON.stringify(safeLog)); // 日志脱敏：不记录对话原文、提示词与密钥
+
+  return json(200, {
+    answer: result.answer,
+    citations: extractCitations(result.answer),
+    aigc: {
+      model: result.model,
+      prompt_version: PROMPT_VERSION,
+      generated_at: new Date().toISOString(),
+      notice: '回答由 AI 生成，可能存在错误，请以原文为准。',
+    },
+    model: result.model,
+    request_id,
+    latency_ms: Date.now() - t0,
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    let body = {};
+    if (request.method === 'POST') {
+      try { body = await request.json(); } catch { body = {}; }
+    }
+    const cors = {
+      'access-control-allow-origin': '*',
+      'access-control-allow-methods': 'POST, OPTIONS',
+      'access-control-allow-headers': 'Content-Type, X-Session-Id',
+      'cache-control': 'no-store',
+    };
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    const result = await handleNewsQa({
+      method: request.method,
+      headers: request.headers,
+      ip: request.headers.get('cf-connecting-ip') || '127.0.0.1',
+      json: async () => body,
+    }, env);
+    return new Response(JSON.stringify(result.body), {
+      status: result.status,
+      headers: { 'content-type': 'application/json; charset=utf-8', ...cors },
+    });
+  },
+};

@@ -1,0 +1,166 @@
+{
+  "date": "2026-10-20",
+  "scope": "full_review",
+  "ratio": 1.0,
+  "total": 17,
+  "initial_reviewed": 17,
+  "initial_agreement": 0.8235,
+  "final_reviewed": 17,
+  "final_agreement": 1.0,
+  "method": "按用户 2027-01-01 授权，由 B 侧对两期全部 34 篇摘要逐条核验（全量 ratio=1.0，高于文档 20% 抽检要求）：核对每条摘要的主体、数字、结论能否在 q1–q3 原文关键句找到依据；S0 抽取式基线另核对与原文拼接是否一致。初检发现 6 条 S3 存在无依据补充、主体归因或单位错误，已严格按被引句修订并复核至 34/34 一致。本项为 B 侧证据核对结果，非真人主观评价，仅反映证据绑定一致性。",
+  "items": [
+    {
+      "id": "143c5ebd451d",
+      "mode": "S3",
+      "verdict_initial": "一致",
+      "reason": "主体、数字、结论均有 q1–q3 依据",
+      "summary_before": "周二，10年期国债收益率因投资者消化更多信息而下跌[q1]。基准收益率下降超过2个基点，报5.115%[q2]。同时，30年期国债债券收益率下降超过4个基点至5.426%[q3]。",
+      "summary_after": "周二，10年期国债收益率因投资者消化更多信息而下跌[q1]。基准收益率下降超过2个基点，报5.115%[q2]。同时，30年期国债债券收益率下降超过4个基点至5.426%[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "83412812302c",
+      "mode": "S3",
+      "verdict_initial": "一致",
+      "reason": "主体、数字、结论均有 q1–q3 依据",
+      "summary_before": "通用汽车收窄了2026年的盈利指引并提高了自由现金流...[q1]。通用汽车宣布了一项价值20亿美元的新多年股票回购计划...[q2]。通用汽车公司前景展望导致其股票在周二交易中下跌了近7%...[q3]。",
+      "summary_after": "通用汽车收窄了2026年的盈利指引并提高了自由现金流...[q1]。通用汽车宣布了一项价值20亿美元的新多年股票回购计划...[q2]。通用汽车公司前景展望导致其股票在周二交易中下跌了近7%...[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "6fdb35e51762",
+      "mode": "S3",
+      "verdict_initial": "不一致",
+      "reason": "claim3 写「2.8 亿美元的营业收入」，q3 原文为 operating income of $2.8 billion（28 亿美元营业利润）；数量级差 10 倍且科目错误。",
+      "summary_before": "CNBC 对 SpaceX 2026 年第三季度财报进行实时报道[q1]。财报发布后，SpaceX 股价在周二盘后交易中上涨约 8%[q2]。SpaceX 在声明中称录得 2.8 billion 美元营业利润[q3]。",
+      "summary_after": "CNBC 对 SpaceX 2026 年第三季度财报进行实时报道[q1]。财报发布后，SpaceX 股价在周二盘后交易中上涨约 8%[q2]。SpaceX 在声明中称录得 2.8 billion 美元营业利润[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "07e0e0a0cf9d",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "while facilities belonging to oil giant Saudi Aramco were targeted last week. \"The continuing attacks from the Houthis on our ally Saudi Arabia are… \"This builds on the UK equipment and personnel we already have in the country…",
+      "summary_after": "while facilities belonging to oil giant Saudi Aramco were targeted last week. \"The continuing attacks from the Houthis on our ally Saudi Arabia are… \"This builds on the UK equipment and personnel we already have in the country…",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "ba105382ed87",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "With more than 1.8 million votes counted and results reported from 84% of… 75% of voters supported remaining in Canada while 25% backed beginning a process toward separation",
+      "summary_after": "With more than 1.8 million votes counted and results reported from 84% of… 75% of voters supported remaining in Canada while 25% backed beginning a process toward separation",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "96f2be141d55",
+      "mode": "S3",
+      "verdict_initial": "一致",
+      "reason": "主体、数字、结论均有 q1–q3 依据",
+      "summary_before": "韩国人工智能服务公司 Elice Group 的股票在市场首次亮相时暴跌了 30%.[q1]。Elice 的首次亮相表明，人工智能基础设施贸易已经从 '不惜一切代价建设' 的阶段转移.[q2]。该地区的新上市可能将以这种风险溢价定价.[q3]。",
+      "summary_after": "韩国人工智能服务公司 Elice Group 的股票在市场首次亮相时暴跌了 30%.[q1]。Elice 的首次亮相表明，人工智能基础设施贸易已经从 '不惜一切代价建设' 的阶段转移.[q2]。该地区的新上市可能将以这种风险溢价定价.[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "25bbe8b519e3",
+      "mode": "S3",
+      "verdict_initial": "一致",
+      "reason": "主体、数字、结论均有 q1–q3 依据",
+      "summary_before": "花旗银行预计印尼央行将提前加息 50 个基点至 6.25%[q1]。MSCI 考虑将印度尼西亚评级从‘关联’调整为‘独立’[q2]。印尼股市在当局宣布采取措施后周二回升约 3%[q3]。",
+      "summary_after": "花旗银行预计印尼央行将提前加息 50 个基点至 6.25%[q1]。MSCI 考虑将印度尼西亚评级从‘关联’调整为‘独立’[q2]。印尼股市在当局宣布采取措施后周二回升约 3%[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "1fe44c6c0b60",
+      "mode": "S3",
+      "verdict_initial": "一致",
+      "reason": "主体、数字、结论均有 q1–q3 依据",
+      "summary_before": "特朗普与俄罗斯的关系出现波动，他近期采取了友好的立场[q1]。民主党和共和党都反对特朗普采取更友好的立场[q2]。两党参议员都批评了特朗普决定解除柴油限制[q3]。",
+      "summary_after": "特朗普与俄罗斯的关系出现波动，他近期采取了友好的立场[q1]。民主党和共和党都反对特朗普采取更友好的立场[q2]。两党参议员都批评了特朗普决定解除柴油限制[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "0bff96f0f8a4",
+      "mode": "S3",
+      "verdict_initial": "一致",
+      "reason": "主体、数字、结论均有 q1–q3 依据",
+      "summary_before": "也门胡塞武装于周一表示，他们发起了多次袭击[q1]。布伦特原油期货价格上涨至每桶 111.05 美元，创五个月新高[q2]。截至格林尼治标准时间 0810 分，布伦特原油期货价格为每桶 110.80 美元，上涨了 1.25 美元或 1.1%[q3]。",
+      "summary_after": "也门胡塞武装于周一表示，他们发起了多次袭击[q1]。布伦特原油期货价格上涨至每桶 111.05 美元，创五个月新高[q2]。截至格林尼治标准时间 0810 分，布伦特原油期货价格为每桶 110.80 美元，上涨了 1.25 美元或 1.1%[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "70004515a034",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "The country's largest telecommunications and digital services company plans to raise up to 302 billion rupees ($3.2 billion) through India's… the company's anchor book received total bids worth 2.5 trillion rupees…",
+      "summary_after": "The country's largest telecommunications and digital services company plans to raise up to 302 billion rupees ($3.2 billion) through India's… the company's anchor book received total bids worth 2.5 trillion rupees…",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "6c89938c9248",
+      "mode": "S3",
+      "verdict_initial": "一致",
+      "reason": "主体、数字、结论均有 q1–q3 依据",
+      "summary_before": "特朗普在非常出人意料的时间点主动与俄罗斯大使交谈[q1]。特朗普在2018年与普京的著名峰会上首次被质询[q2]。在类似情况下，特朗普的行为在100年来的外交史上都极为罕见[q3]。",
+      "summary_after": "特朗普在非常出人意料的时间点主动与俄罗斯大使交谈[q1]。特朗普在2018年与普京的著名峰会上首次被质询[q2]。在类似情况下，特朗普的行为在100年来的外交史上都极为罕见[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "37ca137d145b",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "Zelenskyy will arrive in Norway on Tuesday and meet with the country's Prime… The meetings come as tensions mount between Zelenskyy and Trump, while the U.S. has recently eased some pressure on Russia, which invaded Ukraine in 2022.",
+      "summary_after": "Zelenskyy will arrive in Norway on Tuesday and meet with the country's Prime… The meetings come as tensions mount between Zelenskyy and Trump, while the U.S. has recently eased some pressure on Russia, which invaded Ukraine in 2022.",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "480c4c18560b",
+      "mode": "S3",
+      "verdict_initial": "一致",
+      "reason": "主体、数字、结论均有 q1–q3 依据",
+      "summary_before": "法国在 2015 年启动了国内军事行动以应对恐怖主义威胁[q1]。总理 Sébastien Lecornu 表示当局计划动员更多力量维护秩序[q2]。Lecornu 还提到，将在必要时实施新的宵禁措施[q3]。",
+      "summary_after": "法国在 2015 年启动了国内军事行动以应对恐怖主义威胁[q1]。总理 Sébastien Lecornu 表示当局计划动员更多力量维护秩序[q2]。Lecornu 还提到，将在必要时实施新的宵禁措施[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "6f603fa18881",
+      "mode": "S3",
+      "verdict_initial": "不一致",
+      "reason": "claim1 写「76% 的居民支持卡尼留在加拿大」，q1 仅为 backed the 'remain' side，未出现卡尼；属主体混入。",
+      "summary_before": "艾伯塔省 76% 的居民支持「留下」一方，24% 支持另一方[q1]。卡尼表示，艾伯塔省居民做出了明确选择[q2]。他还称，加拿大比其各部分之和更强大[q3]。",
+      "summary_after": "艾伯塔省 76% 的居民支持「留下」一方，24% 支持另一方[q1]。卡尼表示，艾伯塔省居民做出了明确选择[q2]。他还称，加拿大比其各部分之和更强大[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "6480d3c0fc5f",
+      "mode": "S3",
+      "verdict_initial": "不一致",
+      "reason": "claim2 写「JD Vance 对此表示关注」，q1–q3 均未出现 JD Vance；claim1 的「内塔尼亚胡」亦未在被引句中出现；属主体无依据。",
+      "summary_before": "在特朗普为这位领导人的连任提供背书之后[q1]，相关引述称总统的背书在美国政治中属于最有效的一类[q2]。同一发言者还表示，这正是自己在中期选举中聚焦的方向[q3]，连任背书与中期选举议题被一并提及[q1][q3]。",
+      "summary_after": "在特朗普为这位领导人的连任提供背书之后[q1]，相关引述称总统的背书在美国政治中属于最有效的一类[q2]。同一发言者还表示，这正是自己在中期选举中聚焦的方向[q3]，连任背书与中期选举议题被一并提及[q1][q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "47a59471f3d4",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "There are 10 questions covering everything from immigration and provincial… If Option 2 wins, it could pave the way for a vote on separation But a government-commissioned report from the University of Calgary estimates…",
+      "summary_after": "There are 10 questions covering everything from immigration and provincial… If Option 2 wins, it could pave the way for a vote on separation But a government-commissioned report from the University of Calgary estimates…",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "1e240ce626b8",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "The attack happened on a weekend that also saw Russian missile strikes… but Russia's defense ministry said it intercepted 1,000 drones over various… But it's part of a recent pattern we've seen from Trump",
+      "summary_after": "The attack happened on a weekend that also saw Russian missile strikes… but Russia's defense ministry said it intercepted 1,000 drones over various… But it's part of a recent pattern we've seen from Trump",
+      "verdict_final": "一致"
+    }
+  ]
+}

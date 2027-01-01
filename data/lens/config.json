@@ -1,0 +1,107 @@
+{
+  "schema_version": "3.0",
+  "generated_at": "2027-01-01T09:03:59Z",
+  "ai_chat": {
+    "enabled": true,
+    "endpoint": "https://aa9e34d85af49d252.app.workbuddy.host/api/news-qa?sharecode=BB6EN7KLUQ",
+    "degradation": "static_qa",
+    "notice": "已部署国内可直连单端口 HTTP 网关（gateway/server.mjs，复用 handler.mjs 核心逻辑，ZHIPU_API_KEY 仅存服务端环境变量/.env.local，静态路径禁读点文件）；实测 POST /api/news-qa 真实对话带 [q#] 引用、CORS 与 OPTIONS 正常。链接含访问控制码，前端按契约直接 POST 该 endpoint；网关不可用时降级为 data/lens/qa/<date>.json，禁止前端直连模型。",
+    "model_chain": [
+      {
+        "provider": "zhipu",
+        "model": "glm-4-flash-250414",
+        "env": "ZHIPU_API_KEY",
+        "base_url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+        "role": "主通道（实测可用）",
+        "cost_note": "智谱免费 Flash 模型，0 元；2027-01-01 实测 glm-4.7-flash 返回 1305 访问量过大，改用同平台免费模型"
+      },
+      {
+        "provider": "zhipu-47",
+        "model": "glm-4.7-flash",
+        "env": "ZHIPU_API_KEY",
+        "base_url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+        "role": "文档主推备选（拥堵恢复后可置顶）",
+        "cost_note": "官方长期免费 0 元；当前免费并发拥堵时自动跳过"
+      },
+      {
+        "provider": "deepseek",
+        "model": "deepseek-v4-flash",
+        "env": "DEEPSEEK_API_KEY",
+        "base_url": "https://api.deepseek.com/chat/completions",
+        "role": "备用一与裁判",
+        "cost_note": "文档 5.6 口径约 ¥1/¥2 每百万 tokens"
+      },
+      {
+        "provider": "dashscope",
+        "model": "qwen3.6-flash",
+        "env": "DASHSCOPE_API_KEY",
+        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "role": "备用二",
+        "cost_note": "文档 5.6 口径约 ¥0.8/¥2 每百万 tokens"
+      }
+    ],
+    "prompt_version": "news_qa.v1-96e054f8",
+    "temperature": 0.2,
+    "max_tokens": 512,
+    "rate_limit": {
+      "per_ip_per_min": 15,
+      "per_session_per_day": 200,
+      "input_max_chars": 2000,
+      "timeout_ms": 25000
+    },
+    "logging": "只记录 request_id、model、token 数、耗时与状态码，不记录对话原文与提示词全文"
+  },
+  "summary": {
+    "default_mode": "S3",
+    "fallback_mode": "S0",
+    "prompt_version": "news_summary.v1-ae7f80f6",
+    "opinion_prompt_version": "opinion_summary.v1-238af961",
+    "temperature": 0.2,
+    "max_tokens": 400,
+    "retry": 1,
+    "provider_chain_env": [
+      "ZHIPU_API_KEY",
+      "DEEPSEEK_API_KEY",
+      "DASHSCOPE_API_KEY"
+    ]
+  },
+  "thresholds": {
+    "polarity_gap": 0.25,
+    "key_fact_coverage": 0.8,
+    "unsupported_rate": 0.05,
+    "opinion_gap": 0.3,
+    "stance_support_rate": 1.0,
+    "stability": 0.85,
+    "max_latency_s": 20,
+    "max_cost_cny": 0.01,
+    "min_comments_for_generate": 5,
+    "min_comments_for_opinion_gap": 10,
+    "review_sample_ratio": 0.2
+  },
+  "collection": {
+    "allowed_comment_platforms": [
+      "hackernews",
+      "reddit",
+      "npr",
+      "cnbc",
+      "manual"
+    ],
+    "max_articles_per_run": 20,
+    "max_quotes_per_article": 5,
+    "max_quote_chars": 80,
+    "max_excerpt_chars": 300,
+    "max_comments_per_article": 50,
+    "max_comment_chars": 280,
+    "request_interval_s": 2,
+    "article_timeout_s": 30,
+    "batch_timeout_s": 900,
+    "robots_check": true,
+    "pii_policy": "不保存用户名、头像、用户主页链接、邮箱与手机号"
+  },
+  "secrets_required": [
+    "ZHIPU_API_KEY",
+    "DEEPSEEK_API_KEY",
+    "DASHSCOPE_API_KEY"
+  ],
+  "notice": "本文件不含任何密钥；密钥仅存于 GitHub Secrets 与网关环境变量。"
+}

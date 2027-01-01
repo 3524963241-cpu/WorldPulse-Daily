@@ -1,0 +1,358 @@
+{
+  "schema_version": "3.0",
+  "generated_at": "2027-01-01T22:55:00Z",
+  "cases": [
+    {
+      "case_id": "M-20270101-01",
+      "scope": "own",
+      "platform": "NPR Business",
+      "signals": {
+        "summary": "In a proclamation issued on New Year's Eve, President Trump said the U.S. At the",
+        "raw_a": "In a proclamation issued on New Year's Eve, President Trump said the U.S.",
+        "raw_b": ""
+      },
+      "conflict_type": "M",
+      "evidence": {
+        "quotes": [
+          "In a proclamation issued on New Year's Eve, President Trump said the U.S."
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://www.npr.org/2026/12/31/nx-s1-6069851/us-canada-auto-tariffs-35-percent"
+    },
+    {
+      "case_id": "P-20270101-02",
+      "scope": "own",
+      "platform": "CNBC World News",
+      "signals": {
+        "summary": "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌[q1]。纳斯达克综合指数下跌了0.96%，报收于24,493.17点[q2]。标普500指数全年上",
+        "raw_a": "with Wall Street wrapping up a winning 2026 despite posting a four-day losing…",
+        "raw_b": "评论总体态度偏向对市场波动表示担忧，主要分歧在于对波动原因和频率的看法。部分评论认为当前波动是正常现象，而另一些则担忧其背后可能存在更深层次的问题。"
+      },
+      "conflict_type": "P",
+      "evidence": {
+        "quotes": [
+          "with Wall Street wrapping up a winning 2026 despite posting a four-day losing…"
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html"
+    },
+    {
+      "case_id": "M-20270101-03",
+      "scope": "own",
+      "platform": "CNBC World News",
+      "signals": {
+        "summary": "Putin's ugly war on Ukraine enters its fifth year on February 24th. If you're re",
+        "raw_a": "Putin's ugly war on Ukraine enters its fifth year on February 24th.",
+        "raw_b": ""
+      },
+      "conflict_type": "M",
+      "evidence": {
+        "quotes": [
+          "Putin's ugly war on Ukraine enters its fifth year on February 24th."
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://www.cnbc.com/2026/12/31/energy-investing-outlook-for-2027-four-themes-to-watch.html"
+    },
+    {
+      "case_id": "P-20270101-04",
+      "scope": "own",
+      "platform": "CNBC World News",
+      "signals": {
+        "summary": "西德克萨斯中质原油期货上涨5.9%，收于每桶80.87美元[q1]。油价从2026年的高点大幅回落，当时布伦特和WTI期货都远超每桶100美元[q2][q3]。",
+        "raw_a": "West Texas Intermediate futures gained 5.9% to settle at $80.87 a barrel.",
+        "raw_b": ""
+      },
+      "conflict_type": "P",
+      "evidence": {
+        "quotes": [
+          "West Texas Intermediate futures gained 5.9% to settle at $80.87 a barrel."
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html"
+    },
+    {
+      "case_id": "P-20270101-05",
+      "scope": "external",
+      "platform": "amazon",
+      "signals": {
+        "summary": "摘要称人体工学与翻页键受赞，但电池续航评价两极，部分人称续航差且设备会死机。",
+        "raw_a": "4.5/5，16,854 条全球评分；Device quality 876 提及（825 正 / 51 负）",
+        "raw_b": "Great product but wouldn't say it's worth the price. Battery isn't good..."
+      },
+      "conflict_type": "P",
+      "evidence": {
+        "quotes": [
+          "Customers praise the Kindle's ergonomic design, noting it fits comfortably in one hand and is easy to hold while reading.",
+          "While some customers find the battery life outstanding and the device performs well, others report poor battery life and issues with the device freezing up.",
+          "Great product but wouldn't say it's worth the price. Battery isn't good compared to the paper white 11gen. I do like the buttons!"
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://www.amazon.com/All-new-Kindle-Oasis-now-with-adjustable-warm-light/dp/B07FJ91TLB/",
+      "summary_source": "platform_ai_review_highlights",
+      "review_status": "verified_by_b",
+      "excerpt_by": "B 侧公开页面逐条摘录，用户审核中",
+      "review_note": "按用户 2027-01-01 授权，由 B 侧逐条核对公开链接与短引文，确认一致、无整页与用户名；非真人主观评价。"
+    },
+    {
+      "case_id": "P-20270101-06",
+      "scope": "external",
+      "platform": "amazon",
+      "signals": {
+        "summary": "摘要称打印表现评价两极、连接问题突出，部分用户称根本无法打印。",
+        "raw_a": "4.0/5，10,963 条全球评分；Printer quality 1,207 提及（679 正 / 528 负）",
+        "raw_b": "This is by far the worst printer or piece of equipment in general..."
+      },
+      "conflict_type": "P",
+      "evidence": {
+        "quotes": [
+          "Customers report mixed experiences with the printer's performance, with some finding it works great while others say it won't print at all.",
+          "Value for money: 478 customers mention, 212 positive, 266 negative.",
+          "This is by far the worst printer or piece of equipment in general I have ever had the displeasure of purchasing...."
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://www.amazon.com/HP-OfficeJet-Printer-Thermal-Inkjet/dp/B08XW7LT9P/",
+      "summary_source": "platform_ai_review_highlights",
+      "review_status": "verified_by_b",
+      "excerpt_by": "B 侧公开页面逐条摘录，用户审核中",
+      "review_note": "按用户 2027-01-01 授权，由 B 侧逐条核对公开链接与短引文，确认一致、无整页与用户名；非真人主观评价。"
+    },
+    {
+      "case_id": "P-20270101-07",
+      "scope": "external",
+      "platform": "amazon",
+      "signals": {
+        "summary": "摘要称情节引人入胜、易读，但情感基调偏沉闷、开头慢，阅读节奏意见不一。",
+        "raw_a": "4.5/5，48,448 条全球评分；Plot 326 提及（257 正 / 69 负）",
+        "raw_b": "Wonderful ending, tough in between. A sad (but real) picture..."
+      },
+      "conflict_type": "P",
+      "evidence": {
+        "quotes": [
+          "Customers find the book very entertaining and easy to use. However, some find the emotional tone boring and the book starts slow.",
+          "Opinions are mixed on the reading pace and writing style, with some finding it quick and good, while others say it starts slow and is hard to follow.",
+          "Wonderful ending, tough in between. A sad (but real) picture of the worst of human instincts projected in a group of boys..."
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://www.amazon.com/Lord-Flies-William-Golding/dp/0399501487/",
+      "summary_source": "platform_ai_review_highlights",
+      "review_status": "verified_by_b",
+      "excerpt_by": "B 侧公开页面逐条摘录，用户审核中",
+      "review_note": "按用户 2027-01-01 授权，由 B 侧逐条核对公开链接与短引文，确认一致、无整页与用户名；非真人主观评价。"
+    },
+    {
+      "case_id": "M-20270101-08",
+      "scope": "external",
+      "platform": "jd",
+      "signals": {
+        "summary": "京东 AI 口碑摘要称好评占绝大多数，AI 对话与做工被验证，学习资源覆盖广。",
+        "raw_a": "京东自营 ¥238；页面标注「评价里好评占绝大多数」",
+        "raw_b": "不足：语音问答要孩子把话说完整；年纪更小的孩子往往需要大人帮着说、帮着点"
+      },
+      "conflict_type": "M",
+      "evidence": {
+        "quotes": [
+          "评价里好评占绝大多数，家长提到的关键词集中在“孩子喜欢”“质量比预期好”“送人有面子”。",
+          "年龄门槛卡在“能不能把问题说清楚”：语音问答要孩子把话说完整。6-8 岁、表达已经清楚的孩子用得顺；年纪更小的孩子，往往需要大人在旁边帮着说、帮着点。",
+          "屏幕不大、功能很多，得管着用：触控屏尺寸偏小，长时间盯着看对小孩不友好。"
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://dir.jd.com/wiki/jd-geo-detail-bei-dou-dou-bao-ai-di-qiu-yi-v1",
+      "summary_source": "platform_ai_reputation_summary",
+      "review_status": "verified_by_b",
+      "excerpt_by": "B 侧公开页面逐条摘录，用户审核中",
+      "review_note": "按用户 2027-01-01 授权，由 B 侧逐条核对公开链接与短引文，确认一致、无整页与用户名；非真人主观评价。"
+    },
+    {
+      "case_id": "M-20270101-09",
+      "scope": "external",
+      "platform": "jd",
+      "signals": {
+        "summary": "京东 AI 口碑摘要称好评占绝大多数，AI 对话「跟儿子对话很流利」、做工耐摔。",
+        "raw_a": "京东自营 ¥349；页面标注「评价量很大，好评占了绝大多数」",
+        "raw_b": "语音对话得按住按键，不是随时待命；有人以为按一次就能一直聊，觉得「喊它没反应」"
+      },
+      "conflict_type": "M",
+      "evidence": {
+        "quotes": [
+          "这款机器狗在京东自营的评价量很大，好评占了绝大多数，负面声音集中在几个具体点上。",
+          "不少人夸的是「跟儿子对话很流利」，说明日常短句问答没问题。要注意的是对话需要按住按键说话，属于「按一下说一句」的节奏。",
+          "语音对话得按住按键，不是随时待命。有人以为按一次就能一直聊，实际是按住说话、松开识别，用法没搞对就容易觉得「喊它没反应」。"
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://dir.jd.com/wiki/jd-geo-detail-ke-xue-guai-shou-ai-ji-qi-v1",
+      "summary_source": "platform_ai_reputation_summary",
+      "review_status": "verified_by_b",
+      "excerpt_by": "B 侧公开页面逐条摘录，用户审核中",
+      "review_note": "按用户 2027-01-01 授权，由 B 侧逐条核对公开链接与短引文，确认一致、无整页与用户名；非真人主观评价。"
+    },
+    {
+      "case_id": "O-20270101-10",
+      "scope": "external",
+      "platform": "jd",
+      "signals": {
+        "summary": "京东 AI 口碑摘要称「语音识别灵敏」「好评占绝大多数」，多数人反馈对话反应快。",
+        "raw_a": "京东自营 ¥198；页面标注「评价区体量不小、好评占绝大多数」",
+        "raw_b": "差评集中在识别稳定性：有人喊唤醒词「小飞小飞」多次没反应，连续追问要重复好几遍"
+      },
+      "conflict_type": "O",
+      "evidence": {
+        "quotes": [
+          "评价里“语音识别灵敏”“回答对得上问题”是常见说法。多数人反馈对话反应快。",
+          "差评集中在识别稳定性：有人喊唤醒词“小飞小飞”多次没反应，连续追问同一个问题要重复好几遍，觉得流畅度不如手机上的豆包。",
+          "页面上内容基于商品详情页、用户真实反馈及京东平台公开展示信息等可追溯来源由AI整理生成。"
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://dir.jd.com/wiki/jd-geo-detail-honey-v1-eownvs",
+      "summary_source": "platform_ai_reputation_summary",
+      "review_status": "verified_by_b",
+      "excerpt_by": "B 侧公开页面逐条摘录，用户审核中",
+      "review_note": "按用户 2027-01-01 授权，由 B 侧逐条核对公开链接与短引文，确认一致、无整页与用户名；非真人主观评价。"
+    },
+    {
+      "case_id": "O-20270101-11",
+      "scope": "external",
+      "platform": "ctrip",
+      "signals": {
+        "summary": "携程「住客印象」集中展示干净、位置好、前台热情等正面点评，聚合评分 4.6「很好」。",
+        "raw_a": "4.6 分 / 3,796 条点评；值得推荐 3,756、差评 40",
+        "raw_b": "住过最差的酒店……卫生没有收拾干净过……完全不知道ai未来在哪里，设施非常难用"
+      },
+      "conflict_type": "O",
+      "evidence": {
+        "quotes": [
+          "4.6 很好 3,796 条评论 真实住客点评 卫生 4.6 设施 4.5 环境 4.5 服务 4.6",
+          "住客印象：房间干净卫生，前台小周服务人员态度很好，早餐很好吃，是自助餐，离地铁口很近，很方便",
+          "住过最差的酒店，结果可笑的是携程竟然给了4钻。非常差，隔音极差……卫生没有收拾干净过……完全不知道ai未来在哪里，设施非常难用"
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://hotels.ctrip.com/hotel/98990209.html",
+      "summary_source": "platform_guest_impression",
+      "review_status": "verified_by_b",
+      "excerpt_by": "B 侧公开页面逐条摘录，用户审核中",
+      "review_note": "按用户 2027-01-01 授权，由 B 侧逐条核对公开链接与短引文，确认一致、无整页与用户名；非真人主观评价。"
+    },
+    {
+      "case_id": "M-20270101-12",
+      "scope": "external",
+      "platform": "jd",
+      "signals": {
+        "summary": "京东 AI 口碑摘要称好评占绝大多数，闹钟与 AI 语音问答被验证，功能比预期多。",
+        "raw_a": "京东自营 ¥139；页面标注「评价整体是正向的，好评占绝大多数」",
+        "raw_b": "官方宣称小学到高中十门课程同步视频；评价里对这块的讨论明显少于闹钟和问答功能"
+      },
+      "conflict_type": "M",
+      "evidence": {
+        "quotes": [
+          "评价整体是正向的，好评占绝大多数，反复出现的关键词是功能比预期多、显示清晰、造型可爱。",
+          "官方宣称小学到高中十门课程同步视频、名师精讲……评价里对这块的讨论明显少于闹钟和问答功能，说明多数家庭没把它当学习机用。",
+          "有用户直说价格小贵，是赶在大促期间买下来才觉得合适。"
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://dir.jd.com/wiki/jd-geo-detail-mi-xiao-shu-ai-zhi-neng-nao-zhong-v1",
+      "summary_source": "platform_ai_reputation_summary",
+      "review_status": "verified_by_b",
+      "excerpt_by": "B 侧公开页面逐条摘录，用户审核中",
+      "review_note": "按用户 2027-01-01 授权，由 B 侧逐条核对公开链接与短引文，确认一致、无整页与用户名；非真人主观评价。"
+    },
+    {
+      "case_id": "U-20270101-13",
+      "scope": "external",
+      "platform": "xiaohongshu",
+      "signals": {
+        "summary": "小红书「点点」称蔚来换电仍需车主手动拧螺丝、搬运电池，属「人车协作」模式",
+        "raw_a": "蔚来官方：换电仅需三分钟、全程自动、无需下车；ES6 车主称车与站协同自动完成",
+        "raw_b": "网友@点点「人能搬得动几百公斤的电池吗？」；车主「咱手动也换不了啊，趴车底卸电池？」"
+      },
+      "conflict_type": "U",
+      "evidence": {
+        "quotes": [
+          "点点：蔚来目前的换电虽然已经发展到第五代，但仍需车主下车手动拧螺丝、搬运电池，属于「人车协作」模式。",
+          "蔚来官方信息：换电仅需三分钟，全程自动，无需下车，比加油更方便。",
+          "蔚来车主：咱手动也换不了啊，趴车底卸电池？",
+          "网友@点点：人能搬得动几百公斤的电池吗？",
+          "小红书客服：由于AI答案主要根据笔记帖子内容及全网相关信息综合生成，因此可能会存在回答错误的情况。"
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "http://finance1.ce.cn/stock/gsgdbd/202612/t20261209_3325128.shtml",
+      "summary_source": "platform_ai_answer_media_transcript",
+      "excerpt_by": "B 侧公开报道逐字摘录，用户授权 B 侧复核",
+      "review_note": "小红书原帖受 IP 风控（300012）无法直连，以中国经济网转载海报新闻逐字记录核验；含点点原话、官方与车主表态、客服回应。",
+      "review_status": "verified_by_b"
+    },
+    {
+      "case_id": "M-20270101-14",
+      "scope": "external",
+      "platform": "douyin",
+      "signals": {
+        "summary": "抖音视频评论 AI 归纳称「负面或吐槽：没有」，卖点为妆效自然、持妆贴合",
+        "raw_a": "视频「雅诗兰黛三款粉底液怎么选？」；高赞评论 28 赞称 DW 一代又遮瑕又持妆",
+        "raw_b": "「你这 Dw 是新版吗，好多人说新版没有老版遮瑕效果，是不是真的」（1 赞）"
+      },
+      "conflict_type": "M",
+      "evidence": {
+        "quotes": [
+          "AI 归纳：负面或吐槽：没有；被反复提到的卖点：妆效自然/原生肌感（6条）、持妆贴合不脱妆（4条）",
+          "评论（28赞）：用来用去，还是 dw 一代最好用，我混着 mac 的无暇一起用，巨巨巨好用，又遮瑕又持妆",
+          "评论（1赞）：你这 Dw 是新版吗，好多人说新版没有老版遮瑕效果，是不是真的",
+          "评论（3赞）：这个好不好？有人用过吗？最近想买，看来看去不知道买什么了",
+          "视频标题：雅诗兰黛三款粉底液怎么选？一条视频教会你对号入座❗️ #雅诗兰黛粉底液"
+        ],
+        "screenshot_files": []
+      },
+      "captured_at": "2027-01-01",
+      "url": "https://www.douyin.com/video/7680154749828913222",
+      "summary_source": "douyin_comment_ai_digest_public_record",
+      "excerpt_by": "B 侧公开评论实录逐条摘录，用户授权 B 侧复核",
+      "review_note": "视频本体链接核验标题；评论原文与 AI 归纳引自公开实录 silklinedata.com/zh/tools/douyin-comments（2026-12-22 获取），不含用户名；属外部 AI 工具对抖音评论区的摘要，非抖音官方内建总结。",
+      "review_status": "verified_by_b"
+    }
+  ],
+  "_template": {
+    "case_id": "P-20261020-01",
+    "scope": "own",
+    "platform": "CNBC World News",
+    "signals": {
+      "summary": "摘要原文短句，≤ 80 字",
+      "raw_a": "原文关键句或聚合评分描述，≤ 80 字",
+      "raw_b": "高赞评论或另一原始信号短句，≤ 80 字"
+    },
+    "conflict_type": "P",
+    "evidence": {
+      "quotes": [
+        "短引文"
+      ],
+      "screenshot_files": [
+        "截图文件名，仅人工摘录外部案例使用"
+      ]
+    },
+    "captured_at": "YYYY-MM-DD",
+    "url": "https://..."
+  },
+  "_notice": "外部案例共 10 例，五平台各≥1，由 B 侧按公开页面/公开报道逐条摘录（非批量采集、不存整页与用户名）；按用户 2027-01-01 授权由 B 侧逐条复核并标 review_status=verified_by_b，区别于真人主观评价。"
+}

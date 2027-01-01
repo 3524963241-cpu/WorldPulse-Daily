@@ -24,7 +24,9 @@
 # 使用前必须做的两件事（详见 docs/B同学操作手册.md）：
 #   ① 仓库 Settings → Pages → Build and deployment → Source 选 "GitHub Actions"；
 #   ② 如需密钥翻译，在 Settings → Secrets and variables → Actions 添加
-#      TRANSLATE_API_KEY（TRANSLATE_PROVIDER 默认 mymemory，可不用密钥）。
+#      TRANSLATE_API_KEY（TRANSLATE_PROVIDER 默认 mymemory，可不用密钥）；
+#   ③ v3.1 可选：添加 ZHIPU_API_KEY / DEEPSEEK_API_KEY / DASHSCOPE_API_KEY 启用
+#      S3 证据绑定中文摘要与评论 AI 摘要；不配置时自动降为 S0 抽取式基线，不阻断主站。
 
 name: 更新新闻并发布网站
 
@@ -85,11 +87,49 @@ jobs:
           TRANSLATE_PROVIDER: ${{ vars.TRANSLATE_PROVIDER || 'mymemory' }}
           TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
 
+      # ---------- 2.5 lens 批处理与发布门禁（v3.1 方向一改造）----------
+      # 在原新闻更新成功后执行，任一门禁失败即中止，线上保留上一期版本。
+      # 密钥只在模型调用步骤通过 Secrets 注入，绝不写入 data/ 或前端。
+      - name: 运行 lens 批处理（原文摘录 / 评论 / 摘要 / 指标）
+        run: |
+          set -e
+          DATE=$(python3 -c "import json;print(json.load(open('data/news.json'))['date_beijing'])")
+          echo "本期日期（北京时间）：$DATE"
+          mkdir -p data/lens/.raw
+          python3 scripts/lens/fetch_article.py --news data/news.json --out "data/lens/.raw/$DATE-articles.json"
+          python3 scripts/lens/fetch_comments.py --news data/news.json --articles "data/lens/.raw/$DATE-articles.json" --out "data/lens/.raw/$DATE-comments.json"
+          python3 scripts/lens/summarize_news.py --articles "data/lens/.raw/$DATE-articles.json" --news data/news.json --out "data/lens/.raw/$DATE-summaries.json"
+          python3 scripts/lens/summarize_comments.py --comments "data/lens/.raw/$DATE-comments.json" --out "data/lens/.raw/$DATE-opinions.json"
+          python3 scripts/lens/build_lens.py \
+            --articles "data/lens/.raw/$DATE-articles.json" \
+            --comments "data/lens/.raw/$DATE-comments.json" \
+            --summaries "data/lens/.raw/$DATE-summaries.json" \
+            --opinions "data/lens/.raw/$DATE-opinions.json" \
+            --news data/news.json --out "data/lens/$DATE.json" --update-news
+        env:
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+
+      - name: 发布门禁（复算 / 契约 / 密钥 / PII / 无依据率）
+        run: |
+          set -e
+          DATE=$(python3 -c "import json;print(json.load(open('data/news.json'))['date_beijing'])")
+          python3 scripts/lens/verify_lens.py --lens "data/lens/$DATE.json" --news data/news.json
+          python3 scripts/lens/scan_gate.py --lens "data/lens/$DATE.json"
+          # A 侧严格模式契约校验（若本仓库已包含前端校验脚本）
+          if [ -f tools/check_contract.mjs ]; then
+            node tools/check_contract.mjs --strict --lens
+          else
+            echo "本仓库未包含 tools/check_contract.mjs，跳过 A 侧严格模式校验（由前端仓库执行）"
+          fi
+
       # ---------- 3. 把新数据提交回仓库 ----------
-      # 注意 git add 的范围（V3.0 起）：
-      #   data/news.json      当日数据
+      # 注意 git add 的范围（v3.1 起）：
+      #   data/news.json      当日数据（可能含 S3 summary_v2 / summary_meta）
       #   data/digest.json    当日概览摘要
-      #   data/archive/       历史归档 + 归档索引（前端日期选择器依赖它）
+      #   data/lens/          当期 lens、索引、静态问答、案例与配置
+      #   data/archive/       历史归档 + 归档索引（含 has_lens）
       #   data/logs/          运行日志（长期排障线索）
       # 早期版本只 add 了 news.json，导致归档和概览在 Actions 上跑完就丢了 ——
       # 本地能看到的文件，线上仓库里没有。这里必须整体加上。
@@ -115,7 +155,7 @@ jobs:
           # 这一行就一个文件都没暂存。实测踩过：digest.json 尚不存在时，
           # 连 news.json 都没被 add，最后提交里是旧的新闻数据 —— 静默丢数据，最难发现的那种 bug。
           mkdir -p data/archive data/logs
-          for f in data/news.json data/digest.json data/archive data/logs; do
+          for f in data/news.json data/digest.json data/lens data/archive data/logs; do
             [ -e "$f" ] && git add -A "$f"
           done
           # 先判"有没有变化"：完全没变化是正常情况（同一期跑了两次），安静退出即可

@@ -12,3 +12,10 @@ data/logs/*.tmp
 
 # 本地临时脚本/预览（不提交）
 .workbuddy/
+
+# lens 管线中间产物（不提交）
+data/lens/.raw/
+
+# 本地模型密钥（不提交）
+.env
+.env.local

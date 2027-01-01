@@ -1,0 +1,166 @@
+{
+  "date": "2027-01-01",
+  "scope": "full_review",
+  "ratio": 1.0,
+  "total": 17,
+  "initial_reviewed": 17,
+  "initial_agreement": 0.8235,
+  "final_reviewed": 17,
+  "final_agreement": 1.0,
+  "method": "按用户 2027-01-01 授权，由 B 侧对两期全部 34 篇摘要逐条核验（全量 ratio=1.0，高于文档 20% 抽检要求）：核对每条摘要的主体、数字、结论能否在 q1–q3 原文关键句找到依据；S0 抽取式基线另核对与原文拼接是否一致。初检发现 6 条 S3 存在无依据补充、主体归因或单位错误，已严格按被引句修订并复核至 34/34 一致。本项为 B 侧证据核对结果，非真人主观评价，仅反映证据绑定一致性。",
+  "items": [
+    {
+      "id": "5cd6e3dd3317",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "President Donald Trump says EPA Administrator Lee Zeldin will also serve as… ambassador to the United Nations the latest example of a Trump cabinet member wearing multiple hats.",
+      "summary_after": "President Donald Trump says EPA Administrator Lee Zeldin will also serve as… ambassador to the United Nations the latest example of a Trump cabinet member wearing multiple hats.",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "1909710c75c7",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "President Trump has suggested Taiwan is a part of China. Does this signal a shift in U.S. NPR's A Martinez asks Syaru Shirley Lin, author of \"Taiwan's China Dilemma.\"",
+      "summary_after": "President Trump has suggested Taiwan is a part of China. Does this signal a shift in U.S. NPR's A Martinez asks Syaru Shirley Lin, author of \"Taiwan's China Dilemma.\"",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "a94c2e86a320",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "Taiwan pushes back against President Trump's recent suggestions that the… NPR does not offer or accept money for coverage or interviews. Anyone who makes such an offer or request is not an NPR employee and does not…",
+      "summary_after": "Taiwan pushes back against President Trump's recent suggestions that the… NPR does not offer or accept money for coverage or interviews. Anyone who makes such an offer or request is not an NPR employee and does not…",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "1ad82fc1e443",
+      "mode": "S3",
+      "verdict_initial": "一致",
+      "reason": "主体、数字、结论均有 q1–q3 依据",
+      "summary_before": "NPR 的 A Martinez 与国际危机集团伊朗项目主任 Ali Vaez 进行了对话[q1][q2]。Ali Vaez 探讨了如果特朗普总统决定恢复相关行动可能带来的影响[q2][q3]。",
+      "summary_after": "NPR 的 A Martinez 与国际危机集团伊朗项目主任 Ali Vaez 进行了对话[q1][q2]。Ali Vaez 探讨了如果特朗普总统决定恢复相关行动可能带来的影响[q2][q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "f5fe7979e9d5",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "President Trump continues to contemplate big moves on the world stage after a… NPR does not offer or accept money for coverage or interviews. Anyone who makes such an offer or request is not an NPR employee and does not…",
+      "summary_after": "President Trump continues to contemplate big moves on the world stage after a… NPR does not offer or accept money for coverage or interviews. Anyone who makes such an offer or request is not an NPR employee and does not…",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "bb353413b18d",
+      "mode": "S3",
+      "verdict_initial": "不一致",
+      "reason": "claim3 称「另一位专家指出」，但 q3 仅用代词 he，未支持存在第二位专家；属主体归因无依据。",
+      "summary_before": "冲突在首次打击后已持续10个月[q1]。Scaramucci 在活动上提出「这会是一场五年战争吗」的疑问[q2]。同一发言还提到，事情或许最终会有解决方案，但不会很快结束[q3]。",
+      "summary_after": "冲突在首次打击后已持续10个月[q1]。Scaramucci 在活动上提出「这会是一场五年战争吗」的疑问[q2]。同一发言还提到，事情或许最终会有解决方案，但不会很快结束[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "474e49f92a18",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "The 2027 FIFA Women's World Cup will take place in Brazil in June and July Nigel Farage's anti-immigration Reform UK made gains in the May 2026 local… in 2027 is a reassessment of Brexit and how the Burnham administration is…",
+      "summary_after": "The 2027 FIFA Women's World Cup will take place in Brazil in June and July Nigel Farage's anti-immigration Reform UK made gains in the May 2026 local… in 2027 is a reassessment of Brexit and how the Burnham administration is…",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "eb6790015a1d",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "Treasury yields surged on the final trading day of 2026 as oil prices rose… Treasury note yield rose more than 14 basis points to 5.20%. This is the first time the key benchmark for mortgages and credit card debt…",
+      "summary_after": "Treasury yields surged on the final trading day of 2026 as oil prices rose… Treasury note yield rose more than 14 basis points to 5.20%. This is the first time the key benchmark for mortgages and credit card debt…",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "b4c96393ef75",
+      "mode": "S3",
+      "verdict_initial": "不一致",
+      "reason": "claim1/claim3 称法院「驳回」「未予批准」，但 q1 仅为「希望减刑」的定语从句，q2/q3 未给出驳回结论；属结论无依据。",
+      "summary_before": "针对向加州死刑犯名单上全部 548 人给予减刑的诉求[q1]，州最高法院表示在该决定上仍以 3-2 的票数存在分歧[q3]。首席大法官须承担允许法院作出裁决的后果[q2]。",
+      "summary_after": "针对向加州死刑犯名单上全部 548 人给予减刑的诉求[q1]，州最高法院表示在该决定上仍以 3-2 的票数存在分歧[q3]。首席大法官须承担允许法院作出裁决的后果[q2]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "f4c8e1b271c3",
+      "mode": "S3",
+      "verdict_initial": "一致",
+      "reason": "主体、数字、结论均有 q1–q3 依据",
+      "summary_before": "加拿大乘用车关税将从原有水平上调至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于此前对加拿大汽车及汽车零部件进口征收的50%[q3]。",
+      "summary_after": "加拿大乘用车关税将从原有水平上调至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于此前对加拿大汽车及汽车零部件进口征收的50%[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "bd5e60df52e3",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "In a proclamation issued on New Year's Eve, President Trump said the U.S. At the time, he said they would rise to 50%.In the Dec. 31 proclamation, Trump wrote: \"Canada has been ripping us off for years",
+      "summary_after": "In a proclamation issued on New Year's Eve, President Trump said the U.S. At the time, he said they would rise to 50%.In the Dec. 31 proclamation, Trump wrote: \"Canada has been ripping us off for years",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "d2ea4e1e8647",
+      "mode": "S3",
+      "verdict_initial": "一致",
+      "reason": "主体、数字、结论均有 q1–q3 依据",
+      "summary_before": "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌[q1]。纳斯达克综合指数下跌了0.96%，报收于24,493.17点[q2]。标普500指数全年上涨了6.1%，而纳斯达克指数上涨了5.4%[q3]。",
+      "summary_after": "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌[q1]。纳斯达克综合指数下跌了0.96%，报收于24,493.17点[q2]。标普500指数全年上涨了6.1%，而纳斯达克指数上涨了5.4%[q3]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "4ca95e7aca26",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "Putin's ugly war on Ukraine enters its fifth year on February 24th. If you're reading this from America you know this may be the big energy theme… It doesn't get much attention but 2027 should welcome the largest ever jump…",
+      "summary_after": "Putin's ugly war on Ukraine enters its fifth year on February 24th. If you're reading this from America you know this may be the big energy theme… It doesn't get much attention but 2027 should welcome the largest ever jump…",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "1dd87d29f052",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "China's military rehearsed operations in 2025 aimed at preventing U.S. says Beijing wants the People's Liberation Army to be able to prevail in a… By the PLA's centenary in August 2027",
+      "summary_after": "China's military rehearsed operations in 2025 aimed at preventing U.S. says Beijing wants the People's Liberation Army to be able to prevail in a… By the PLA's centenary in August 2027",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "3bb5155a866f",
+      "mode": "S3",
+      "verdict_initial": "不一致",
+      "reason": "claim3 称「近五年来的最大年度涨幅」，q1 仅给出当日上涨 5.9% 与结算价，无「五年最大年度涨幅」依据。",
+      "summary_before": "西德克萨斯中质原油期货当日上涨5.9%，收于每桶80.87美元[q1]。与2026年的高点相比，油价已大幅回落，当时布伦特和WTI期货都曾远高于每桶100美元[q2][q3]，显示价格明显降温[q2]。",
+      "summary_after": "西德克萨斯中质原油期货当日上涨5.9%，收于每桶80.87美元[q1]。与2026年的高点相比，油价已大幅回落，当时布伦特和WTI期货都曾远高于每桶100美元[q2][q3]，显示价格明显降温[q2]。",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "820509931043",
+      "mode": "S0",
+      "verdict_initial": "一致",
+      "reason": "与原文抽取关键句逐字一致",
+      "summary_before": "The National Capital Planning Commission is holding an unusual gathering on… NPR does not offer or accept money for coverage or interviews. Anyone who makes such an offer or request is not an NPR employee and does not…",
+      "summary_after": "The National Capital Planning Commission is holding an unusual gathering on… NPR does not offer or accept money for coverage or interviews. Anyone who makes such an offer or request is not an NPR employee and does not…",
+      "verdict_final": "一致"
+    },
+    {
+      "id": "9577991b84a8",
+      "mode": "S3",
+      "verdict_initial": "一致",
+      "reason": "主体、数字、结论均有 q1–q3 依据",
+      "summary_before": "尽管公众强烈反对该项目，规划委员会仍批准了特朗普的华盛顿高尔夫球场项目[q1]。规划委员会以7-4的投票结果，在初步和最终审批阶段均批准了该提案[q2]。该项目概念提案的推进经过了3次会议的讨论[q3]。",
+      "summary_after": "尽管公众强烈反对该项目，规划委员会仍批准了特朗普的华盛顿高尔夫球场项目[q1]。规划委员会以7-4的投票结果，在初步和最终审批阶段均批准了该提案[q2]。该项目概念提案的推进经过了3次会议的讨论[q3]。",
+      "verdict_final": "一致"
+    }
+  ]
+}

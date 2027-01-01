@@ -1,4 +1,7 @@
 # WorldPulse Daily 新闻流水线依赖（B 同学负责）
 # 安装命令：pip3 install -r requirements.txt
 
-feedparser==6.0.14   # 解析 RSS 订阅源
+feedparser==6.0.14        # 解析 RSS 订阅源
+requests==2.32.5          # HTTP 请求（封面图 / 原文 / 评论 / 模型调用）
+beautifulsoup4==4.14.3    # HTML 解析（scripts/lens/fetch_article.py 提取原文）
+lxml==6.0.2               # BeautifulSoup 的 lxml 解析器

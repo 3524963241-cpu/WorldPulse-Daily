@@ -1,0 +1,37 @@
+# 仅刷新 GitHub Pages（不重抓新闻、不跑 lens）
+# 用途：改了前端静态文件或 data/lens/config.json 等配置后，快速让 Pages 生效；
+#       主数据更新仍由 update.yml 负责，本工作流不触碰任何数据文件。
+name: 仅刷新 Pages
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 与 update.yml 共用同一并发组，避免两次部署互相覆盖
+concurrency:
+  group: update-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: 部署当前 main 静态文件
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+      - name: 打包静态网站
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

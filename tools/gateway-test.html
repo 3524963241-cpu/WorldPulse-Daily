@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorldPulse Daily · 对话网关自测</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; padding: 32px 20px; background: #0f1115; color: #e8eaf0;
+           font: 15px/1.7 -apple-system, "Microsoft YaHei", "Segoe UI", sans-serif; }
+    main { max-width: 860px; margin: 0 auto; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .sub { color: #9aa3b2; margin: 0 0 24px; font-size: 13px; }
+    .card { background: #181b22; border: 1px solid #2a2f3a; border-radius: 10px;
+            padding: 18px 20px; margin-bottom: 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    button { background: #3b82f6; color: #fff; border: 0; border-radius: 7px;
+             padding: 9px 18px; font-size: 14px; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: wait; }
+    code { background: #232833; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    .state { font-size: 13px; }
+    .ok { color: #4ade80; } .bad { color: #f87171; } .warn { color: #fbbf24; }
+    pre { background: #0b0d11; border: 1px solid #262b35; border-radius: 8px;
+          padding: 14px; overflow: auto; white-space: pre-wrap; word-break: break-all;
+          font: 12px/1.55 Consolas, monospace; max-height: 460px; margin: 0; }
+    label { color: #9aa3b2; font-size: 13px; display: block; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>WorldPulse Daily · 对话网关自测</h1>
+  <p class="sub">本页在 GitHub Pages 域下向 Vercel 网关发 POST 请求，同时验证跨域 CORS、密钥与模型链路。仅用于 B 侧联调。</p>
+
+  <div class="card">
+    <div class="row">
+      <button id="btn">发送测试请求</button>
+      <button id="btn-get" style="background:#475569">检查网关连通性（GET）</button>
+      <span id="state" class="state">尚未测试</span>
+    </div>
+    <label>当前页面读取到的 config.json</label>
+    <pre id="cfg">加载中…</pre>
+  </div>
+
+  <div class="card">
+    <label>网关返回结果</label>
+    <pre id="out">点击上方按钮开始…</pre>
+  </div>
+</main>
+<script>
+let ENDPOINT = 'https://aa9e34d85af49d252.app.workbuddy.host/api/news-qa?sharecode=BB6EN7KLUQ';
+const BODY = {
+  date: '2027-01-01',
+  news_id: 'd2ea4e1e8647',
+  mode: 'brief',
+  messages: [{ role: 'user', content: '标普500和纳斯达克2026年全年分别涨了多少？请带引用回答。' }]
+};
+const $ = (id) => document.getElementById(id);
+
+fetch('../data/lens/config.json').then(r => r.json()).then(c => {
+  if (c.ai_chat && c.ai_chat.endpoint) ENDPOINT = c.ai_chat.endpoint;
+  $('cfg').textContent = JSON.stringify({
+    enabled: c.ai_chat && c.ai_chat.enabled,
+    endpoint: c.ai_chat && c.ai_chat.endpoint,
+    degradation: c.ai_chat && c.ai_chat.degradation
+  }, null, 2);
+}).catch(e => { $('cfg').textContent = '读取配置失败：' + e.message; });
+
+$('btn-get').onclick = async () => {
+  const st = $('state'), out = $('out');
+  st.className = 'state warn'; st.textContent = 'GET 检查中…'; out.textContent = '请求 ' + ENDPOINT + ' …';
+  try {
+    const r = await fetch(ENDPOINT, { method: 'GET' });
+    const text = await r.text();
+    st.className = 'state ' + (r.status === 405 ? 'ok' : 'bad');
+    st.textContent = `GET HTTP ${r.status}（405 为正常，表示网关可达）`;
+    out.textContent = 'HTTP ' + r.status + '\nCORS 响应头: ' + r.headers.get('access-control-allow-origin') + '\n\n' + text;
+  } catch (e) {
+    st.className = 'state bad'; st.textContent = 'GET 失败：网络不可达或 CORS 缺失';
+    out.textContent = String(e) + '\n\n请另在地址栏直接打开：' + ENDPOINT;
+  }
+};
+
+$('btn').onclick = async () => {
+  const btn = $('btn'), st = $('state'), out = $('out');
+  btn.disabled = true; st.className = 'state warn'; st.textContent = '请求中…'; out.textContent = '等待响应（最多 25 秒）…';
+  const t0 = performance.now();
+  try {
+    const r = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(BODY)
+    });
+    const text = await r.text();
+    let data; try { data = JSON.parse(text); } catch { data = text; }
+    const ms = Math.round(performance.now() - t0);
+    st.className = 'state ' + (r.ok ? 'ok' : 'bad');
+    st.textContent = `HTTP ${r.status} · ${ms} ms`;
+    out.textContent = JSON.stringify(data, null, 2);
+  } catch (e) {
+    st.className = 'state bad'; st.textContent = '请求失败（可能是跨域 CORS 或网络）';
+    out.textContent = String(e);
+  } finally { btn.disabled = false; }
+};
+</script>
+</body>
+</html>
