@@ -2,10 +2,10 @@
   "schema_version": "3.0",
   "generated_at": "2027-01-01T09:03:59Z",
   "ai_chat": {
-    "enabled": false,
-    "endpoint": "/api/news-qa",
+    "enabled": true,
+    "endpoint": "https://world-pulse-daily.vercel.app/api/news-qa",
     "degradation": "static_qa",
-    "notice": "网关未部署或未配置密钥时，前端改用 data/lens/qa/<date>.json 的预生成问答；禁止前端直连模型。",
+    "notice": "真实对话网关已部署于 Vercel（已开放跨域 CORS，密钥仅在服务端环境变量）；网关不可用时前端降级到 data/lens/qa/<date>.json 静态问答，禁止前端直连模型。",
     "model_chain": [
       {
         "provider": "zhipu",
