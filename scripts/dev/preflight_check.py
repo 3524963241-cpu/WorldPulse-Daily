@@ -69,6 +69,16 @@ def main():
     checks.append(("问卷结构与旧口径清零", rc != 0 and gone,
                    "无残留且 survey_schema.json 已删除" if rc != 0 and gone else out.replace("\n", ", ")[:160]))
 
+    # CORS 白名单与 Retry-After 暴露头
+    rc, out = run(["node", "--input-type=module", "-e",
+                   "import {corsHeaders,ALLOWED_ORIGINS} from './gateway/news-qa/cors.mjs';"
+                   "const h=corsHeaders('https://3524963241-cpu.github.io');"
+                   "if(ALLOWED_ORIGINS.length!==3||h['access-control-allow-methods']!=='POST, OPTIONS'"
+                   "||!h['access-control-expose-headers'].includes('Retry-After')"
+                   "||!h['access-control-allow-headers'].includes('content-type')) process.exit(1);"
+                   "console.log('CORS OK');"])
+    checks.append(("CORS 白名单与 Retry-After", rc == 0, out.splitlines()[-1] if out else ""))
+
     # 敏感文件
     secrets = [p for p in (".env", ".env.local", ".env.production")
                if os.path.exists(os.path.join(ROOT, p))]

@@ -47,6 +47,8 @@
   </div>
 </main>
 <script>
+// URL 中的 sharecode 是公开分享参数（写在静态 config.json 里任何人可读），不是保密凭据；
+// 真正保密的模型 Key 仅在网关服务端环境变量/.env.local。
 let ENDPOINT = 'https://aa9e34d85af49d252.app.workbuddy.host/api/news-qa?sharecode=BB6EN7KLUQ';
 const BODY = {
   date: '2027-01-01',

@@ -33,8 +33,25 @@ function nowId() {
   return 'qa_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
 }
 
-function json(status, body, extra = {}) {
-  return { status, body: { ...body, ...extra } };
+function json(status, body, extra = {}, headers = {}) {
+  return { status, body: { ...body, ...extra }, headers };
+}
+
+const ALLOWED_ORIGINS = [
+  'https://3524963241-cpu.github.io',
+  'http://127.0.0.1:8137',
+  'http://localhost:8137',
+];
+function corsHeaders(origin) {
+  return {
+    'access-control-allow-origin': origin && ALLOWED_ORIGINS.includes(origin)
+      ? origin : ALLOWED_ORIGINS[0],
+    'access-control-allow-methods': 'POST, OPTIONS',
+    'access-control-allow-headers': 'content-type, x-session-id',
+    'access-control-expose-headers': 'Retry-After',
+    'access-control-max-age': '86400',
+    vary: 'Origin',
+  };
 }
 
 function getIp(req) {
@@ -173,9 +190,10 @@ async function handleNewsQa(req, env = {}) {
   }
   const rate = checkRate(ip, session);
   if (!rate.ok) {
+    const retryAfter = Math.max(1, Math.ceil(Number(rate.retryAfter) || 1));
     console.log(JSON.stringify({ request_id, status: 429, latency_ms: Date.now() - t0 }));
-    return json(429, { error: 'rate_limited', retry_after: rate.retryAfter,
-      message: '请求过于频繁，请稍后再试。', request_id });
+    return json(429, { error: 'rate_limited', retry_after: retryAfter,
+      message: '请求过于频繁，请稍后再试。', request_id }, {}, { 'Retry-After': String(retryAfter) });
   }
 
   let body;
@@ -255,12 +273,7 @@ export default {
     if (request.method === 'POST') {
       try { body = await request.json(); } catch { body = {}; }
     }
-    const cors = {
-      'access-control-allow-origin': '*',
-      'access-control-allow-methods': 'POST, OPTIONS',
-      'access-control-allow-headers': 'Content-Type, X-Session-Id',
-      'cache-control': 'no-store',
-    };
+    const cors = { ...corsHeaders(request.headers.get('origin')), 'cache-control': 'no-store' };
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const result = await handleNewsQa({
       method: request.method,
@@ -270,7 +283,7 @@ export default {
     }, env);
     return new Response(JSON.stringify(result.body), {
       status: result.status,
-      headers: { 'content-type': 'application/json; charset=utf-8', ...cors },
+      headers: { 'content-type': 'application/json; charset=utf-8', ...cors, ...(result.headers || {}) },
     });
   },
 };

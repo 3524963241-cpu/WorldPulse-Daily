@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleNewsQa } from './news-qa/handler.mjs';
+import { corsHeaders } from './news-qa/cors.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT) || 3000;
@@ -21,13 +22,6 @@ if (fs.existsSync(envFile)) {
     if (m && !(m[1] in ENV)) ENV[m[1]] = m[2].replace(/^["']|["']$/g, '');
   }
 }
-
-const CORS = {
-  'access-control-allow-origin': '*',
-  'access-control-allow-methods': 'GET, POST, OPTIONS',
-  'access-control-allow-headers': 'content-type, x-session-id',
-  'access-control-max-age': '86400',
-};
 
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -58,34 +52,34 @@ function localData(date) {
   }
 }
 
-function send(res, status, body, extra = {}) {
+function send(res, status, body, origin, extra = {}) {
   const payload = typeof body === 'string' || Buffer.isBuffer(body)
     ? body : JSON.stringify(body);
   res.writeHead(status, {
     'content-type': typeof body === 'string' || Buffer.isBuffer(body)
       ? 'text/plain; charset=utf-8' : 'application/json; charset=utf-8',
     'cache-control': 'no-store',
-    ...CORS,
+    ...corsHeaders(origin),
     ...extra,
   });
   res.end(payload);
 }
 
-function serveStatic(res, pathname) {
+function serveStatic(res, pathname, origin) {
   const rel = decodeURIComponent(pathname === '/' ? '/index.html' : pathname).replace(/^\/+/, '');
   const parts = rel.split('/').filter(Boolean);
   // 安全：禁止点文件、网关源码与任何隐藏目录对外可读（尤其 .env.local）
   if (parts.some((p) => p.startsWith('.') || ['gateway', 'scripts', 'api', 'tools'].includes(p))) {
-    return send(res, 403, 'forbidden');
+    return send(res, 403, 'forbidden', origin);
   }
   const full = path.resolve(ROOT, rel);
-  if (!full.startsWith(ROOT + path.sep) && full !== ROOT) return send(res, 403, 'forbidden');
-  if (!fs.existsSync(full) || !fs.statSync(full).isFile()) return send(res, 404, 'not_found');
+  if (!full.startsWith(ROOT + path.sep) && full !== ROOT) return send(res, 403, 'forbidden', origin);
+  if (!fs.existsSync(full) || !fs.statSync(full).isFile()) return send(res, 404, 'not_found', origin);
   const ext = path.extname(full).toLowerCase();
   res.writeHead(200, {
     'content-type': MIME[ext] || 'application/octet-stream',
     'cache-control': 'no-cache',
-    ...CORS,
+    ...corsHeaders(origin),
   });
   fs.createReadStream(full).pipe(res);
 }
@@ -93,15 +87,16 @@ function serveStatic(res, pathname) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', 'http://localhost');
   const pathname = url.pathname;
+  const origin = req.headers.origin;
 
-  if (req.method === 'OPTIONS') return send(res, 204, '');
+  if (req.method === 'OPTIONS') return send(res, 204, '', origin);
   if (pathname === '/health') {
     return send(res, 200, {
       status: 'ok',
       service: 'worldpulse-news-qa',
       ai_chat_enabled: Boolean(ENV.ZHIPU_API_KEY || ENV.DEEPSEEK_API_KEY || ENV.DASHSCOPE_API_KEY),
       time: new Date().toISOString(),
-    });
+    }, origin);
   }
   if (pathname === '/api/news-qa' || pathname === '/api/news-qa/') {
     let body;
@@ -126,10 +121,10 @@ const server = http.createServer(async (req, res) => {
       LOCAL_DATA: local || undefined,
       LENS_BASE_URL: ENV.LENS_BASE_URL || 'https://3524963241-cpu.github.io/WorldPulse-Daily',
     });
-    return send(res, result.status, result.body);
+    return send(res, result.status, result.body, origin, result.headers || {});
   }
-  if (req.method === 'GET' || req.method === 'HEAD') return serveStatic(res, pathname);
-  return send(res, 405, { error: 'method_not_allowed' });
+  if (req.method === 'GET' || req.method === 'HEAD') return serveStatic(res, pathname, origin);
+  return send(res, 405, { error: 'method_not_allowed' }, origin);
 });
 
 server.listen(PORT, '0.0.0.0', () => {

@@ -28,8 +28,8 @@ function nowId() {
   return 'qa_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
 }
 
-function json(status, body, extra = {}) {
-  return { status, body: { ...body, ...extra } };
+function json(status, body, extra = {}, headers = {}) {
+  return { status, body: { ...body, ...extra }, headers };
 }
 
 function getIp(req) {
@@ -179,9 +179,10 @@ export async function handleNewsQa(req, env = {}) {
   }
   const rate = checkRate(ip, session);
   if (!rate.ok) {
+    const retryAfter = Math.max(1, Math.ceil(Number(rate.retryAfter) || 1));
     console.log(JSON.stringify({ request_id, status: 429, latency_ms: Date.now() - t0 }));
-    return json(429, { error: 'rate_limited', retry_after: rate.retryAfter,
-      message: '请求过于频繁，请稍后再试。', request_id });
+    return json(429, { error: 'rate_limited', retry_after: retryAfter,
+      message: '请求过于频繁，请稍后再试。', request_id }, {}, { 'Retry-After': String(retryAfter) });
   }
 
   let body;

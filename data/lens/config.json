@@ -5,7 +5,7 @@
     "enabled": true,
     "endpoint": "https://aa9e34d85af49d252.app.workbuddy.host/api/news-qa?sharecode=BB6EN7KLUQ",
     "degradation": "static_qa",
-    "notice": "已部署国内可直连单端口 HTTP 网关（gateway/server.mjs，复用 handler.mjs 核心逻辑，ZHIPU_API_KEY 仅存服务端环境变量/.env.local，静态路径禁读点文件）；实测 POST /api/news-qa 真实对话带 [q#] 引用、CORS 与 OPTIONS 正常。链接含访问控制码，前端按契约直接 POST 该 endpoint；网关不可用时降级为 data/lens/qa/<date>.json，禁止前端直连模型。",
+    "notice": "已部署国内可直连单端口 HTTP 网关（gateway/server.mjs，复用 handler.mjs 核心逻辑，ZHIPU_API_KEY 仅存服务端环境变量/.env.local，静态路径禁读点文件）；OPTIONS 预检返回 204 并按白名单回显 Origin，正式响应暴露 Retry-After，429 带 Retry-After 头；实测 POST /api/news-qa 真实对话带 [q#] 引用。URL 中的 sharecode 为公开分享参数，写在静态 config.json 中可被任何人读取，不是保密凭据；防滥用依靠 CORS 白名单与 IP/会话限流，真正保密的模型 Key 仅在服务端环境变量。前端按契约直接 POST 该 endpoint；网关不可用时降级为 data/lens/qa/<date>.json，禁止前端直连模型。",
     "model_chain": [
       {
         "provider": "zhipu",
