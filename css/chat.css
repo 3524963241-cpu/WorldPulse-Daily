@@ -302,6 +302,10 @@ html.chat-open body { overflow: hidden; }
   cursor: pointer;
 }
 .chat-retry:hover { background: var(--ln-neg); color: var(--paper); }
+/* 404：该条未收录在线问答（非网关故障）—— 提示色虚线，与真正的报错区分开 */
+.chat-error.is-noctx { border-color: var(--ln-warn); border-style: dashed; color: var(--ink); }
+.chat-error.is-noctx .chat-retry:hover { background: var(--ln-warn); color: var(--paper); }
+.chat-error.is-noctx .chat-retry[disabled] { opacity: 0.55; cursor: default; }
 .chat-cool {
   align-self: center;
   font-family: var(--font-sans);

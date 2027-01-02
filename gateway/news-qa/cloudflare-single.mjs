@@ -106,14 +106,24 @@ async function fetchJson(url, timeoutMs = 15000) {
   }
 }
 
-function buildContext(lens, news, date, newsId) {
-  const item = (news?.news || []).find((n) => n.id === newsId);
+/**
+ * 组装问答上下文：以当期 lens 文章为准，标题依次取 news.json → 当期归档 → article.title。
+ * 历史期次不在 data/news.json 中，因此必须支持 data/archive/<date>.json 回退；
+ * 即使归档也不可用，只要 lens 文章含原文关键句或摘要，仍可作答，不编造标题。
+ */
+function buildContext(lens, news, archive, date, newsId) {
   const article = (lens?.articles || []).find((a) => a.id === newsId);
-  if (!item || !article) return null;
+  if (!article) return null;
+  const item = (news?.news || []).find((n) => n.id === newsId)
+    || (archive?.news || []).find((n) => n.id === newsId);
+  const title = item?.title || article.title || `（${date} 新闻，标题见当期归档）`;
+  const quotes = article.source_quotes || [];
+  const summary_v2 = article.summary_v2 || item?.summary_v2 || item?.summary || '';
+  if (!quotes.length && !summary_v2) return null;
   return {
-    title: item.title,
-    quotes: article.source_quotes || [],
-    summary_v2: article.summary_v2 || item.summary_v2 || item.summary || '',
+    title,
+    quotes,
+    summary_v2,
     opinion_summary: article.opinion_summary || null,
   };
 }
@@ -214,14 +224,16 @@ async function handleNewsQa(req, env = {}) {
 
   let lens = env.LOCAL_DATA?.lens;
   let news = env.LOCAL_DATA?.news;
+  let archive = env.LOCAL_DATA?.archive;
   const base = (env.LENS_BASE_URL || 'https://3524963241-cpu.github.io/WorldPulse-Daily').replace(/\/$/, '');
-  if (!lens || !news) {
-    [lens, news] = await Promise.all([
-      fetchJson(`${base}/data/lens/${date}.json`),
-      fetchJson(`${base}/data/news.json`),
-    ]);
+  if (!lens) lens = await fetchJson(`${base}/data/lens/${date}.json`);
+  if (!news) news = await fetchJson(`${base}/data/news.json`);
+  const article = (lens?.articles || []).find((a) => a.id === news_id);
+  // 历史期次条目不在最新 data/news.json 中，回退读取当期归档补标题
+  if (!archive && article && !(news?.news || []).some((n) => n.id === news_id)) {
+    archive = await fetchJson(`${base}/data/archive/${date}.json`);
   }
-  const ctx = lens && news ? buildContext(lens, news, date, news_id) : null;
+  const ctx = lens && article ? buildContext(lens, news, archive, date, news_id) : null;
   if (!ctx) {
     return json(404, { error: 'news_context_not_found',
       message: '未找到该日期与新闻的对照数据，请检查日期或等待当期数据发布。', request_id });

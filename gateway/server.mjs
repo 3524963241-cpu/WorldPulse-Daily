@@ -37,12 +37,19 @@ function localData(date) {
   try {
     const lensP = path.join(ROOT, 'data/lens', `${date}.json`);
     const newsP = path.join(ROOT, 'data/news.json');
-    if (!fs.existsSync(lensP) || !fs.existsSync(newsP)) return null;
-    const key = date + ':' + fs.statSync(lensP).mtimeMs + ':' + fs.statSync(newsP).mtimeMs;
+    const archiveP = path.join(ROOT, 'data/archive', `${date}.json`);
+    if (!fs.existsSync(lensP)) return null;
+    const key = [
+      date,
+      fs.statSync(lensP).mtimeMs,
+      fs.existsSync(newsP) ? fs.statSync(newsP).mtimeMs : 0,
+      fs.existsSync(archiveP) ? fs.statSync(archiveP).mtimeMs : 0,
+    ].join(':');
     if (dataCache.has(key)) return dataCache.get(key);
     const data = {
       lens: JSON.parse(fs.readFileSync(lensP, 'utf8')),
-      news: JSON.parse(fs.readFileSync(newsP, 'utf8')),
+      news: fs.existsSync(newsP) ? JSON.parse(fs.readFileSync(newsP, 'utf8')) : null,
+      archive: fs.existsSync(archiveP) ? JSON.parse(fs.readFileSync(archiveP, 'utf8')) : null,
     };
     dataCache.clear();
     dataCache.set(key, data);

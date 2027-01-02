@@ -5,6 +5,8 @@
 //   1) 对话 UI：消息气泡、引用角标、模式（简明/深入）、发送中禁用
 //   2) 只把请求发往无状态网关 POST /api/news-qa，前端不持有任何密钥
 //   3) 429 保留对话并显示冷却倒计时（T17）；网关不可用/未配置 → 离线预生成问答（T15）
+//      404（news_context_not_found）= 网关可达但未收录该条：只提示本条暂无在线问答，
+//      不熔断、不切离线，问题放回输入框，可展开本条离线预生成问答（T23）
 //   4) 引用角标点击：关闭对话 → 打开对照抽屉并定位到原句或评论
 //   5) 消息只存在内存里，不写 localStorage / sessionStorage
 // ============================================================
@@ -376,6 +378,38 @@
     return box;
   }
 
+  /* 404：网关可达但未收录该条上下文（news_context_not_found）
+     —— 只影响这一条：不熔断、不切离线、不丢问题（T23） */
+  function showNotIndexed(raw) {
+    var msgs = $("chat-msgs");
+    if (!msgs) return;
+    var box = el("div", "chat-error is-noctx");
+    box.appendChild(el("span", "chat-error-t",
+      "这条新闻暂无在线问答（网关未收录该条的上下文，404）。问题已放回输入框：可换一条新闻再问，或查看本条离线预生成问答。"));
+    var items = itemsForArticle();
+    if (items.length) {
+      var b = el("button", "chat-retry", "看本条离线预生成问答");
+      b.type = "button";
+      b.addEventListener("click", function () {
+        if (!box.parentNode) return;
+        var wrap = el("div", "chat-static-list");
+        items.forEach(function (it) { wrap.appendChild(staticItem(it)); });
+        box.parentNode.insertBefore(wrap, box.nextSibling);
+        b.disabled = true;
+        b.textContent = "已展开离线预生成问答";
+        scrollBottom();
+      });
+      box.appendChild(b);
+    }
+    msgs.appendChild(box);
+    scrollBottom();
+    // 问题放回输入框，输入框保持可用（不熔断、不切离线）
+    var input = $("chat-input");
+    if (input && !input.disabled && !input.value.trim()) input.value = raw;
+    var sendBtn = $("chat-send");
+    if (sendBtn && input && !input.disabled) sendBtn.disabled = !input.value.trim();
+  }
+
   /* ---------------- 发送与网关调用 ---------------- */
   function setSending(on) {
     state.sending = on;
@@ -463,6 +497,11 @@
         state.cooldownUntil = Date.now() + Math.max(5, Math.min(300, err.retryAfter || 30)) * 1000;
         appendError("请求过于频繁（429）：已保留对话内容，请在冷却结束后重试。", null);
         startCooldown();
+        return;
+      }
+      // 404：网关可达但没有这一条的上下文，不是网关故障 → 不熔断、不切离线（T23）
+      if (status === 404) {
+        showNotIndexed(raw);
         return;
       }
       // 网关不可用：不暴露密钥、不改直连，降级到离线预生成问答（T15）
