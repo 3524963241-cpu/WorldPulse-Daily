@@ -306,6 +306,18 @@ html.chat-open body { overflow: hidden; }
 .chat-error.is-noctx { border-color: var(--ln-warn); border-style: dashed; color: var(--ink); }
 .chat-error.is-noctx .chat-retry:hover { background: var(--ln-warn); color: var(--paper); }
 .chat-error.is-noctx .chat-retry[disabled] { opacity: 0.55; cursor: default; }
+/* 背景解读（open）：与「依据本条」的实线引用气泡区分，材料外内容单独标注 */
+.chat-mode-opt[hidden] { display: none; }
+.chat-open-tag {
+  margin-bottom: 5px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.5px;
+  color: var(--ln-warn);
+}
+.chat-msg.is-bot.is-open .chat-bubble { border-left: 3px dashed var(--ln-warn); }
+.chat-error.is-nomode { border-color: var(--ln-warn); border-style: dashed; color: var(--ink); }
+.chat-error.is-nomode .chat-retry:hover { background: var(--ln-warn); color: var(--paper); }
 .chat-cool {
   align-self: center;
   font-family: var(--font-sans);

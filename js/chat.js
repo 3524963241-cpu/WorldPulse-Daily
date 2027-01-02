@@ -9,12 +9,15 @@
 //      不熔断、不切离线，问题放回输入框，可展开本条离线预生成问答（T23）
 //   4) 引用角标点击：关闭对话 → 打开对照抽屉并定位到原句或评论
 //   5) 消息只存在内存里，不写 localStorage / sessionStorage
+//   6) 双轨三模式：brief/deep 依据本条材料（可定位引用）；open 背景解读
+//      （可解释前因后果，材料外内容单独标注、不生成引用角标），按 ai_chat.modes 白名单显隐
 // ============================================================
 (function () {
   "use strict";
 
   var DEFAULT_NOTICE = "回答由 AI 生成，可能存在错误，请以原文为准。";
   var MAX_BYTES = 2048;
+  var MODE_LIST = ["brief", "deep", "open"];
 
   var state = {
     id: null,
@@ -22,6 +25,7 @@
     messages: [],          // [{role:"user"|"assistant", content}] 仅当前会话
     sending: false,
     mode: "brief",
+    modes: ["brief", "deep"],   // ai_chat.modes 声明后才启用 open，避免网关未升级时露出不可用模式
     gateway: "",
     config: null,
     qaItems: [],
@@ -192,8 +196,11 @@
       var ai = state.config && state.config.ai_chat ? state.config.ai_chat : null;
       var gw = resolveGateway(ai);
       state.gateway = gw;
-      var defMode = ai && ai.modes && ai.modes.indexOf(ai.default_mode || "") !== -1 ? ai.default_mode : "brief";
-      state.mode = defMode === "deep" ? "deep" : "brief";
+      var declared = ai && Array.isArray(ai.modes)
+        ? ai.modes.filter(function (m) { return MODE_LIST.indexOf(m) !== -1; }) : [];
+      state.modes = declared.length ? declared : ["brief", "deep"];
+      var defMode = ai && ai.default_mode && state.modes.indexOf(ai.default_mode) !== -1 ? ai.default_mode : "brief";
+      state.mode = defMode;
       syncModeRadios();
 
       var msgs = $("chat-msgs");
@@ -210,7 +217,7 @@
       // 有网关：输入可用；把该条的离线问答当“推荐问题”
       setInputEnabled(true, "问问这条新闻：摘要依据是什么？评论怎么看？", "Enter 发送，Shift+Enter 换行。对话只保留在当前页面，不写入本地存储。");
       renderSuggestions();
-      appendSystem("可以这样问下面的问题，也可以自己输入。回答只依据这条新闻的原文摘录、摘要与评论摘要。");
+      appendSystem(modeIntro());
     }).catch(function () {
       if (token !== state.token) return;
       state.qaLoaded = true;
@@ -222,7 +229,26 @@
 
   function syncModeRadios() {
     var inputs = document.querySelectorAll('#chat-panel input[name="chat-mode"]');
-    for (var i = 0; i < inputs.length; i++) inputs[i].checked = inputs[i].value === state.mode;
+    for (var i = 0; i < inputs.length; i++) {
+      var r = inputs[i];
+      var allowed = state.modes.indexOf(r.value) !== -1;
+      var lab = r.closest ? r.closest("label") : r.parentNode;
+      if (lab) lab.hidden = !allowed;
+      r.disabled = !allowed;
+      r.checked = r.value === state.mode;
+    }
+  }
+
+  /* 开场说明：按模式与是否有推荐问题给不同措辞，不误导读者以为下面一定有可点问题 */
+  function modeIntro() {
+    var has = itemsForArticle().length > 0;
+    if (state.mode === "open") {
+      return (has ? "背景解读：可以点下面的推荐问题，也可以自己输入。" : "背景解读：可以直接输入问题。")
+        + "可结合公开背景解释前因后果；材料外内容会单独标注「背景知识」，不带引用角标。";
+    }
+    return (has ? "可以这样问下面的问题，也可以自己输入。"
+                : "这条新闻暂无预置推荐问题，可以直接输入提问。")
+      + "回答只依据这条新闻的原文摘录、摘要与评论摘要。";
   }
 
   function setInputEnabled(on, placeholder, hint) {
@@ -338,15 +364,17 @@
     });
     return row.children.length > 1 ? row : null;
   }
-  function appendAssistant(answer, citations, meta) {
+  function appendAssistant(answer, citations, meta, kind) {
     var msgs = $("chat-msgs");
     if (!msgs) return null;
-    var row = el("div", "chat-msg is-bot");
+    var isOpen = kind === "open";
+    var row = el("div", "chat-msg is-bot" + (isOpen ? " is-open" : ""));
     var av = el("span", "chat-av", "AI");
     av.setAttribute("aria-hidden", "true");
     var bubble = el("div", "chat-bubble");
+    if (isOpen) bubble.appendChild(el("div", "chat-open-tag", "背景解读 · 可能含材料外通识"));
     bubble.appendChild(el("p", "chat-text", answer));
-    var cits = citationsRow(citations);
+    var cits = isOpen ? null : citationsRow(citations);
     if (cits) bubble.appendChild(cits);
     var metaBits = [];
     if (meta && isStr(meta.model)) metaBits.push(meta.model);
@@ -410,6 +438,31 @@
     if (sendBtn && input && !input.disabled) sendBtn.disabled = !input.value.trim();
   }
 
+  /* 400 + open：网关尚未升级，不支持背景解读。
+     —— 只提示本模式不可用，不熔断、不切离线，问题放回输入框，可一键切回简明 */
+  function showModeUnsupported(raw) {
+    var msgs = $("chat-msgs");
+    if (!msgs) return;
+    var box = el("div", "chat-error is-nomode");
+    box.appendChild(el("span", "chat-error-t",
+      "网关暂不支持「背景解读」（返回 400）。请切回「简明」或「深入」再问；问题已放回输入框。"));
+    var b = el("button", "chat-retry", "切回简明");
+    b.type = "button";
+    b.addEventListener("click", function () {
+      state.mode = "brief";
+      syncModeRadios();
+      appendSystem(modeIntro());
+      if (box.parentNode) box.parentNode.removeChild(box);
+    });
+    box.appendChild(b);
+    msgs.appendChild(box);
+    scrollBottom();
+    var input = $("chat-input");
+    if (input && !input.disabled && !input.value.trim()) input.value = raw;
+    var sendBtn = $("chat-send");
+    if (sendBtn && input && !input.disabled) sendBtn.disabled = !input.value.trim();
+  }
+
   /* ---------------- 发送与网关调用 ---------------- */
   function setSending(on) {
     state.sending = on;
@@ -427,6 +480,8 @@
     var input = $("chat-input");
     var raw = String(text != null ? text : (input ? input.value : "")).trim();
     if (!raw || state.sending || state.staticMode) return;
+    // boot() 未完成前 gateway 还是空串，直接 fetch("") 会把当前页 HTML 当响应并误进离线熔断
+    if (!state.gateway && !state.staticMode) return;
     if (Date.now() < state.cooldownUntil) {
       renderCooldown();
       return;
@@ -480,12 +535,13 @@
     }).then(function (data) {
       clearTimeout(timer);
       if (!data || !isStr(data.answer)) throw new Error("bad response");
+      var kind = (data.answer_kind === "open" || data.mode === "open" || state.mode === "open") ? "open" : "grounded";
       state.messages.push({ role: "assistant", content: data.answer });
       appendAssistant(data.answer, data.citations, {
         model: data.model,
         latency_ms: data.latency_ms,
         request_id: data.request_id
-      });
+      }, kind);
       setSending(false);
     }).catch(function (err) {
       clearTimeout(timer);
@@ -497,6 +553,11 @@
         state.cooldownUntil = Date.now() + Math.max(5, Math.min(300, err.retryAfter || 30)) * 1000;
         appendError("请求过于频繁（429）：已保留对话内容，请在冷却结束后重试。", null);
         startCooldown();
+        return;
+      }
+      // 网关未升级时 open 会返回 400：只提示本模式不支持，不熔断、不切离线
+      if (status === 400 && state.mode === "open") {
+        showModeUnsupported(raw);
         return;
       }
       // 404：网关可达但没有这一条的上下文，不是网关故障 → 不熔断、不切离线（T23）
@@ -592,7 +653,11 @@
     }
     panel.addEventListener("change", function (e) {
       var t = e.target;
-      if (t && t.name === "chat-mode" && t.checked) state.mode = t.value === "deep" ? "deep" : "brief";
+      if (!t || t.name !== "chat-mode" || !t.checked) return;
+      var v = MODE_LIST.indexOf(t.value) !== -1 && state.modes.indexOf(t.value) !== -1 ? t.value : "brief";
+      if (v === state.mode) return;
+      state.mode = v;               // 不清空对话，多轮上下文延续
+      appendSystem(modeIntro());
     });
     // 输入变化：刷新发送按钮可用态
     if (input) {
@@ -608,7 +673,8 @@
     close: close,
     isOpen: isOpen,
     isStatic: function () { return state.staticMode; },
-    mode: function () { return state.mode; }
+    mode: function () { return state.mode; },
+    modes: function () { return state.modes.slice(); }
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

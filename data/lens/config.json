@@ -49,7 +49,14 @@
       "input_max_chars": 2000,
       "timeout_ms": 25000
     },
-    "logging": "只记录 request_id、model、token 数、耗时与状态码，不记录对话原文与提示词全文"
+    "logging": "只记录 request_id、model、token 数、耗时与状态码，不记录对话原文与提示词全文",
+    "modes": [
+      "brief",
+      "deep",
+      "open"
+    ],
+    "default_mode": "brief",
+    "open_prompt_version": "news_qa_open.v1"
   },
   "summary": {
     "default_mode": "S3",

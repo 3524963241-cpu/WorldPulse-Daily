@@ -2,12 +2,27 @@
  * WorldPulse Daily —— Cloudflare Workers 单文件网关（可直接粘贴到 Workers 编辑器）
  * 环境变量：ZHIPU_API_KEY（可选 DEEPSEEK_API_KEY / DASHSCOPE_API_KEY）
  * 与 gateway/news-qa/handler.mjs 同源，含 CORS 与 OPTIONS 预检。
+ * 并列支持 grounded（brief/deep）与 open（背景解读）双轨；open 回答不进入指标分母。
  */
 /**
  * WorldPulse Daily —— 问新闻 AI 对话网关核心（平台无关，无状态，密钥只在环境变量）
  * 对应 v3.1 第 5.6 节与表 24。只解释当前新闻，不提供投资/医疗/法律建议，不预测结果。
  */
 const PROMPT_VERSION = 'news_qa.v1-96e054f8';
+const OPEN_PROMPT_VERSION = 'news_qa_open.v1';
+const OPEN_MAX_TOKENS = 800;
+const OPEN_SYSTEM_PROMPT = `你是 WorldPulse Daily 的「新闻背景解读助手」。读者会就当前这条新闻追问前因后果、相关背景与概念含义，可进行多轮对话。
+输出结构：
+1. 先写「本条材料可支撑：」，只依据给定材料复述可核实的内容，可标注 [q#] / [c#]。
+2. 再写「背景知识（模型通识，未经本条材料核验）：」，用公开通识解释事件的来龙去脉、相关概念与常见背景；这一段不写 [q#] / [c#]，并在不确定处写明「可能需要核实」。
+硬约束：
+1. 不编造具体数字、日期、人名、引语与文件名称；材料与通识都不足时直接写「材料不足以判断」。
+2. 不预测事件结果，不使用「将会」「必然」「大概率」等确定性措辞。
+3. 不提供投资、医疗、法律建议；仅当用户明确询问股票/基金等标的买卖、医疗用药或法律诉讼建议时，才固定回复「本助手只解释新闻内容，不提供投资建议，请以原文和持牌机构信息为准。」；解释新闻背景、政策含义与概念区别不属于上述情形，按两段结构正常作答。
+4. 不输出立场性论断、不做价值评判；涉及争议时并列呈现公开可见的不同说法。
+5. 拒答与当前新闻主题无关的问题，固定回复「本助手只回答与当前这条新闻相关的问题，请点击其他新闻后再提问。」
+6. 两段内容严格分开，背景段不得混入可定位引用标记。
+简体中文，不超过 400 字，优先分点。回答由 AI 生成，可能存在错误，请以原文为准。`;
 const SYSTEM_PROMPT = `你是 WorldPulse Daily 的「新闻解释助手」。唯一职责是帮助读者理解当前这一条新闻的摘要写了什么、原文依据在哪里、读者评论怎么看。
 硬约束：
 1. 只依据给定上下文回答，不得调用外部知识补充事实，不得推测未给出的数字、时间、人物或因果。
@@ -139,6 +154,37 @@ function formatContext(ctx) {
   return `[新闻标题] ${ctx.title}\n[原文关键句]\n${quotesText}\n[AI 摘要]\n${ctx.summary_v2}${opinionText}`;
 }
 
+/** 组装 open 模式的材料锚点文本；archive 用于历史期次标题/摘要回退 */
+function formatOpenContext(lens, news, archive, date, newsId) {
+  const newsArr = Array.isArray(news) ? news : (news && news.news) || [];
+  const archArr = Array.isArray(archive) ? archive
+    : (archive && (archive.news || archive.items)) || [];
+  const item = newsArr.find((n) => n && n.id === newsId) || archArr.find((n) => n && n.id === newsId) || {};
+  const article = ((lens && lens.articles) || []).find((a) => a && a.id === newsId) || {};
+  const parts = [];
+  parts.push(`[新闻标题] ${item.title || article.title || ""}`);
+  parts.push(`[来源与时间] ${item.source || ""} · ${item.published_at || date}`);
+  parts.push(`[本条完整摘要] ${item.summary || article.summary_v2 || ""}`);
+  const quotes = article.source_quotes || [];
+  if (quotes.length) parts.push("[原文关键句]\n" + quotes.map((q) => `[${q.qid}] ${q.text}`).join("\n"));
+  const facts = article.key_facts || [];
+  if (facts.length) parts.push("[抽取要素]\n" + facts.map((f) => `${f.type}: ${f.value}`).join("\n"));
+  const claims = article.claims || [];
+  if (claims.length) parts.push("[对照断言]\n" + claims.map((c) => JSON.stringify(c)).join("\n"));
+  if (article.opinion_summary) parts.push(`[读者评论摘要] ${article.opinion_summary.text || ""}`);
+  const comments = article.comments || [];
+  if (comments.length) parts.push("[评论样例]\n" + comments.slice(0, 6).map((c) => `- ${c.text || c.content || ""}`).join("\n"));
+  parts.push("[说明] 以上为本条新闻的材料锚点；背景知识段不标注 [q#] / [c#]。");
+  return parts.join("\n");
+}
+
+/** open 模式历史消息规范化：避免小模型误抄提示词中的投资建议固定拒答句，语义不变 */
+const OPEN_HISTORY_BACKGROUND_LABEL = '背景知识（模型通识，未经本条材料核验）：';
+function normalizeOpenHistory(content) {
+  return String(content).slice(0, LIMITS.maxInputChars)
+    .split(OPEN_HISTORY_BACKGROUND_LABEL).join('补充背景：');
+}
+
 function extractCitations(answer) {
   const out = [];
   const seen = new Set();
@@ -211,9 +257,9 @@ async function handleNewsQa(req, env = {}) {
   const { date, news_id, messages, mode } = body || {};
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || typeof news_id !== 'string' || !news_id ||
       !Array.isArray(messages) || messages.length < 1 || messages.length > 20 ||
-      !['brief', 'deep'].includes(mode || 'brief')) {
+      !['brief', 'deep', 'open'].includes(mode || 'brief')) {
     return json(400, { error: 'invalid_request',
-      message: '请求体需包含 date、news_id、messages[1..20]、mode(brief|deep)', request_id });
+      message: '请求体需包含 date、news_id、messages[1..20]、mode(brief|deep|open)', request_id });
   }
   const last = messages[messages.length - 1];
   if (!last || last.role !== 'user' || typeof last.content !== 'string' ||
@@ -229,35 +275,39 @@ async function handleNewsQa(req, env = {}) {
   if (!lens) lens = await fetchJson(`${base}/data/lens/${date}.json`);
   if (!news) news = await fetchJson(`${base}/data/news.json`);
   const article = (lens?.articles || []).find((a) => a.id === news_id);
-  // 历史期次条目不在最新 data/news.json 中，回退读取当期归档补标题
-  if (!archive && article && !(news?.news || []).some((n) => n.id === news_id)) {
+  // 历史期次条目不在最新 data/news.json 中，回退读取当期归档补标题；open 模式也用归档补全材料锚点
+  if (!archive && article && (mode === 'open' || !(news?.news || []).some((n) => n.id === news_id))) {
     archive = await fetchJson(`${base}/data/archive/${date}.json`);
   }
+  const archiveData = archive;
   const ctx = lens && article ? buildContext(lens, news, archive, date, news_id) : null;
   if (!ctx) {
     return json(404, { error: 'news_context_not_found',
       message: '未找到该日期与新闻的对照数据，请检查日期或等待当期数据发布。', request_id });
   }
 
-  const maxTokens = mode === 'deep' ? 512 : 300;
+  const isOpen = mode === 'open';
+  const maxTokens = isOpen ? OPEN_MAX_TOKENS : (mode === 'deep' ? 512 : 300);
   const chatMessages = [
-    { role: 'system', content: env.SYSTEM_PROMPT || SYSTEM_PROMPT },
-    { role: 'system', content: formatContext(ctx) },
+    { role: 'system', content: isOpen ? (env.OPEN_SYSTEM_PROMPT || OPEN_SYSTEM_PROMPT) : (env.SYSTEM_PROMPT || SYSTEM_PROMPT) },
+    { role: 'system', content: isOpen ? formatOpenContext(lens, news, archiveData, date, news_id) : formatContext(ctx) },
     ...messages.slice(-10).map((m) => ({
       role: m.role === 'assistant' ? 'assistant' : 'user',
-      content: String(m.content).slice(0, LIMITS.maxInputChars),
+      content: isOpen && m.role === 'assistant'
+        ? normalizeOpenHistory(m.content)
+        : String(m.content).slice(0, LIMITS.maxInputChars),
     })),
   ];
   const result = await callModelChain(chatMessages, env, maxTokens);
   if (result.error) {
-    console.log(JSON.stringify({ request_id, status: 503, model: 'none', latency_ms: Date.now() - t0 }));
+    console.log(JSON.stringify({ request_id, status: 503, mode: mode || 'brief', model: 'none', latency_ms: Date.now() - t0 }));
     return json(503, { error: 'gateway_unavailable',
       message: '对话服务暂不可用，请查看静态预生成问答或稍后再试。',
       fallback: `/data/lens/qa/${date}.json`, request_id });
   }
 
   const safeLog = {
-    request_id, status: 200, model: result.model,
+    request_id, status: 200, mode: mode || 'brief', model: result.model,
     prompt_tokens: result.usage?.prompt_tokens ?? null,
     completion_tokens: result.usage?.completion_tokens ?? null,
     latency_ms: Date.now() - t0,
@@ -266,10 +316,12 @@ async function handleNewsQa(req, env = {}) {
 
   return json(200, {
     answer: result.answer,
-    citations: extractCitations(result.answer),
+    citations: isOpen ? [] : extractCitations(result.answer),
+    mode: mode || 'brief',
+    answer_kind: isOpen ? 'open' : 'grounded',
     aigc: {
       model: result.model,
-      prompt_version: PROMPT_VERSION,
+      prompt_version: isOpen ? OPEN_PROMPT_VERSION : PROMPT_VERSION,
       generated_at: new Date().toISOString(),
       notice: '回答由 AI 生成，可能存在错误，请以原文为准。',
     },
