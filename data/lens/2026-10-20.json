@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "date": "2026-10-20",
-  "generated_at": "2027-01-01T15:37:52Z",
+  "generated_at": "2027-01-02T03:16:27Z",
   "config_hash": "ab21a075fe2e",
   "metrics": {
     "polarity_gap": {
@@ -36,8 +36,8 @@
       "value": 1.0,
       "target": 1.0,
       "pass": true,
-      "stances_supported": 3,
-      "stances_total": 3
+      "stances_supported": 2,
+      "stances_total": 2
     },
     "stability": {
       "value": 0.9812,
@@ -607,7 +607,7 @@
         "platforms": [
           "hackernews"
         ],
-        "status": "ok"
+        "status": "insufficient"
       },
       "claims": [
         {
@@ -675,48 +675,7 @@
         "opinion_gap": null,
         "stance_support_rate": 1.0
       },
-      "opinion_summary": {
-        "text": "部分读者认为SpaceX获得政府资助是合理的，因其对太空探索有贡献且公司盈利能力强；另一些读者则质疑这种资助，认为SpaceX已获巨额利润，且依赖其可能带来风险。还有读者批评SpaceX获得政府合同的时间点，认为这与政治决策有关。",
-        "stances": [
-          {
-            "label": "质疑SpaceX获得政府资助",
-            "support_cids": [
-              "c2",
-              "c4"
-            ],
-            "support_count": 2
-          }
-        ],
-        "representative_cids": [
-          "c2",
-          "c4"
-        ],
-        "sentiment": {
-          "pos": 0.0,
-          "neg": 0.0,
-          "neu": 1.0,
-          "score": 0.0
-        },
-        "volume": {
-          "total": 5,
-          "used": 5,
-          "platforms": [
-            "hackernews"
-          ]
-        },
-        "coverage_note": "评论非全量，可能受平台与时间影响；基于 5 条公开评论。AI 摘要，不代表本台立场。",
-        "validation": {
-          "supported_ratio": 1.0,
-          "passed": true,
-          "latency_ms": 4634
-        },
-        "aigc": {
-          "model": "glm-4-flash-250414",
-          "prompt_version": "opinion_summary.v1-238af961",
-          "generated_at": "2027-01-01T09:44:08Z",
-          "generation_mode": "llm"
-        }
-      },
+      "opinion_summary": null,
       "conflict_flags": []
     },
     {
