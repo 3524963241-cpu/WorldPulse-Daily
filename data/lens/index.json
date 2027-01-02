@@ -3,9 +3,9 @@
   "periods": [
     {
       "date": "2027-01-02",
-      "articles": 18,
-      "with_lens": 18,
-      "generated_at": "2027-01-01T20:19:33Z"
+      "articles": 16,
+      "with_lens": 16,
+      "generated_at": "2027-01-02T07:01:18Z"
     },
     {
       "date": "2027-01-01",
@@ -20,5 +20,5 @@
       "generated_at": "2027-01-01T09:48:48Z"
     }
   ],
-  "generated_at": "2027-01-01T20:19:33Z"
+  "generated_at": "2027-01-02T07:01:18Z"
 }

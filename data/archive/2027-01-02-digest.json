@@ -1,137 +1,128 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-01T20:15:45Z",
+  "updated_at": "2027-01-02T06:58:00Z",
   "total": 20,
   "by_category": {
-    "geopolitics": 6,
-    "politics": 6,
+    "geopolitics": 7,
+    "politics": 5,
     "markets": 8
   },
   "top3": [
     {
-      "id": "6f39698e5858",
-      "title": "美国情报部门称，古巴和尼加拉瓜依赖中国提供无人机系统",
-      "heat": 94
+      "id": "7a713a9cca0c",
+      "title": "古巴展示罢工损失 美国情报部门谨慎评估",
+      "heat": 89
     },
     {
-      "id": "1b69efb2768b",
-      "title": "6 只因受税务亏损抛售打击而显得有吸引力的股票",
-      "heat": 84
+      "id": "064f15eaf4db",
+      "title": "美国和以色列对伊朗发动了新的打击",
+      "heat": 89
     },
     {
-      "id": "4ad020d510fc",
-      "title": "特朗普考虑对伊朗发动新一轮袭击。以及，世界对来年有何期待",
-      "heat": 80
+      "id": "5178acfc957b",
+      "title": "海上交易中石油上涨，比特币下跌，因美国和以色列对伊朗发动新的打击",
+      "heat": 83
     }
   ],
   "geo": {
     "located": 17,
     "has_country": 17,
-    "has_city": 1,
+    "has_city": 0,
     "countries": 6,
     "top_country": "美国",
-    "cities": [
-      {
-        "city": "纽约",
-        "count": 1
-      }
-    ]
+    "cities": []
   },
   "sections": [
     {
       "category": "geopolitics",
-      "count": 6,
-      "text": "地缘冲突 6 条，最受关注的是《美国情报部门称，古巴和尼加拉瓜依赖中国提供无人机系统》（热度 94），来自 CNBC World News。其余报道来自 NPR World。"
+      "count": 7,
+      "text": "地缘冲突 7 条，最受关注的是《古巴展示罢工损失 美国情报部门谨慎评估》（热度 89），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。"
     },
     {
       "category": "politics",
-      "count": 6,
-      "text": "国际政治 6 条，最受关注的是《特朗普考虑对伊朗发动新一轮袭击。以及，世界对来年有何期待》（热度 80），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。"
+      "count": 5,
+      "text": "国际政治 5 条，最受关注的是《特朗普考虑对伊朗发动新的攻击。世界可以期待接下来的一年》（热度 69），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。"
     },
     {
       "category": "markets",
       "count": 8,
-      "text": "金融市场 8 条，最受关注的是《6 只因受税务亏损抛售打击而显得有吸引力的股票》（热度 84），来自 MarketWatch Top。其余报道来自 CNBC World News、NPR Business。"
+      "text": "金融市场 8 条，最受关注的是《海上交易中石油上涨，比特币下跌，因美国和以色列对伊朗发动新的打击》（热度 83），来自 MarketWatch Top。其余报道来自 CNBC World News、NPR Business。"
     }
   ],
   "mode": "template",
   "paragraphs": [
     "本期共收录 20 条国际新闻，来自 5 个来源。",
-    "按领域分布为：地缘冲突 6 条、国际政治 6 条、金融市场 8 条。",
+    "按领域分布为：地缘冲突 7 条、国际政治 5 条、金融市场 8 条。",
     "地理上看，美国出现最多，共 8 条；6 个国家/地区被提及。",
-    "涉及城市共 1 个，其中 纽约 1 条。",
-    "地缘冲突 6 条，最受关注的是《美国情报部门称，古巴和尼加拉瓜依赖中国提供无人机系统》（热度 94），来自 CNBC World News。其余报道来自 NPR World。",
-    "国际政治 6 条，最受关注的是《特朗普考虑对伊朗发动新一轮袭击。以及，世界对来年有何期待》（热度 80），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。",
-    "金融市场 8 条，最受关注的是《6 只因受税务亏损抛售打击而显得有吸引力的股票》（热度 84），来自 MarketWatch Top。其余报道来自 CNBC World News、NPR Business。"
+    "地缘冲突 7 条，最受关注的是《古巴展示罢工损失 美国情报部门谨慎评估》（热度 89），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。",
+    "国际政治 5 条，最受关注的是《特朗普考虑对伊朗发动新的攻击。世界可以期待接下来的一年》（热度 69），来自 NPR World。其余报道来自 CNBC World News、NPR Politics。",
+    "金融市场 8 条，最受关注的是《海上交易中石油上涨，比特币下跌，因美国和以色列对伊朗发动新的打击》（热度 83），来自 MarketWatch Top。其余报道来自 CNBC World News、NPR Business。"
   ],
   "paragraph_refs": [
     [
+      "064f15eaf4db",
       "15f723444c0f",
       "1b69efb2768b",
-      "1dd87d29f052",
-      "2128ad3113e1",
-      "3bb5155a866f",
-      "474e49f92a18",
       "4ad020d510fc",
-      "4ca95e7aca26",
+      "50c82499cf71",
+      "5178acfc957b",
       "5cd6e3dd3317",
       "6f39698e5858",
+      "710fbaf8fb6a",
+      "7a713a9cca0c",
       "820509931043",
-      "8fbbe720eeff",
       "9577991b84a8",
       "b4c96393ef75",
       "b5613691af47",
-      "bb353413b18d",
       "bd5e60df52e3",
+      "d06405c2b964",
       "d2ea4e1e8647",
+      "e4ab90bd0542",
       "eb6790015a1d",
       "f4c8e1b271c3"
     ],
     [
+      "064f15eaf4db",
       "15f723444c0f",
       "1b69efb2768b",
-      "1dd87d29f052",
-      "2128ad3113e1",
-      "3bb5155a866f",
-      "474e49f92a18",
       "4ad020d510fc",
-      "4ca95e7aca26",
+      "50c82499cf71",
+      "5178acfc957b",
       "5cd6e3dd3317",
       "6f39698e5858",
+      "710fbaf8fb6a",
+      "7a713a9cca0c",
       "820509931043",
-      "8fbbe720eeff",
       "9577991b84a8",
       "b4c96393ef75",
       "b5613691af47",
-      "bb353413b18d",
       "bd5e60df52e3",
+      "d06405c2b964",
       "d2ea4e1e8647",
+      "e4ab90bd0542",
       "eb6790015a1d",
       "f4c8e1b271c3"
     ],
     [
+      "064f15eaf4db",
       "1b69efb2768b",
-      "2128ad3113e1",
-      "474e49f92a18",
-      "4ca95e7aca26",
+      "5178acfc957b",
       "5cd6e3dd3317",
+      "710fbaf8fb6a",
       "b5613691af47",
       "bd5e60df52e3",
       "d2ea4e1e8647"
     ],
     [
-      "2128ad3113e1"
-    ],
-    [
-      "1dd87d29f052",
-      "3bb5155a866f",
-      "474e49f92a18",
+      "064f15eaf4db",
+      "50c82499cf71",
       "6f39698e5858",
-      "8fbbe720eeff",
-      "bb353413b18d"
+      "710fbaf8fb6a",
+      "7a713a9cca0c",
+      "d06405c2b964",
+      "e4ab90bd0542"
     ],
     [
-      "2128ad3113e1",
       "4ad020d510fc",
       "5cd6e3dd3317",
       "820509931043",
@@ -141,7 +132,7 @@
     [
       "15f723444c0f",
       "1b69efb2768b",
-      "4ca95e7aca26",
+      "5178acfc957b",
       "b5613691af47",
       "bd5e60df52e3",
       "d2ea4e1e8647",

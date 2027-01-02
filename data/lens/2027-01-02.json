@@ -1,29 +1,29 @@
 {
   "schema_version": "3.0",
   "date": "2027-01-02",
-  "generated_at": "2027-01-01T20:21:48Z",
+  "generated_at": "2027-01-02T07:02:54Z",
   "config_hash": "ab21a075fe2e",
   "metrics": {
     "polarity_gap": {
       "value": 0.0,
       "target": 0.25,
       "pass": true,
-      "mean": 0.1667,
-      "over_target_count": 3
+      "mean": 0.125,
+      "over_target_count": 2
     },
     "key_fact_coverage": {
-      "value": 0.9247,
+      "value": 0.875,
       "target": 0.8,
       "pass": true,
-      "facts_covered": 86,
-      "facts_total": 93
+      "facts_covered": 63,
+      "facts_total": 72
     },
     "unsupported_rate": {
       "value": 0.0,
       "target": 0.05,
       "pass": true,
       "claims_unsupported": 0,
-      "claims_total": 32
+      "claims_total": 24
     },
     "opinion_gap": {
       "value": 0.14,
@@ -40,23 +40,23 @@
       "stances_total": 2
     },
     "stability": {
-      "value": 0.9492,
+      "value": 0.9533,
       "target": 0.85,
       "pass": true,
       "note": "S0 确定性抽取为 1.0；S3 按同输入温度 0.2 三次采样、字符 bigram 余弦两两相似度均值复算（char_bigram_cosine_v1），目标 ≥ 0.85；未采样时为 null",
-      "s3_sampled": 10,
-      "s3_total": 11
+      "s3_sampled": 8,
+      "s3_total": 8
     },
     "conflict_rate": {
-      "value": 0.3333,
+      "value": 0.375,
       "target": null,
       "pass": null,
       "conflict_count": 6,
-      "compared_count": 18
+      "compared_count": 16
     },
     "latency_cost": {
       "value": {
-        "avg_latency_s": 2.205,
+        "avg_latency_s": 2.498,
         "avg_cost_cny": 0.0
       },
       "target": {
@@ -73,6 +73,112 @@
     }
   },
   "articles": [
+    {
+      "id": "064f15eaf4db",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "strikes on Iran, in Tehran, Iran, January 2, 2027.",
+          "para_index": 0,
+          "offset": 50
+        },
+        {
+          "qid": "q2",
+          "text": "conducted \"a missile, aerial, and drone attack\" against Iran.",
+          "para_index": 3,
+          "offset": 488
+        },
+        {
+          "qid": "q3",
+          "text": "He said the strikes were in reaction to \"Iran's increasingly brazen conduct,\"…",
+          "para_index": 3,
+          "offset": 550
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "number",
+          "value": "2027",
+          "qid": "q1"
+        },
+        {
+          "type": "number",
+          "value": "2",
+          "qid": "q1"
+        },
+        {
+          "type": "when",
+          "value": "January",
+          "qid": "q1"
+        },
+        {
+          "type": "where",
+          "value": "德黑兰",
+          "qid": "q1"
+        },
+        {
+          "type": "where",
+          "value": "伊朗",
+          "qid": "q2"
+        },
+        {
+          "type": "where",
+          "value": "伊朗",
+          "qid": "q3"
+        },
+        {
+          "type": "what",
+          "value": "said",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "NPR World",
+        "published_at": "2027-01-01T23:48:46Z",
+        "fetched_at": "2027-01-02T06:58:34Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "strikes on Iran, in Tehran, Iran, January 2, 2027. conducted \"a missile, aerial, and drone attack\" against Iran. He said the strikes were in reaction to \"Iran's increasingly brazen conduct,\"…",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-02T06:59:39Z",
+        "input_chars": 189,
+        "output_tokens": 30,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "数字 1 未在被引句中出现"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 0.5714,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": [
+        "M"
+      ]
+    },
     {
       "id": "6f39698e5858",
       "source_quotes": [
@@ -126,7 +232,7 @@
         "author": "",
         "site": "CNBC World News",
         "published_at": "2027-01-01T17:29:19Z",
-        "fetched_at": "2027-01-01T20:16:50Z"
+        "fetched_at": "2027-01-02T06:58:35Z"
       },
       "comments": [],
       "comment_stats": {
@@ -137,7 +243,7 @@
       },
       "claims": [
         {
-          "text": "北京可能将向古巴和尼加拉瓜运送无人机部件视为一种战略行为。",
+          "text": "北京可能将向古巴和尼加拉瓜运送无人机部件视为一种战略举措。",
           "qids": [
             "q1"
           ]
@@ -151,7 +257,7 @@
         }
       ],
       "summary_mode": "S3",
-      "summary_v2": "北京可能将向古巴和尼加拉瓜运送无人机部件视为一种战略行为[q1]。自2026年初以来，哈瓦那一直在加强其防御系统，包括无人系统，以应对潜在的美国军事行动[q2][q3]。",
+      "summary_v2": "北京可能将向古巴和尼加拉瓜运送无人机部件视为一种战略举措[q1]。自2026年初以来，哈瓦那一直在加强其防御系统，包括无人系统，以应对潜在的美国军事行动[q2][q3]。",
       "summary_meta": {
         "mode": "S3",
         "mode_effective": "S3",
@@ -159,13 +265,13 @@
         "prompt_version": "news_summary.v1-ae7f80f6",
         "temperature": 0.2,
         "max_tokens": 400,
-        "generated_at": "2027-01-01T20:18:04Z",
+        "generated_at": "2027-01-02T06:59:47Z",
         "input_chars": 1040,
         "output_tokens": 16,
         "validation": {
           "passed": true,
           "retries": 0,
-          "latency_ms": 3158
+          "latency_ms": 7824
         },
         "review_status": "auto",
         "config_hash": "ab21a075fe2e",
@@ -175,11 +281,399 @@
           "temperature": 0.2,
           "model": "glm-4-flash-250414",
           "prompt_version": "news_summary.v1-ae7f80f6",
-          "sampled_at": "2027-01-01T20:19:43Z",
+          "sampled_at": "2027-01-02T07:01:29Z",
           "samples": [
-            "北京可能将向古巴和尼加拉瓜运送无人机部件视为一种战略行为[q1]。自2026年初以来，哈瓦那一直在加强其防御系统，包括无人系统，以应对潜在的美国军事行动[q2][q3]。",
-            "北京可能将向古巴和尼加拉瓜运送无人机部件视为一种战略行为[q1]。自2026年初以来，哈瓦那一直在加强其防御系统，包括无人系统，以应对潜在的美国军事行动[q2][q3]。",
-            "北京可能将向古巴和尼加拉瓜运送无人机部件视为一种战略行为[q1]。自2026年初以来，哈瓦那一直在加强其防御系统，包括无人系统，以应对潜在的美国军事行动[q2][q3]。"
+            "北京可能将向古巴和尼加拉瓜运送无人机部件视为一种战略举措[q1]。自2026年初以来，哈瓦那一直在加强其防御系统，包括无人系统，以应对潜在的美国军事行动[q2][q3]。",
+            "北京可能将向古巴和尼加拉瓜运送无人机部件视为一种战略举措[q1]。自2026年初以来，哈瓦那一直在加强其防御系统，包括无人系统，以应对潜在的美国军事行动[q2][q3]。",
+            "北京可能将向古巴和尼加拉瓜运送无人机部件视为一种战略举措[q1]。自2026年初以来，哈瓦那一直在加强其防御系统，包括无人系统，以应对潜在的美国军事行动[q2][q3]。"
+          ],
+          "pairwise": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "valid": 3
+        }
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": []
+    },
+    {
+      "id": "710fbaf8fb6a",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "bombed Iran \"in a missile, aerial, and drone attack",
+          "para_index": 1,
+          "offset": 286
+        },
+        {
+          "qid": "q2",
+          "text": "the likes of which has rarely been seen in the Modern Day Military Era.\"",
+          "para_index": 1,
+          "offset": 339
+        },
+        {
+          "qid": "q3",
+          "text": "The Israeli military said the goal of the joint operation was to degrade…",
+          "para_index": 2,
+          "offset": 412
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "where",
+          "value": "伊朗",
+          "qid": "q1"
+        },
+        {
+          "type": "where",
+          "value": "以色列",
+          "qid": "q3"
+        },
+        {
+          "type": "who",
+          "value": "The Israeli",
+          "qid": "q3"
+        },
+        {
+          "type": "what",
+          "value": "said",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "CNBC World News",
+        "published_at": "2027-01-02T01:47:44Z",
+        "fetched_at": "2027-01-02T06:58:36Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "bombed Iran \"in a missile, aerial, and drone attack the likes of which has rarely been seen in the Modern Day Military Era.\" The Israeli military said the goal of the joint operation was to degrade…",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-02T06:59:57Z",
+        "input_chars": 196,
+        "output_tokens": 36,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "summary_v2 长度 68 不在 80—160 字范围"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 0.5,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": [
+        "M"
+      ]
+    },
+    {
+      "id": "e4ab90bd0542",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "President Trump returned to office promising to stop foreign adventures and…",
+          "para_index": 0,
+          "offset": 0
+        },
+        {
+          "qid": "q2",
+          "text": "but his second term has increasingly been defined by the projection of U.S.",
+          "para_index": 0,
+          "offset": 95
+        },
+        {
+          "qid": "q3",
+          "text": "NPR does not offer or accept money for coverage or interviews.",
+          "para_index": 1,
+          "offset": 194
+        },
+        {
+          "qid": "q4",
+          "text": "Anyone who makes such an offer or request is not an NPR employee and does not…",
+          "para_index": 1,
+          "offset": 257
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "who",
+          "value": "President Trump",
+          "qid": "q1"
+        },
+        {
+          "type": "where",
+          "value": "美国",
+          "qid": "q2"
+        },
+        {
+          "type": "who",
+          "value": "NPR",
+          "qid": "q3"
+        },
+        {
+          "type": "who",
+          "value": "Anyone",
+          "qid": "q4"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "NPR Politics",
+        "published_at": "2027-01-01T21:33:54Z",
+        "fetched_at": "2027-01-02T06:58:37Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "President Trump returned to office promising to stop foreign adventures and… but his second term has increasingly been defined by the projection of U.S. NPR does not offer or accept money for coverage or interviews.",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-02T07:00:02Z",
+        "input_chars": 291,
+        "output_tokens": 35,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "summary_v2 长度 66 不在 80—160 字范围"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 0.5,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": [
+        "M"
+      ]
+    },
+    {
+      "id": "50c82499cf71",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "we have taken the precautionary measure to temporarily withdraw UK staff from…",
+          "para_index": 1,
+          "offset": 266
+        },
+        {
+          "qid": "q2",
+          "text": "\"Our embassy continues to operate remotely,\" the Foreign Office said.",
+          "para_index": 2,
+          "offset": 415
+        },
+        {
+          "qid": "q3",
+          "text": "\"Any aggression will receive a prompt and decisive response.",
+          "para_index": 8,
+          "offset": 1436
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "what",
+          "value": "said",
+          "qid": "q2"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "CNBC World News",
+        "published_at": "2027-01-01T21:01:48Z",
+        "fetched_at": "2027-01-02T06:58:37Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "we have taken the precautionary measure to temporarily withdraw UK staff from… \"Our embassy continues to operate remotely,\" the Foreign Office said. \"Any aggression will receive a prompt and decisive response.",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S0",
+        "model": "local-extractive",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-02T07:00:10Z",
+        "input_chars": 207,
+        "output_tokens": 31,
+        "validation": {
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "summary_v2 长度 65 不在 80—160 字范围"
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e"
+      },
+      "summary_metrics": {
+        "polarity_gap": 0.0,
+        "key_fact_coverage": 1.0,
+        "unsupported_rate": 0.0,
+        "opinion_gap": null,
+        "stance_support_rate": 1.0
+      },
+      "opinion_summary": null,
+      "conflict_flags": []
+    },
+    {
+      "id": "d06405c2b964",
+      "source_quotes": [
+        {
+          "qid": "q1",
+          "text": "NPR's Ailsa Chang speaks with American University Professor William LeoGrande…",
+          "para_index": 0,
+          "offset": 0
+        },
+        {
+          "qid": "q2",
+          "text": "NPR does not offer or accept money for coverage or interviews.",
+          "para_index": 1,
+          "offset": 175
+        },
+        {
+          "qid": "q3",
+          "text": "Anyone who makes such an offer or request is not an NPR employee and does not…",
+          "para_index": 1,
+          "offset": 238
+        }
+      ],
+      "key_facts": [
+        {
+          "type": "where",
+          "value": "美国",
+          "qid": "q1"
+        },
+        {
+          "type": "who",
+          "value": "NPR's Ailsa Chang",
+          "qid": "q1"
+        },
+        {
+          "type": "who",
+          "value": "NPR",
+          "qid": "q2"
+        },
+        {
+          "type": "who",
+          "value": "Anyone",
+          "qid": "q3"
+        }
+      ],
+      "article_meta": {
+        "author": "",
+        "site": "NPR Politics",
+        "published_at": "2027-01-01T22:42:56Z",
+        "fetched_at": "2027-01-02T06:58:38Z"
+      },
+      "comments": [],
+      "comment_stats": {
+        "total": 0,
+        "used": 0,
+        "platforms": [],
+        "status": "none"
+      },
+      "claims": [
+        {
+          "text": "NPR 的 Ailsa Chang 采访了美国大学教授 William LeoGrande",
+          "qids": [
+            "q1"
+          ]
+        },
+        {
+          "text": "NPR 不提供或接受任何金钱用于报道或采访",
+          "qids": [
+            "q2"
+          ]
+        },
+        {
+          "text": "任何做出此类提议或请求的人都不是 NPR 员工",
+          "qids": [
+            "q3"
+          ]
+        }
+      ],
+      "summary_mode": "S3",
+      "summary_v2": "NPR 的 Ailsa Chang 采访了美国大学教授 William LeoGrande[q1]。NPR 不提供或接受任何金钱用于报道或采访[q2]。任何做出此类提议或请求的人都不是 NPR 员工[q3]。",
+      "summary_meta": {
+        "mode": "S3",
+        "mode_effective": "S3",
+        "model": "glm-4-flash-250414",
+        "prompt_version": "news_summary.v1-ae7f80f6",
+        "temperature": 0.2,
+        "max_tokens": 400,
+        "generated_at": "2027-01-02T07:00:14Z",
+        "input_chars": 1045,
+        "output_tokens": 28,
+        "validation": {
+          "passed": true,
+          "retries": 0,
+          "latency_ms": 3467
+        },
+        "review_status": "auto",
+        "config_hash": "ab21a075fe2e",
+        "stability": 1.0,
+        "stability_samples": {
+          "method": "char_bigram_cosine_v1",
+          "temperature": 0.2,
+          "model": "glm-4-flash-250414",
+          "prompt_version": "news_summary.v1-ae7f80f6",
+          "sampled_at": "2027-01-02T07:01:38Z",
+          "samples": [
+            "NPR 的 Ailsa Chang 采访了美国大学教授 William LeoGrande[q1]。NPR 不提供或接受任何金钱用于报道或采访[q2]。任何做出此类提议或请求的人都不是 NPR 员工[q3]。",
+            "NPR 的 Ailsa Chang 采访了美国大学教授 William LeoGrande[q1]。NPR 不提供或接受任何金钱用于报道或采访[q2]。任何做出此类提议或请求的人都不是 NPR 员工[q3]。",
+            "NPR 的 Ailsa Chang 采访了美国大学教授 William LeoGrande[q1]。NPR 不提供或接受任何金钱用于报道或采访[q2]。任何做出此类提议或请求的人都不是 NPR 员工[q3]。"
           ],
           "pairwise": [
             1.0,
@@ -224,12 +718,12 @@
       "key_facts": [
         {
           "type": "number",
-          "value": "7",
+          "value": "4",
           "qid": "q2"
         },
         {
           "type": "number",
-          "value": "4",
+          "value": "7",
           "qid": "q2"
         },
         {
@@ -242,7 +736,7 @@
         "author": "",
         "site": "NPR World",
         "published_at": "2027-01-01T12:23:19Z",
-        "fetched_at": "2027-01-01T20:16:51Z"
+        "fetched_at": "2027-01-02T06:58:39Z"
       },
       "comments": [],
       "comment_stats": {
@@ -251,57 +745,27 @@
         "platforms": [],
         "status": "none"
       },
-      "claims": [
-        {
-          "text": "特朗普对伊朗发动新一轮袭击的考虑增加了不确定性，可能无法阻止未来的冲突。",
-          "qids": [
-            "q1"
-          ]
-        },
-        {
-          "text": "美国国家首都规划委员会以7-4的投票结果批准了一项决策，但具体内容未在原文中明确提及。",
-          "qids": [
-            "q2"
-          ]
-        },
-        {
-          "text": "特朗普的愿景是为冠军级高尔夫设施做出决策，但该设施的具体信息在原文中未详细说明。",
-          "qids": [
-            "q3"
-          ]
-        }
-      ],
-      "summary_mode": "S3",
-      "summary_v2": "特朗普对伊朗发动新一轮袭击的考虑增加了不确定性，可能无法阻止未来的冲突[q1]。美国国家首都规划委员会以7-4的投票结果批准了一项决策，但具体内容未在原文中明确提及[q2]。特朗普的愿景是为冠军级高尔夫设施做出决策，但该设施的具体信息在原文中未详细说明[q3]。",
+      "claims": [],
+      "summary_mode": "S0",
+      "summary_v2": "But there's growing uncertainty over whether these talks can prevent another… The National Capital Planning Commission voted 7-4 yesterday to approve… the decision brings Trump's vision for a championship-level golf facility…",
       "summary_meta": {
         "mode": "S3",
-        "mode_effective": "S3",
-        "model": "glm-4-flash-250414",
+        "mode_effective": "S0",
+        "model": "local-extractive",
         "prompt_version": "news_summary.v1-ae7f80f6",
         "temperature": 0.2,
         "max_tokens": 400,
-        "generated_at": "2027-01-01T20:18:08Z",
-        "input_chars": 1051,
-        "output_tokens": 19,
+        "generated_at": "2027-01-02T07:00:19Z",
+        "input_chars": 223,
+        "output_tokens": 31,
         "validation": {
-          "passed": true,
-          "retries": 0,
-          "latency_ms": 4222
+          "passed": false,
+          "retries": 1,
+          "downgraded": true,
+          "reason": "summary_v2 长度 75 不在 80—160 字范围"
         },
         "review_status": "auto",
-        "config_hash": "ab21a075fe2e",
-        "stability": null,
-        "stability_samples": {
-          "method": "char_bigram_cosine_v1",
-          "temperature": 0.2,
-          "sampled_at": "2027-01-01T20:20:03Z",
-          "valid": 0,
-          "errors": [
-            "sample2:summary_v2 长度 207 不在 80—160 字范围",
-            "sample2:summary_v2 长度 206 不在 80—160 字范围",
-            "sample2:summary_v2 长度 206 不在 80—160 字范围"
-          ]
-        }
+        "config_hash": "ab21a075fe2e"
       },
       "summary_metrics": {
         "polarity_gap": 0.0,
@@ -346,7 +810,7 @@
         "author": "",
         "site": "NPR Politics",
         "published_at": "2027-01-01T09:16:06Z",
-        "fetched_at": "2027-01-01T20:16:52Z"
+        "fetched_at": "2027-01-02T06:58:40Z"
       },
       "comments": [],
       "comment_stats": {
@@ -365,7 +829,7 @@
         "prompt_version": "news_summary.v1-ae7f80f6",
         "temperature": 0.2,
         "max_tokens": 400,
-        "generated_at": "2027-01-01T20:18:13Z",
+        "generated_at": "2027-01-02T07:00:27Z",
         "input_chars": 175,
         "output_tokens": 28,
         "validation": {
@@ -376,127 +840,6 @@
         },
         "review_status": "auto",
         "config_hash": "ab21a075fe2e"
-      },
-      "summary_metrics": {
-        "polarity_gap": 0.0,
-        "key_fact_coverage": 1.0,
-        "unsupported_rate": 0.0,
-        "opinion_gap": null,
-        "stance_support_rate": 1.0
-      },
-      "opinion_summary": null,
-      "conflict_flags": []
-    },
-    {
-      "id": "bb353413b18d",
-      "source_quotes": [
-        {
-          "qid": "q1",
-          "text": "But 10 months after the first strikes, the conflict",
-          "para_index": 2,
-          "offset": 262
-        },
-        {
-          "qid": "q2",
-          "text": "but could it be a five-year war?\" Scaramucci said at the event",
-          "para_index": 9,
-          "offset": 1714
-        },
-        {
-          "qid": "q3",
-          "text": "you may get a resolution to this thing – but it's not going to end soon,\" he…",
-          "para_index": 12,
-          "offset": 2270
-        }
-      ],
-      "key_facts": [
-        {
-          "type": "number",
-          "value": "10",
-          "qid": "q1"
-        },
-        {
-          "type": "what",
-          "value": "said",
-          "qid": "q2"
-        },
-        {
-          "type": "when",
-          "value": "may",
-          "qid": "q3"
-        }
-      ],
-      "article_meta": {
-        "author": "",
-        "site": "CNBC World News",
-        "published_at": "2027-01-01T08:05:30Z",
-        "fetched_at": "2027-01-01T20:16:53Z"
-      },
-      "comments": [],
-      "comment_stats": {
-        "total": 0,
-        "used": 0,
-        "platforms": [],
-        "status": "none"
-      },
-      "claims": [
-        {
-          "text": "伊朗战争在首次打击后的 10 个月仍在持续",
-          "qids": [
-            "q1"
-          ]
-        },
-        {
-          "text": "专家 Scaramucci 曾质疑战争是否会持续五年",
-          "qids": [
-            "q2"
-          ]
-        },
-        {
-          "text": "另一位专家表示，虽然可能获得解决方案，但战争不会很快结束",
-          "qids": [
-            "q3"
-          ]
-        }
-      ],
-      "summary_mode": "S3",
-      "summary_v2": "伊朗战争在首次打击后的 10 个月仍在持续[q1]。专家 Scaramucci 曾质疑战争是否会持续五年[q2]。另一位专家表示，虽然可能获得解决方案，但战争不会很快结束[q3]。",
-      "summary_meta": {
-        "mode": "S3",
-        "mode_effective": "S3",
-        "model": "glm-4-flash-250414",
-        "prompt_version": "news_summary.v1-ae7f80f6",
-        "temperature": 0.2,
-        "max_tokens": 400,
-        "generated_at": "2027-01-01T20:18:20Z",
-        "input_chars": 1022,
-        "output_tokens": 23,
-        "validation": {
-          "passed": true,
-          "retries": 1,
-          "latency_ms": 3949
-        },
-        "review_status": "auto",
-        "config_hash": "ab21a075fe2e",
-        "stability": 0.708,
-        "stability_samples": {
-          "method": "char_bigram_cosine_v1",
-          "temperature": 0.2,
-          "model": "glm-4-flash-250414",
-          "prompt_version": "news_summary.v1-ae7f80f6",
-          "sampled_at": "2027-01-01T20:20:15Z",
-          "samples": [
-            "伊朗战争自首次打击后已持续10个月，显示出冲突的长期性[q1]。专家Scaramucci曾质疑战争是否会持续五年，表明了对结束时间的不同预期[q2]。另一位专家指出，尽管可能达成某种解决方案，但战争不会很快结束[q3]。",
-            "伊朗战争自首次打击后已持续10个月，显示出冲突的长期性[q1]。专家Scaramucci曾预测战争可能持续五年，表明僵局可能持续很长时间[q2]。另一位专家指出，虽然可能获得解决方案，但战争不会很快结束[q3]。",
-            "伊朗战争在首次打击后的 10 个月仍在持续[q1]。专家 Scaramucci 曾质疑战争是否会持续五年[q2]。另一位专家表示，虽然可能达成解决方案，但战争不会很快结束[q3]。"
-          ],
-          "pairwise": [
-            0.7527,
-            0.7175,
-            0.6537
-          ],
-          "valid": 3
-        }
       },
       "summary_metrics": {
         "polarity_gap": 0.0,
@@ -556,7 +899,7 @@
         "author": "",
         "site": "CNBC World News",
         "published_at": "2027-01-01T10:53:21Z",
-        "fetched_at": "2027-01-01T20:16:55Z"
+        "fetched_at": "2027-01-02T06:58:41Z"
       },
       "comments": [],
       "comment_stats": {
@@ -567,26 +910,26 @@
       },
       "claims": [
         {
-          "text": "中国电动汽车制造商比亚迪在全球销量增长方面创下六年新低。",
+          "text": "比亚迪的全球销售额增长创下六年来的最弱表现。",
           "qids": [
             "q1"
           ]
         },
         {
-          "text": "但反弹的力度不足以将全年增长幅度提升至前一年水平。",
+          "text": "尽管有所反弹，但全年增长仍未超过前一年水平。",
           "qids": [
             "q2"
           ]
         },
         {
-          "text": "同时，美国总统唐纳德·特朗普签署了一项法案，禁止中国汽车进入美国市场。",
+          "text": "同时，美国总统特朗普签署法案禁止中国汽车进入美国市场。",
           "qids": [
             "q3"
           ]
         }
       ],
       "summary_mode": "S3",
-      "summary_v2": "中国电动汽车制造商比亚迪在全球销量增长方面创下六年新低[q1]。但反弹的力度不足以将全年增长幅度提升至前一年水平[q2]。同时，美国总统唐纳德·特朗普签署了一项法案，禁止中国汽车进入美国市场[q3]。",
+      "summary_v2": "比亚迪的全球销售额增长创下六年来的最弱表现[q1]。尽管有所反弹，但全年增长仍未超过前一年水平[q2]。同时，美国总统特朗普签署法案禁止中国汽车进入美国市场[q3]。",
       "summary_meta": {
         "mode": "S3",
         "mode_effective": "S3",
@@ -594,32 +937,32 @@
         "prompt_version": "news_summary.v1-ae7f80f6",
         "temperature": 0.2,
         "max_tokens": 400,
-        "generated_at": "2027-01-01T20:18:24Z",
-        "input_chars": 1049,
+        "generated_at": "2027-01-02T07:00:33Z",
+        "input_chars": 1048,
         "output_tokens": 19,
         "validation": {
           "passed": true,
           "retries": 0,
-          "latency_ms": 4438
+          "latency_ms": 5695
         },
         "review_status": "auto",
         "config_hash": "ab21a075fe2e",
-        "stability": 0.9091,
+        "stability": 0.7361,
         "stability_samples": {
           "method": "char_bigram_cosine_v1",
           "temperature": 0.2,
           "model": "glm-4-flash-250414",
           "prompt_version": "news_summary.v1-ae7f80f6",
-          "sampled_at": "2027-01-01T20:20:24Z",
+          "sampled_at": "2027-01-02T07:01:49Z",
           "samples": [
-            "中国电动汽车制造商比亚迪在全球销量增速创下六年新低[q1]。但反弹幅度不足以将全年增长提升至前一年水平[q2]。美国总统唐纳德·特朗普签署法案，禁止中国汽车进入美国市场[q3]。",
-            "中国电动汽车制造商比亚迪在全球销量增长方面创下六年新低[q1]。但反弹的幅度不足以将全年增长提升至前一年水平[q2]。美国总统唐纳德·特朗普签署了一项法案，禁止中国汽车进入美国市场[q3]。",
-            "中国电动汽车制造商比亚迪在全球销量增长方面创下六年新低[q1]。但反弹的力度不足以将全年增长幅度提升至前一年水平[q2]。同时，美国总统唐纳德·特朗普签署了一项法案，禁止中国汽车进入美国市场[q3]。"
+            "中国电动汽车制造商比亚迪报告了其六年来最弱的全球销售额增长[q1]。但反弹不足以将全年增长提升至前一年水平[q2]。美国总统唐纳德·特朗普签署了一项法案，禁止中国汽车进入美国市场[q3]。",
+            "比亚迪的全球销售额增长创下六年来的最弱表现[q1]。尽管有所反弹，但全年增长仍未超过前一年水平[q2]。同时，美国总统特朗普签署法案禁止中国汽车进入美国市场[q3]。",
+            "中国电动汽车制造商比亚迪报告了其六年来最弱的全球销售额增长[q1]。但反弹不足以将全年增长提升至前一年水平[q2]。美国总统唐纳德·特朗普签署了一项法案，禁止中国汽车进入美国市场[q3]。"
           ],
           "pairwise": [
-            0.9147,
-            0.8697,
-            0.9428
+            0.6042,
+            1.0,
+            0.6042
           ],
           "valid": 3
         }
@@ -635,115 +978,6 @@
       "conflict_flags": [
         "P"
       ]
-    },
-    {
-      "id": "474e49f92a18",
-      "source_quotes": [
-        {
-          "qid": "q1",
-          "text": "The 2027 FIFA Women's World Cup will take place in Brazil in June and July",
-          "para_index": 14,
-          "offset": 3376
-        },
-        {
-          "qid": "q2",
-          "text": "Nigel Farage's anti-immigration Reform UK made gains in the May 2026 local…",
-          "para_index": 25,
-          "offset": 6491
-        },
-        {
-          "qid": "q3",
-          "text": "in 2027 is a reassessment of Brexit and how the Burnham administration is…",
-          "para_index": 26,
-          "offset": 6756
-        }
-      ],
-      "key_facts": [
-        {
-          "type": "number",
-          "value": "2027",
-          "qid": "q1"
-        },
-        {
-          "type": "when",
-          "value": "June",
-          "qid": "q1"
-        },
-        {
-          "type": "where",
-          "value": "巴西",
-          "qid": "q1"
-        },
-        {
-          "type": "number",
-          "value": "2026",
-          "qid": "q2"
-        },
-        {
-          "type": "when",
-          "value": "May",
-          "qid": "q2"
-        },
-        {
-          "type": "who",
-          "value": "Nigel Farage's",
-          "qid": "q2"
-        },
-        {
-          "type": "number",
-          "value": "2027",
-          "qid": "q3"
-        },
-        {
-          "type": "when",
-          "value": "2027",
-          "qid": "q3"
-        }
-      ],
-      "article_meta": {
-        "author": "",
-        "site": "NPR World",
-        "published_at": "2027-01-01T05:00:00Z",
-        "fetched_at": "2027-01-01T20:16:56Z"
-      },
-      "comments": [],
-      "comment_stats": {
-        "total": 0,
-        "used": 0,
-        "platforms": [],
-        "status": "none"
-      },
-      "claims": [],
-      "summary_mode": "S0",
-      "summary_v2": "The 2027 FIFA Women's World Cup will take place in Brazil in June and July Nigel Farage's anti-immigration Reform UK made gains in the May 2026 local… in 2027 is a reassessment of Brexit and how the Burnham administration is…",
-      "summary_meta": {
-        "mode": "S3",
-        "mode_effective": "S0",
-        "model": "local-extractive",
-        "prompt_version": "news_summary.v1-ae7f80f6",
-        "temperature": 0.2,
-        "max_tokens": 400,
-        "generated_at": "2027-01-01T20:18:31Z",
-        "input_chars": 223,
-        "output_tokens": 40,
-        "validation": {
-          "passed": false,
-          "retries": 1,
-          "downgraded": true,
-          "reason": "数字 6 未在被引句中出现"
-        },
-        "review_status": "auto",
-        "config_hash": "ab21a075fe2e"
-      },
-      "summary_metrics": {
-        "polarity_gap": 0.0,
-        "key_fact_coverage": 0.875,
-        "unsupported_rate": 0.0,
-        "opinion_gap": null,
-        "stance_support_rate": 1.0
-      },
-      "opinion_summary": null,
-      "conflict_flags": []
     },
     {
       "id": "eb6790015a1d",
@@ -790,12 +1024,12 @@
         },
         {
           "type": "number",
-          "value": "14 basis points",
+          "value": "5.20%",
           "qid": "q2"
         },
         {
           "type": "number",
-          "value": "5.20%",
+          "value": "14 basis points",
           "qid": "q2"
         },
         {
@@ -813,7 +1047,7 @@
         "author": "",
         "site": "CNBC World News",
         "published_at": "2026-12-31T21:09:58Z",
-        "fetched_at": "2027-01-01T20:16:56Z"
+        "fetched_at": "2027-01-02T06:58:41Z"
       },
       "comments": [],
       "comment_stats": {
@@ -832,7 +1066,7 @@
         "prompt_version": "news_summary.v1-ae7f80f6",
         "temperature": 0.2,
         "max_tokens": 400,
-        "generated_at": "2027-01-01T20:18:36Z",
+        "generated_at": "2027-01-02T07:00:40Z",
         "input_chars": 211,
         "output_tokens": 39,
         "validation": {
@@ -884,12 +1118,12 @@
         },
         {
           "type": "number",
-          "value": "2",
+          "value": "3",
           "qid": "q3"
         },
         {
           "type": "number",
-          "value": "3",
+          "value": "2",
           "qid": "q3"
         },
         {
@@ -902,7 +1136,7 @@
         "author": "",
         "site": "NPR Politics",
         "published_at": "2027-01-01T05:22:10Z",
-        "fetched_at": "2027-01-01T20:16:58Z"
+        "fetched_at": "2027-01-02T06:58:42Z"
       },
       "comments": [],
       "comment_stats": {
@@ -913,26 +1147,27 @@
       },
       "claims": [
         {
-          "text": "加州高等法院驳回了州长希望对所有 548 名死刑犯进行减刑的请求",
+          "text": "加利福尼亚高等法院否决了州长 commuting 数百个死刑判决的请求，涉及全部 548 名在押死刑犯。",
           "qids": [
             "q1"
           ]
         },
         {
-          "text": "州最高法院在减刑决定上仍然存在分歧，以 3-2 的票数未达成一致",
+          "text": "州最高法院在决定上仍然存在分歧，以 3-2 的票数未能达成一致。",
           "qids": [
             "q3"
           ]
         },
         {
-          "text": "州长希望对所有死刑犯进行减刑，但法院对此未予批准",
+          "text": "州长希望对所有在押死刑犯授予赦免，但高等法院的否决将迫使首席大法官承担相关后果。",
           "qids": [
-            "q1"
+            "q1",
+            "q2"
           ]
         }
       ],
       "summary_mode": "S3",
-      "summary_v2": "加州高等法院驳回了州长希望对所有 548 名死刑犯进行减刑的请求[q1]。州最高法院在减刑决定上仍然存在分歧，以 3-2 的票数未达成一致[q3]。州长希望对所有死刑犯进行减刑，但法院对此未予批准[q1]。",
+      "summary_v2": "加利福尼亚高等法院否决了州长 commuting 数百个死刑判决的请求，涉及全部 548 名在押死刑犯[q1]。州最高法院在决定上仍然存在分歧，以 3-2 的票数未能达成一致[q3]。州长希望对所有在押死刑犯授予赦免，但高等法院的否决将迫使首席大法官承担相关后果[q1][q2]。",
       "summary_meta": {
         "mode": "S3",
         "mode_effective": "S3",
@@ -940,32 +1175,32 @@
         "prompt_version": "news_summary.v1-ae7f80f6",
         "temperature": 0.2,
         "max_tokens": 400,
-        "generated_at": "2027-01-01T20:18:40Z",
-        "input_chars": 1039,
-        "output_tokens": 23,
+        "generated_at": "2027-01-02T07:00:45Z",
+        "input_chars": 1050,
+        "output_tokens": 26,
         "validation": {
           "passed": true,
           "retries": 0,
-          "latency_ms": 3664
+          "latency_ms": 4796
         },
         "review_status": "auto",
         "config_hash": "ab21a075fe2e",
-        "stability": 0.7912,
+        "stability": 0.7998,
         "stability_samples": {
           "method": "char_bigram_cosine_v1",
           "temperature": 0.2,
           "model": "glm-4-flash-250414",
           "prompt_version": "news_summary.v1-ae7f80f6",
-          "sampled_at": "2027-01-01T20:20:35Z",
+          "sampled_at": "2027-01-02T07:02:03Z",
           "samples": [
-            "加州高等法院驳回了州长希望对所有 548 名死刑犯进行减刑的请求[q1]。州最高法院在减刑决定上仍然存在分歧，以 3-2 的票数未达成一致[q3]。州长希望对所有死刑犯进行减刑，但法院对此未予批准[q1]。",
-            "加州高等法院驳回了州长希望对所有 548 名死刑犯进行减刑的请求[q1]。州最高法院在减刑决定上仍然存在分歧，以 3-2 的票数未达成一致[q3]。州长希望对所有死刑犯进行减刑，但法院对此未予批准[q1]。",
-            "加州高等法院驳回了州长关于减刑所有 548 名死刑犯的请求[q1]。州最高法院在减刑决定上仍然存在 3-2 的分歧[q3]。州长希望对所有在加州死刑名单上的 548 人给予赦免[q1]。"
+            "加利福尼亚高等法院否决了州长 commuting 数百个死刑判决的请求，涉及全部 548 名死刑犯[q1]。州长希望对所有死刑犯进行赦免，但高等法院的裁决要求首席大法官承担允许法院审理这一请求的后果[q1][q2]。加利福尼亚州最高法院在关于这一决定的裁决上仍然存在分歧，以 3-2 的票数未达成一致[q3]。",
+            "加利福尼亚高等法院否决了州长 commuting 数百个死刑判决的请求，涉及全部 548 名死刑犯[q1]。州长希望对所有死刑犯进行赦免，但高等法院的裁决要求首席大法官承担允许法院审理这一请求的后果[q1][q2]。加利福尼亚州最高法院在关于这一决定的裁决上仍然存在分歧，以 3-2 的票数未达成一致[q3]。",
+            "加利福尼亚高等法院否决了州长 commuting 数百个死刑判决的请求，涉及全部 548 名在押死刑犯[q1]。州最高法院在关于是否执行 commuting 的决定上，仍是 3-2 的分裂状态[q3]。高等法院的裁决迫使首席大法官必须面对允许法院做出这一判决的后果[q2]。"
           ],
           "pairwise": [
             1.0,
-            0.6868,
-            0.6868
+            0.6997,
+            0.6997
           ],
           "valid": 3
         }
@@ -1038,7 +1273,7 @@
         "author": "",
         "site": "NPR Business",
         "published_at": "2026-12-31T22:50:49Z",
-        "fetched_at": "2027-01-01T20:16:58Z"
+        "fetched_at": "2027-01-02T06:58:43Z"
       },
       "comments": [],
       "comment_stats": {
@@ -1057,7 +1292,7 @@
         "prompt_version": "news_summary.v1-ae7f80f6",
         "temperature": 0.2,
         "max_tokens": 400,
-        "generated_at": "2027-01-01T20:18:48Z",
+        "generated_at": "2027-01-02T07:00:52Z",
         "input_chars": 199,
         "output_tokens": 37,
         "validation": {
@@ -1144,7 +1379,7 @@
         "author": "",
         "site": "CNBC World News",
         "published_at": "2026-12-31T23:22:08Z",
-        "fetched_at": "2027-01-01T20:16:59Z"
+        "fetched_at": "2027-01-02T06:58:44Z"
       },
       "comments": [],
       "comment_stats": {
@@ -1155,7 +1390,7 @@
       },
       "claims": [
         {
-          "text": "加拿大乘用车关税将从原有水平上调至35%",
+          "text": "加拿大乘用车关税将从原有水平提高至35%",
           "qids": [
             "q1"
           ]
@@ -1167,14 +1402,14 @@
           ]
         },
         {
-          "text": "新的关税税率低于此前对加拿大汽车及汽车零部件进口征收的50%",
+          "text": "新的关税税率低于之前对加拿大汽车及汽车零部件进口征收的50%",
           "qids": [
             "q3"
           ]
         }
       ],
       "summary_mode": "S3",
-      "summary_v2": "加拿大乘用车关税将从原有水平上调至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于此前对加拿大汽车及汽车零部件进口征收的50%[q3]。",
+      "summary_v2": "加拿大乘用车关税将从原有水平提高至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于之前对加拿大汽车及汽车零部件进口征收的50%[q3]。",
       "summary_meta": {
         "mode": "S3",
         "mode_effective": "S3",
@@ -1182,32 +1417,32 @@
         "prompt_version": "news_summary.v1-ae7f80f6",
         "temperature": 0.2,
         "max_tokens": 400,
-        "generated_at": "2027-01-01T20:18:51Z",
+        "generated_at": "2027-01-02T07:00:57Z",
         "input_chars": 1038,
         "output_tokens": 19,
         "validation": {
           "passed": true,
           "retries": 0,
-          "latency_ms": 2938
+          "latency_ms": 4541
         },
         "review_status": "auto",
         "config_hash": "ab21a075fe2e",
-        "stability": 1.0,
+        "stability": 0.9767,
         "stability_samples": {
           "method": "char_bigram_cosine_v1",
           "temperature": 0.2,
           "model": "glm-4-flash-250414",
           "prompt_version": "news_summary.v1-ae7f80f6",
-          "sampled_at": "2027-01-01T20:20:46Z",
+          "sampled_at": "2027-01-02T07:02:12Z",
           "samples": [
-            "加拿大乘用车关税将从原有水平上调至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于此前对加拿大汽车及汽车零部件进口征收的50%[q3]。",
-            "加拿大乘用车关税将从原有水平上调至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于此前对加拿大汽车及汽车零部件进口征收的50%[q3]。",
-            "加拿大乘用车关税将从原有水平上调至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于此前对加拿大汽车及汽车零部件进口征收的50%[q3]。"
+            "加拿大乘用车关税将从原有水平提高至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于之前对加拿大汽车及汽车零部件进口征收的50%[q3]。",
+            "加拿大乘用车关税将从原有水平提高至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税率低于此前对加拿大汽车及汽车零部件进口征收的50%[q3]。",
+            "加拿大乘用车关税将从原有水平提高至35%[q1]。此举可能进一步加剧美加贸易紧张关系[q2]。新的关税税率低于之前对加拿大汽车及汽车零部件进口征收的50%[q3]。"
           ],
           "pairwise": [
+            0.9651,
             1.0,
-            1.0,
-            1.0
+            0.9651
           ],
           "valid": 3
         }
@@ -1221,117 +1456,6 @@
       },
       "opinion_summary": null,
       "conflict_flags": []
-    },
-    {
-      "id": "4ca95e7aca26",
-      "source_quotes": [
-        {
-          "qid": "q1",
-          "text": "Putin's ugly war on Ukraine enters its fifth year on February 24th.",
-          "para_index": 8,
-          "offset": 3025
-        },
-        {
-          "qid": "q2",
-          "text": "If you're reading this from America you know this may be the big energy theme…",
-          "para_index": 11,
-          "offset": 4378
-        },
-        {
-          "qid": "q3",
-          "text": "It doesn't get much attention but 2027 should welcome the largest ever jump…",
-          "para_index": 15,
-          "offset": 5814
-        }
-      ],
-      "key_facts": [
-        {
-          "type": "number",
-          "value": "24",
-          "qid": "q1"
-        },
-        {
-          "type": "when",
-          "value": "February",
-          "qid": "q1"
-        },
-        {
-          "type": "where",
-          "value": "乌克兰",
-          "qid": "q1"
-        },
-        {
-          "type": "who",
-          "value": "Putin's",
-          "qid": "q1"
-        },
-        {
-          "type": "when",
-          "value": "may",
-          "qid": "q2"
-        },
-        {
-          "type": "where",
-          "value": "美国",
-          "qid": "q2"
-        },
-        {
-          "type": "number",
-          "value": "2027",
-          "qid": "q3"
-        },
-        {
-          "type": "when",
-          "value": "2027",
-          "qid": "q3"
-        }
-      ],
-      "article_meta": {
-        "author": "",
-        "site": "CNBC World News",
-        "published_at": "2026-12-31T17:02:05Z",
-        "fetched_at": "2027-01-01T20:17:00Z"
-      },
-      "comments": [],
-      "comment_stats": {
-        "total": 0,
-        "used": 0,
-        "platforms": [],
-        "status": "none"
-      },
-      "claims": [],
-      "summary_mode": "S0",
-      "summary_v2": "Putin's ugly war on Ukraine enters its fifth year on February 24th. If you're reading this from America you know this may be the big energy theme… It doesn't get much attention but 2027 should welcome the largest ever jump…",
-      "summary_meta": {
-        "mode": "S3",
-        "mode_effective": "S0",
-        "model": "local-extractive",
-        "prompt_version": "news_summary.v1-ae7f80f6",
-        "temperature": 0.2,
-        "max_tokens": 400,
-        "generated_at": "2027-01-01T20:18:57Z",
-        "input_chars": 221,
-        "output_tokens": 40,
-        "validation": {
-          "passed": false,
-          "retries": 1,
-          "downgraded": true,
-          "reason": "数字 2024 未在被引句中出现"
-        },
-        "review_status": "auto",
-        "config_hash": "ab21a075fe2e"
-      },
-      "summary_metrics": {
-        "polarity_gap": 0.0,
-        "key_fact_coverage": 0.75,
-        "unsupported_rate": 0.0,
-        "opinion_gap": null,
-        "stance_support_rate": 1.0
-      },
-      "opinion_summary": null,
-      "conflict_flags": [
-        "M"
-      ]
     },
     {
       "id": "d2ea4e1e8647",
@@ -1383,12 +1507,12 @@
         },
         {
           "type": "number",
-          "value": "5.4%",
+          "value": "500",
           "qid": "q3"
         },
         {
           "type": "number",
-          "value": "6.1%",
+          "value": "5.4%",
           "qid": "q3"
         },
         {
@@ -1401,7 +1525,7 @@
         "author": "",
         "site": "CNBC World News",
         "published_at": "2027-01-01T00:28:12Z",
-        "fetched_at": "2027-01-01T20:17:01Z"
+        "fetched_at": "2027-01-02T06:58:44Z"
       },
       "comments": [
         {
@@ -1815,26 +1939,26 @@
       },
       "claims": [
         {
-          "text": "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌。",
+          "text": "华尔街在2026年结束前录得四天连跌，尽管全年表现强劲。",
           "qids": [
             "q1"
           ]
         },
         {
-          "text": "纳斯达克综合指数下跌了0.96%，报收于24,493.17点。",
+          "text": "纳斯达克综合指数下跌0.96%，收报24,493.17点。",
           "qids": [
             "q2"
           ]
         },
         {
-          "text": "标普500指数全年上涨了6.1%，而纳斯达克指数上涨了5.4%。",
+          "text": "标普500指数全年上涨6.1%，纳斯达克指数则增长5.4%。",
           "qids": [
             "q3"
           ]
         }
       ],
       "summary_mode": "S3",
-      "summary_v2": "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌[q1]。纳斯达克综合指数下跌了0.96%，报收于24,493.17点[q2]。标普500指数全年上涨了6.1%，而纳斯达克指数上涨了5.4%[q3]。",
+      "summary_v2": "华尔街在2026年结束前录得四天连跌，尽管全年表现强劲[q1]。纳斯达克综合指数下跌0.96%，收报24,493.17点[q2]。标普500指数全年上涨6.1%，纳斯达克指数则增长5.4%[q3]。",
       "summary_meta": {
         "mode": "S3",
         "mode_effective": "S3",
@@ -1842,32 +1966,32 @@
         "prompt_version": "news_summary.v1-ae7f80f6",
         "temperature": 0.2,
         "max_tokens": 400,
-        "generated_at": "2027-01-01T20:19:00Z",
-        "input_chars": 1026,
+        "generated_at": "2027-01-02T07:01:02Z",
+        "input_chars": 1027,
         "output_tokens": 19,
         "validation": {
           "passed": true,
           "retries": 0,
-          "latency_ms": 3193
+          "latency_ms": 5140
         },
         "review_status": "auto",
         "config_hash": "ab21a075fe2e",
-        "stability": 1.0,
+        "stability": 0.9194,
         "stability_samples": {
           "method": "char_bigram_cosine_v1",
           "temperature": 0.2,
           "model": "glm-4-flash-250414",
           "prompt_version": "news_summary.v1-ae7f80f6",
-          "sampled_at": "2027-01-01T20:20:59Z",
+          "sampled_at": "2027-01-02T07:02:26Z",
           "samples": [
-            "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌[q1]。纳斯达克综合指数下跌了0.96%，报收于24,493.17点[q2]。标普500指数全年上涨了6.1%，而纳斯达克指数上涨了5.4%[q3]。",
-            "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌[q1]。纳斯达克综合指数下跌了0.96%，报收于24,493.17点[q2]。标普500指数全年上涨了6.1%，而纳斯达克指数上涨了5.4%[q3]。",
-            "华尔街在2026年结束了一段盈利期，尽管出现了四天的连续下跌[q1]。纳斯达克综合指数下跌了0.96%，报收于24,493.17点[q2]。标普500指数全年上涨了6.1%，而纳斯达克指数上涨了5.4%[q3]。"
+            "华尔街在2026年结束前录得四天连跌，尽管全年表现强劲[q1]。纳斯达克综合指数下跌0.96%，收报24,493.17点[q2]。标普500指数全年上涨6.1%，纳斯达克指数上涨5.4%[q3]。",
+            "华尔街在2026年结束前录得四天连跌，尽管全年表现强劲[q1]。纳斯达克综合指数下跌0.96%，收报24,493.17点[q2]。标普500指数全年上涨6.1%，纳斯达克则增长5.4%[q3]。",
+            "华尔街在2026年结束之际录得四天连跌，尽管此前表现强劲[q1]。纳斯达克综合指数下跌0.96%，收报24,493.17点[q2]。标普500指数全年上涨6.1%，纳斯达克则增长5.4%[q3]。"
           ],
           "pairwise": [
-            1.0,
-            1.0,
-            1.0
+            0.9469,
+            0.8805,
+            0.9308
           ],
           "valid": 3
         }
@@ -1880,25 +2004,29 @@
         "stance_support_rate": 1.0
       },
       "opinion_summary": {
-        "text": "评论总体态度偏向对市场波动表示担忧，主要分歧在于对波动原因和频率的看法。部分评论认为当前波动是正常现象，而另一些则担忧其背后可能存在更深层次的问题。",
+        "text": "评论总体态度偏向对市场波动表示担忧，主要分歧在于对波动原因和频率的看法。部分评论认为当前波动是正常现象，而另一些则担忧其背后反映了对数据中心项目等长期发展的阻碍。",
         "stances": [
           {
             "label": "认为市场波动是正常现象",
             "support_cids": [
               "c8",
-              "c26",
-              "c35"
+              "c25",
+              "c35",
+              "c36",
+              "c37"
             ],
-            "support_count": 3
+            "support_count": 5
           },
           {
-            "label": "担忧市场波动背后存在更深层次问题",
+            "label": "担忧市场波动反映长期发展受阻",
             "support_cids": [
               "c5",
+              "c12",
               "c14",
-              "c31"
+              "c31",
+              "c39"
             ],
-            "support_count": 3
+            "support_count": 5
           }
         ],
         "representative_cids": [
@@ -1923,276 +2051,15 @@
         "validation": {
           "supported_ratio": 1.0,
           "passed": true,
-          "latency_ms": 4239
+          "latency_ms": 7420
         },
         "aigc": {
           "model": "glm-4-flash-250414",
           "prompt_version": "opinion_summary.v1-238af961",
-          "generated_at": "2027-01-01T20:19:33Z",
+          "generated_at": "2027-01-02T07:01:18Z",
           "generation_mode": "llm"
         }
       },
-      "conflict_flags": [
-        "P"
-      ]
-    },
-    {
-      "id": "1dd87d29f052",
-      "source_quotes": [
-        {
-          "qid": "q1",
-          "text": "China's military rehearsed operations in 2025 aimed at preventing U.S.",
-          "para_index": 0,
-          "offset": 0
-        },
-        {
-          "qid": "q2",
-          "text": "says Beijing wants the People's Liberation Army to be able to prevail in a…",
-          "para_index": 1,
-          "offset": 319
-        },
-        {
-          "qid": "q3",
-          "text": "By the PLA's centenary in August 2027",
-          "para_index": 2,
-          "offset": 446
-        }
-      ],
-      "key_facts": [
-        {
-          "type": "number",
-          "value": "2025",
-          "qid": "q1"
-        },
-        {
-          "type": "when",
-          "value": "2025",
-          "qid": "q1"
-        },
-        {
-          "type": "where",
-          "value": "中国",
-          "qid": "q1"
-        },
-        {
-          "type": "who",
-          "value": "China's",
-          "qid": "q1"
-        },
-        {
-          "type": "where",
-          "value": "北京",
-          "qid": "q2"
-        },
-        {
-          "type": "number",
-          "value": "2027",
-          "qid": "q3"
-        },
-        {
-          "type": "when",
-          "value": "August",
-          "qid": "q3"
-        }
-      ],
-      "article_meta": {
-        "author": "",
-        "site": "CNBC World News",
-        "published_at": "2026-12-31T17:03:21Z",
-        "fetched_at": "2027-01-01T20:17:02Z"
-      },
-      "comments": [
-        {
-          "cid": "c1",
-          "text": ">> WASHINGTON — China is ramping up production of nuclear weapons, increasing pressure on Taiwan and becoming more distrustful of other nations, the Pentagon revealed Thursday in its annual report on the strength of the Chinese military. But why? All was well up until now ... Ro…",
-          "created_at": "2023-10-21T05:47:47.000Z",
-          "platform": "hackernews",
-          "likes": 0,
-          "lang": "en"
-        }
-      ],
-      "comment_stats": {
-        "total": 1,
-        "used": 0,
-        "platforms": [
-          "hackernews"
-        ],
-        "status": "insufficient"
-      },
-      "claims": [],
-      "summary_mode": "S0",
-      "summary_v2": "China's military rehearsed operations in 2025 aimed at preventing U.S. says Beijing wants the People's Liberation Army to be able to prevail in a… By the PLA's centenary in August 2027",
-      "summary_meta": {
-        "mode": "S3",
-        "mode_effective": "S0",
-        "model": "local-extractive",
-        "prompt_version": "news_summary.v1-ae7f80f6",
-        "temperature": 0.2,
-        "max_tokens": 400,
-        "generated_at": "2027-01-01T20:19:08Z",
-        "input_chars": 182,
-        "output_tokens": 31,
-        "validation": {
-          "passed": false,
-          "retries": 1,
-          "downgraded": true,
-          "reason": "zhipu:http_400:4388ms; zhipu-47:http_429:251ms; deepseek:no_key; dashscope:no_key"
-        },
-        "review_status": "auto",
-        "config_hash": "ab21a075fe2e"
-      },
-      "summary_metrics": {
-        "polarity_gap": 0.0,
-        "key_fact_coverage": 0.7143,
-        "unsupported_rate": 0.0,
-        "opinion_gap": null,
-        "stance_support_rate": 1.0
-      },
-      "opinion_summary": null,
-      "conflict_flags": [
-        "M"
-      ]
-    },
-    {
-      "id": "3bb5155a866f",
-      "source_quotes": [
-        {
-          "qid": "q1",
-          "text": "West Texas Intermediate futures gained 5.9% to settle at $80.87 a barrel.",
-          "para_index": 1,
-          "offset": 246
-        },
-        {
-          "qid": "q2",
-          "text": "Oil prices have cooled drastically from their 2026 highs",
-          "para_index": 2,
-          "offset": 320
-        },
-        {
-          "qid": "q3",
-          "text": "which saw both Brent and WTI futures trade well above $100",
-          "para_index": 2,
-          "offset": 379
-        }
-      ],
-      "key_facts": [
-        {
-          "type": "number",
-          "value": "$80.87",
-          "qid": "q1"
-        },
-        {
-          "type": "number",
-          "value": "5.9%",
-          "qid": "q1"
-        },
-        {
-          "type": "who",
-          "value": "West Texas Intermediate",
-          "qid": "q1"
-        },
-        {
-          "type": "number",
-          "value": "2026",
-          "qid": "q2"
-        },
-        {
-          "type": "when",
-          "value": "2026",
-          "qid": "q2"
-        },
-        {
-          "type": "who",
-          "value": "Oil",
-          "qid": "q2"
-        },
-        {
-          "type": "number",
-          "value": "$100",
-          "qid": "q3"
-        }
-      ],
-      "article_meta": {
-        "author": "",
-        "site": "CNBC World News",
-        "published_at": "2026-12-31T20:07:56Z",
-        "fetched_at": "2027-01-01T20:17:02Z"
-      },
-      "comments": [],
-      "comment_stats": {
-        "total": 0,
-        "used": 0,
-        "platforms": [],
-        "status": "none"
-      },
-      "claims": [
-        {
-          "text": "西德克萨斯中质原油期货上涨5.9%，收于每桶80.87美元。",
-          "qids": [
-            "q1"
-          ]
-        },
-        {
-          "text": "油价从2026年的高点大幅回落，当时布伦特和WTI期货都远超每桶100美元。",
-          "qids": [
-            "q2",
-            "q3"
-          ]
-        },
-        {
-          "text": "此次油价上涨是近五年来的最大年度涨幅。",
-          "qids": [
-            "q1"
-          ]
-        }
-      ],
-      "summary_mode": "S3",
-      "summary_v2": "西德克萨斯中质原油期货上涨5.9%，收于每桶80.87美元[q1]。油价从2026年的高点大幅回落，当时布伦特和WTI期货都远超每桶100美元[q2][q3]。此次油价上涨是近五年来的最大年度涨幅[q1]。",
-      "summary_meta": {
-        "mode": "S3",
-        "mode_effective": "S3",
-        "model": "glm-4-flash-250414",
-        "prompt_version": "news_summary.v1-ae7f80f6",
-        "temperature": 0.2,
-        "max_tokens": 400,
-        "generated_at": "2027-01-01T20:19:11Z",
-        "input_chars": 1017,
-        "output_tokens": 20,
-        "validation": {
-          "passed": true,
-          "retries": 0,
-          "latency_ms": 2748
-        },
-        "review_status": "auto",
-        "config_hash": "ab21a075fe2e",
-        "stability": 0.9849,
-        "stability_samples": {
-          "method": "char_bigram_cosine_v1",
-          "temperature": 0.2,
-          "model": "glm-4-flash-250414",
-          "prompt_version": "news_summary.v1-ae7f80f6",
-          "sampled_at": "2027-01-01T20:21:10Z",
-          "samples": [
-            "西德克萨斯中质原油期货上涨5.9%，收于每桶80.87美元[q1]。油价从2026年的高点大幅回落，当时布伦特和WTI期货均远超每桶100美元[q2][q3]。此次油价上涨是近五年来的最大年度涨幅[q1]。",
-            "西德克萨斯中质原油期货上涨5.9%，收于每桶80.87美元[q1]。油价从2026年的高点大幅回落，当时布伦特和WTI期货都远超每桶100美元[q2][q3]。此次油价上涨是近五年来的最大年度涨幅[q1]。",
-            "西德克萨斯中质原油期货上涨5.9%，收于每桶80.87美元[q1]。油价从2026年的高点大幅回落，当时布伦特和WTI期货都远超每桶100美元[q2][q3]。此次油价上涨是近五年来的最大年度涨幅[q1]。"
-          ],
-          "pairwise": [
-            0.9773,
-            0.9773,
-            1.0
-          ],
-          "valid": 3
-        }
-      },
-      "summary_metrics": {
-        "polarity_gap": 1.0,
-        "key_fact_coverage": 1.0,
-        "unsupported_rate": 0.0,
-        "opinion_gap": null,
-        "stance_support_rate": 1.0
-      },
-      "opinion_summary": null,
       "conflict_flags": [
         "P"
       ]
@@ -2240,101 +2107,7 @@
         "author": "",
         "site": "NPR Politics",
         "published_at": "2026-12-31T22:52:55Z",
-        "fetched_at": "2027-01-01T20:17:04Z"
-      },
-      "comments": [],
-      "comment_stats": {
-        "total": 0,
-        "used": 0,
-        "platforms": [],
-        "status": "none"
-      },
-      "claims": [],
-      "summary_mode": "S0",
-      "summary_v2": "The National Capital Planning Commission is holding an unusual gathering on… NPR does not offer or accept money for coverage or interviews. Anyone who makes such an offer or request is not an NPR employee and does not…",
-      "summary_meta": {
-        "mode": "S3",
-        "mode_effective": "S0",
-        "model": "local-extractive",
-        "prompt_version": "news_summary.v1-ae7f80f6",
-        "temperature": 0.2,
-        "max_tokens": 400,
-        "generated_at": "2027-01-01T20:19:18Z",
-        "input_chars": 216,
-        "output_tokens": 38,
-        "validation": {
-          "passed": false,
-          "retries": 1,
-          "downgraded": true,
-          "reason": "summary_v2 长度 54 不在 80—160 字范围"
-        },
-        "review_status": "auto",
-        "config_hash": "ab21a075fe2e"
-      },
-      "summary_metrics": {
-        "polarity_gap": 0.0,
-        "key_fact_coverage": 1.0,
-        "unsupported_rate": 0.0,
-        "opinion_gap": null,
-        "stance_support_rate": 1.0
-      },
-      "opinion_summary": null,
-      "conflict_flags": []
-    },
-    {
-      "id": "8fbbe720eeff",
-      "source_quotes": [
-        {
-          "qid": "q1",
-          "text": "Iran's Houthi allies have started deploying \"drifting naval mines\" at the oil…",
-          "para_index": 0,
-          "offset": 0
-        },
-        {
-          "qid": "q2",
-          "text": "The Saudi-led coalition fighting the Houthis has discovered and removed 26…",
-          "para_index": 1,
-          "offset": 153
-        },
-        {
-          "qid": "q3",
-          "text": "The deployment of mines along global trade routes is an act of \"maritime…",
-          "para_index": 2,
-          "offset": 331
-        }
-      ],
-      "key_facts": [
-        {
-          "type": "where",
-          "value": "伊朗",
-          "qid": "q1"
-        },
-        {
-          "type": "who",
-          "value": "Iran's Houthi",
-          "qid": "q1"
-        },
-        {
-          "type": "number",
-          "value": "26",
-          "qid": "q2"
-        },
-        {
-          "type": "where",
-          "value": "沙特阿拉伯",
-          "qid": "q2"
-        },
-        {
-          "type": "who",
-          "value": "The Saudi-led",
-          "qid": "q2"
-        }
-      ],
-      "article_meta": {
-        "author": "",
-        "site": "CNBC World News",
-        "published_at": "2026-12-31T17:45:33Z",
-        "fetched_at": "2027-01-01T20:17:05Z"
+        "fetched_at": "2027-01-02T06:58:45Z"
       },
       "comments": [],
       "comment_stats": {
@@ -2345,26 +2118,32 @@
       },
       "claims": [
         {
-          "text": "胡塞武装开始在红海南部石油咽喉地带布设漂移海军水雷。",
+          "text": "国家首都规划委员会在新年前夜举行了一次不寻常的会议。",
           "qids": [
             "q1"
           ]
         },
         {
-          "text": "沙特领导的联军已发现并清除了26枚此类水雷。",
+          "text": "该委员会对特朗普的 D.C. 项目进行了投票。",
+          "qids": [
+            "q1"
+          ]
+        },
+        {
+          "text": "NPR 不提供或接受任何用于报道或采访的资金。",
           "qids": [
             "q2"
           ]
         },
         {
-          "text": "在 глобальные торговые маршруты布设水雷被视为一种海上行为。",
+          "text": "提出或要求此类资助的个人并非 NPR 员工。",
           "qids": [
             "q3"
           ]
         }
       ],
       "summary_mode": "S3",
-      "summary_v2": "胡塞武装开始在红海南部石油咽喉地带布设漂移海军水雷[q1]。沙特领导的联军已发现并清除了26枚此类水雷[q2]。在 глобальные торговые маршруты布设水雷被视为一种海上行为[q3]。",
+      "summary_v2": "国家首都规划委员会在新年前夜举行了一次不寻常的会议[q1]。该委员会对特朗普的 D.C. 项目进行了投票[q1]。NPR 不提供或接受任何用于报道或采访的资金[q2]。提出或要求此类资助的个人并非 NPR 员工[q3]。",
       "summary_meta": {
         "mode": "S3",
         "mode_effective": "S3",
@@ -2372,32 +2151,32 @@
         "prompt_version": "news_summary.v1-ae7f80f6",
         "temperature": 0.2,
         "max_tokens": 400,
-        "generated_at": "2027-01-01T20:19:21Z",
-        "input_chars": 1051,
-        "output_tokens": 22,
+        "generated_at": "2027-01-02T07:01:07Z",
+        "input_chars": 1047,
+        "output_tokens": 28,
         "validation": {
           "passed": true,
           "retries": 0,
-          "latency_ms": 3833
+          "latency_ms": 4877
         },
         "review_status": "auto",
         "config_hash": "ab21a075fe2e",
-        "stability": 0.7829,
+        "stability": 0.982,
         "stability_samples": {
           "method": "char_bigram_cosine_v1",
           "temperature": 0.2,
           "model": "glm-4-flash-250414",
           "prompt_version": "news_summary.v1-ae7f80f6",
-          "sampled_at": "2027-01-01T20:21:23Z",
+          "sampled_at": "2027-01-02T07:02:42Z",
           "samples": [
-            "胡塞武装开始在红海南部石油咽喉地带布设漂移海军水雷[q1]。沙特领导的联军已发现并清除了26枚此类水雷[q2]。在 глобальные торговые маршруты布设水雷被视为一种海上行为[q3]。",
-            "胡塞武装开始在红海南部石油咽喉地带布设漂移海军水雷[q1]。沙特领导的联军已发现并清除了26枚此类水雷[q2]。在全球化贸易航道上布设水雷被视为一种海上行为[q3]。",
-            "伊朗胡塞武装开始在红海南部石油咽喉地带布设漂移式海军水雷[q1]。沙特主导的打击胡塞武装的联盟已发现并清除26枚此类水雷[q2]。在 глобальные торговые маршруты上布设水雷被视为一种海上行为[q3]。"
+            "国家首都规划委员会在新年前夜举行了一次非同寻常的会议[q1]。该委员会对特朗普的 D.C. 项目进行了投票[q1]。NPR 不提供或接受任何用于报道或采访的资金[q2]。提出或要求此类资助的个人并非 NPR 员工[q3]。",
+            "国家首都规划委员会在新年前夜举行了一次不寻常的会议[q1]。该委员会对特朗普的 D.C. 项目进行了投票[q1]。NPR 不提供或接受任何用于报道或采访的资金[q2]。提出或要求此类资助的个人并非 NPR 员工[q3]。",
+            "国家首都规划委员会在新年前夜举行了一次不寻常的会议[q1]。该委员会对特朗普的 D.C. 项目进行了投票[q1]。NPR 不提供或接受任何用于报道或采访的资金[q2]。提出或要求此类资助的个人并非 NPR 员工[q3]。"
           ],
           "pairwise": [
-            0.7819,
-            0.8764,
-            0.6905
+            0.973,
+            0.973,
+            1.0
           ],
           "valid": 3
         }
@@ -2437,12 +2216,12 @@
       "key_facts": [
         {
           "type": "number",
-          "value": "7",
+          "value": "4",
           "qid": "q2"
         },
         {
           "type": "number",
-          "value": "4",
+          "value": "7",
           "qid": "q2"
         },
         {
@@ -2455,7 +2234,7 @@
         "author": "",
         "site": "CNBC World News",
         "published_at": "2026-12-31T23:47:54Z",
-        "fetched_at": "2027-01-01T20:17:06Z"
+        "fetched_at": "2027-01-02T06:58:45Z"
       },
       "comments": [],
       "comment_stats": {
@@ -2466,26 +2245,26 @@
       },
       "claims": [
         {
-          "text": "尽管公众强烈反对该项目，规划委员会仍批准了特朗普的华盛顿高尔夫球场项目。",
+          "text": "尽管面临压倒性公众反对，规划委员会仍批准了特朗普的 D.C. 高尔夫球场项目。",
           "qids": [
             "q1"
           ]
         },
         {
-          "text": "规划委员会以7-4的投票结果，在初步和最终审批阶段均批准了该提案。",
+          "text": "规划委员会以 7-4 的投票通过了该项目的初步和最终批准。",
           "qids": [
             "q2"
           ]
         },
         {
-          "text": "该项目概念提案的推进经过了3次会议的讨论。",
+          "text": "在 3 次会议上，该概念提案得到了推进。",
           "qids": [
             "q3"
           ]
         }
       ],
       "summary_mode": "S3",
-      "summary_v2": "尽管公众强烈反对该项目，规划委员会仍批准了特朗普的华盛顿高尔夫球场项目[q1]。规划委员会以7-4的投票结果，在初步和最终审批阶段均批准了该提案[q2]。该项目概念提案的推进经过了3次会议的讨论[q3]。",
+      "summary_v2": "尽管面临压倒性公众反对，规划委员会仍批准了特朗普的 D.C. 高尔夫球场项目[q1]。规划委员会以 7-4 的投票通过了该项目的初步和最终批准[q2]。在 3 次会议上，该概念提案得到了推进[q3]。",
       "summary_meta": {
         "mode": "S3",
         "mode_effective": "S3",
@@ -2493,153 +2272,32 @@
         "prompt_version": "news_summary.v1-ae7f80f6",
         "temperature": 0.2,
         "max_tokens": 400,
-        "generated_at": "2027-01-01T20:19:25Z",
-        "input_chars": 1010,
-        "output_tokens": 19,
+        "generated_at": "2027-01-02T07:01:10Z",
+        "input_chars": 1016,
+        "output_tokens": 25,
         "validation": {
           "passed": true,
           "retries": 0,
-          "latency_ms": 3877
+          "latency_ms": 3633
         },
         "review_status": "auto",
         "config_hash": "ab21a075fe2e",
-        "stability": 1.0,
+        "stability": 0.8392,
         "stability_samples": {
           "method": "char_bigram_cosine_v1",
           "temperature": 0.2,
           "model": "glm-4-flash-250414",
           "prompt_version": "news_summary.v1-ae7f80f6",
-          "sampled_at": "2027-01-01T20:21:37Z",
+          "sampled_at": "2027-01-02T07:02:54Z",
           "samples": [
-            "尽管公众强烈反对该项目，规划委员会仍批准了特朗普的华盛顿高尔夫球场项目[q1]。规划委员会以7-4的投票结果，在初步和最终审批阶段均批准了该提案[q2]。该项目概念提案的推进经过了3次会议的讨论[q3]。",
-            "尽管公众强烈反对该项目，规划委员会仍批准了特朗普的华盛顿高尔夫球场项目[q1]。规划委员会以7-4的投票结果，在初步和最终审批阶段均批准了该提案[q2]。该项目概念提案的推进经过了3次会议的讨论[q3]。",
-            "尽管公众强烈反对该项目，规划委员会仍批准了特朗普的华盛顿高尔夫球场项目[q1]。规划委员会以7-4的投票结果，在初步和最终审批阶段均批准了该提案[q2]。该项目概念提案的推进经过了3次会议的讨论[q3]。"
+            "尽管面临压倒性公众反对，规划委员会仍批准了特朗普的 D.C. 高尔夫球场项目[q1]。规划委员会以 7-4 的投票通过了该项目的初步和最终批准[q2]。在 3 次会议上，该项目概念提案得到了推进[q3]。",
+            "规划委员会在压倒性公众反对下批准了特朗普的 D.C. 高尔夫球场项目[q1]。该项目在规划委员会中以 7-4 的投票结果获得了初步和最终批准[q2]。经过 3 次会议的讨论，该项目的概念提案得到了推进[q3]。",
+            "尽管面临压倒性公众反对，规划委员会仍批准了特朗普的 D.C. 高尔夫球场项目[q1]。规划委员会以 7-4 的投票通过了该项目的初步和最终批准[q2]。在 3 次会议上，该概念提案得到了推进[q3]。"
           ],
           "pairwise": [
-            1.0,
-            1.0,
-            1.0
-          ],
-          "valid": 3
-        }
-      },
-      "summary_metrics": {
-        "polarity_gap": 0.0,
-        "key_fact_coverage": 1.0,
-        "unsupported_rate": 0.0,
-        "opinion_gap": null,
-        "stance_support_rate": 1.0
-      },
-      "opinion_summary": null,
-      "conflict_flags": []
-    },
-    {
-      "id": "2128ad3113e1",
-      "source_quotes": [
-        {
-          "qid": "q1",
-          "text": "Several counties in New York have passed or are considering banning the sale…",
-          "para_index": 0,
-          "offset": 0
-        },
-        {
-          "qid": "q2",
-          "text": "The federal government and the state both have restrictions on some, but not all",
-          "para_index": 0,
-          "offset": 0
-        },
-        {
-          "qid": "q3",
-          "text": "A previous web description of this story incorrectly said there are no…",
-          "para_index": 1,
-          "offset": 217
-        }
-      ],
-      "key_facts": [
-        {
-          "type": "where",
-          "value": "纽约",
-          "qid": "q1"
-        },
-        {
-          "type": "who",
-          "value": "Several",
-          "qid": "q1"
-        },
-        {
-          "type": "what",
-          "value": "said",
-          "qid": "q3"
-        }
-      ],
-      "article_meta": {
-        "author": "",
-        "site": "NPR Politics",
-        "published_at": "2026-12-30T22:16:49Z",
-        "fetched_at": "2027-01-01T20:17:06Z"
-      },
-      "comments": [],
-      "comment_stats": {
-        "total": 0,
-        "used": 0,
-        "platforms": [],
-        "status": "none"
-      },
-      "claims": [
-        {
-          "text": "纽约州一些县已经通过或正在考虑禁止克拉汤的销售。",
-          "qids": [
-            "q1"
-          ]
-        },
-        {
-          "text": "联邦政府和州政府对部分克拉汤产品有限制，但并非全部。",
-          "qids": [
-            "q2"
-          ]
-        },
-        {
-          "text": "先前关于此故事的网页描述错误地称没有联邦或州层面的限制。",
-          "qids": [
-            "q3"
-          ]
-        }
-      ],
-      "summary_mode": "S3",
-      "summary_v2": "纽约州一些县已经通过或正在考虑禁止克拉汤的销售[q1]。联邦政府和州政府对部分克拉汤产品有限制，但并非全部[q2]。先前关于此故事的网页描述错误地称没有联邦或州层面的限制[q3]。",
-      "summary_meta": {
-        "mode": "S3",
-        "mode_effective": "S3",
-        "model": "glm-4-flash-250414",
-        "prompt_version": "news_summary.v1-ae7f80f6",
-        "temperature": 0.2,
-        "max_tokens": 400,
-        "generated_at": "2027-01-01T20:19:29Z",
-        "input_chars": 1055,
-        "output_tokens": 19,
-        "validation": {
-          "passed": true,
-          "retries": 0,
-          "latency_ms": 3666
-        },
-        "review_status": "auto",
-        "config_hash": "ab21a075fe2e",
-        "stability": 0.9596,
-        "stability_samples": {
-          "method": "char_bigram_cosine_v1",
-          "temperature": 0.2,
-          "model": "glm-4-flash-250414",
-          "prompt_version": "news_summary.v1-ae7f80f6",
-          "sampled_at": "2027-01-01T20:21:47Z",
-          "samples": [
-            "纽约州多个县已经通过或正在考虑禁止克拉汤的销售[q1]。联邦政府和州政府对部分克拉汤产品有限制，但并非全部[q2]。先前关于此故事的网页描述错误地称没有联邦或州层面的监管[q3]。",
-            "纽约州一些县已经通过或正在考虑禁止克拉汤的销售[q1]。联邦政府和州政府对部分克拉汤产品有限制，但并非全部[q2]。先前关于此故事的网页描述错误地称没有联邦或州层面的限制[q3]。",
-            "纽约州多个县已经通过或正在考虑禁止克拉汤的销售[q1]。联邦政府和州政府对部分克拉汤产品有限制，但并非全部[q2]。先前关于此故事的网页描述错误地称没有联邦或州层面的限制[q3]。"
-          ],
-          "pairwise": [
-            0.9391,
-            0.9757,
-            0.9639
+            0.7791,
+            0.9785,
+            0.7599
           ],
           "valid": 3
         }
