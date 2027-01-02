@@ -133,19 +133,20 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
 
-      - name: 发布门禁（复算 / 契约 / 密钥 / PII / 无依据率）
+      - name: Setup Node（严格模式契约校验）
+        if: steps.news.outputs.degraded != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 发布门禁（复算 / 契约 / 密钥 / PII / 无依据率 / 严格模式契约校验）
         if: steps.news.outputs.degraded != 'true'
         run: |
           set -e
           DATE=$(python3 -c "import json;print(json.load(open('data/news.json'))['date_beijing'])")
           python3 scripts/lens/verify_lens.py --lens "data/lens/$DATE.json" --news data/news.json
           python3 scripts/lens/scan_gate.py --lens "data/lens/$DATE.json"
-          # A 侧严格模式契约校验（若本仓库已包含前端校验脚本）
-          if [ -f tools/check_contract.mjs ]; then
-            node tools/check_contract.mjs --strict --lens
-          else
-            echo "本仓库未包含 tools/check_contract.mjs，跳过 A 侧严格模式校验（由前端仓库执行）"
-          fi
+          node tools/check_contract.mjs --strict --lens
 
       # ---------- 3. 把新数据提交回仓库 ----------
       # 注意 git add 的范围（v3.1 起）：

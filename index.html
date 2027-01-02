@@ -3,37 +3,287 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WorldPulse Daily · 全球脉搏日报</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <title>WorldPulse Daily · 全球新闻地图报纸</title>
+  <!-- Leaflet 地图库（CDN 引入，无需安装）；media=print+onload 异步加载：
+       否则这个跨域样式表会阻塞 body 脚本，开场动画要等它下载完才开始 -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></noscript>
+  <!-- 字体：思源宋体（中文标题）/ 思源黑体（地图标签）/ Inter（数字与辅助），失败回退系统字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <!-- v= 是缓存版本号：每次改 css/js 记得同步改这两个值，浏览器才会重新下载 -->
+  <link rel="stylesheet" href="css/style.css?v=20270101a">
+  <link rel="stylesheet" href="css/intro.css?v=20261020u">
+  <!-- 方向一新增：对照抽屉与对话面板的样式（只追加，不改原主题变量） -->
+  <link rel="stylesheet" href="css/lens.css?v=20270102a">
+  <link rel="stylesheet" href="css/chat.css?v=20261231a">
+  <!-- 主题预置：必须在首帧绘制前执行，否则深色用户会看到一瞬白屏 -->
+  <script>
+    (function () {
+      var mode = "auto";
+      try { mode = localStorage.getItem("wpd-theme") || "auto"; } catch (e) {}
+      if (["auto", "light", "dark"].indexOf(mode) === -1) mode = "auto";
+      var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      var dark = mode === "dark" || (mode === "auto" && mq && mq.matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme-mode", mode);
+    })();
+  </script>
 </head>
 <body>
-  <!--
-    ============================================================
-    这里是 A 同学的地盘 —— 页面结构请自由发挥，本文件只是占位骨架。
+  <!-- ============ 开场：报纸翻开式入场（DOM 由 js/intro.js 动态构建，仅每会话自动一次） ============ -->
+  <script src="js/intro.js?v=20261020u"></script><!-- 自包含小脚本：不等任何 CDN，立即执行 -->
 
-    数据从 data/news.json 读取，字段说明见
-    assets/js/app.js 顶部的注释，或 docs/前端对接说明.md。
-
-    注意：不要删掉下面 <script> 那一行，
-    它是页面和数据的唯一连接点。
-    ============================================================
-  -->
-
-  <header class="site-header">
-    <h1>WorldPulse Daily</h1>
-    <p class="tagline">全球脉搏日报 · 地缘冲突 / 国际政治 / 金融市场</p>
+  <!-- ============ 报头 ============ -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <span class="masthead-slogan">世界脉搏 · 一日一纸</span>
+      <nav class="masthead-nav">
+        <a href="#map">地图版</a>
+        <span class="nav-divider">|</span>
+        <a href="#hot-rank">热点排行</a>
+        <span class="nav-divider">|</span>
+        <a href="#" id="brief-btn">三分钟速览</a>
+        <span class="nav-divider">|</span>
+        <!-- 深色模式：三态循环（跟随系统 → 日间 → 夜间），选择记到 localStorage -->
+        <button id="theme-toggle" class="theme-toggle" type="button" title="切换配色模式">
+          <span class="tt-mark" id="theme-mark" aria-hidden="true">◐</span><span id="theme-label">跟随系统</span>
+        </button>
+      </nav>
+    </div>
+    <h1 class="masthead-title">WorldPulse Daily</h1>
+    <div class="masthead-meta">
+      <span id="today-date">—</span>
+      <span class="meta-divider">·</span>
+      <span>第 <em id="issue-no">—</em> 期</span>
+      <span class="meta-divider">·</span>
+      <span id="update-time">—</span>
+    </div>
+    <!-- 日期回溯：读取 data/archive/index.json 的可用日期 -->
+    <div class="archive-bar">
+      <label class="archive-label" for="archive-date">往期回溯</label>
+      <select id="archive-date" class="archive-select" aria-label="选择往期日期">
+        <option value="">当日</option>
+      </select>
+      <span id="archive-hint" class="archive-hint">往期归档每天自动保存</span>
+    </div>
   </header>
 
-  <main class="container">
-    <section id="news-list" class="news-list">
-      <p class="loading">新闻加载中…</p>
+  <!-- ============ 今日概览（编者按） ============
+       数据源独立于 news.json：data/digest.json。
+       默认折叠到 4 行，超长才出现「展开全文」；文件缺失时整块隐藏。 -->
+  <section class="digest" id="digest" aria-labelledby="digest-title" hidden>
+    <div class="digest-inner">
+      <div class="digest-head">
+        <h2 class="digest-title" id="digest-title">今日概览</h2>
+        <span class="digest-title-en">TODAY AT A GLANCE</span>
+        <span class="digest-date" id="digest-date"></span>
+      </div>
+      <div class="digest-body is-collapsed" id="digest-body"></div>
+      <button class="digest-toggle" id="digest-toggle" type="button"
+              aria-controls="digest-body" aria-expanded="false" hidden>展开全文</button>
+    </div>
+  </section>
+
+  <!-- ============ 领域小结卡片：概览 → 明细的第一跳 ============
+       三张卡由 js 依据当日新闻 + 概览 sections 渲染；点击 = 设为该领域筛选 + 滚到列表 -->
+  <section class="domain-cards" id="domain-cards" aria-label="领域小结" hidden></section>
+
+  <!-- ============ 今日热点排行（报纸头版榜单） ============ -->
+  <section class="hot-rank" id="hot-rank">
+    <h2 class="section-title" id="hot-rank-title">今日热点 · 热度排行</h2>
+    <p class="section-note">热度为编辑规则分（0–10），按来源、时效、版位加权，非全网实时热度</p>
+    <ol id="hot-list" class="hot-list"></ol>
+  </section>
+
+  <!-- ============ 热度变化榜（P2）：相邻两期日报中同一事件的热度差值 ============
+       数据来自 data/archive/<日期>.json，只比较两期都出现的同一事件；
+       新增/未延续的条目不参与计算，避免把"新出现"误读成"热度暴涨"。 -->
+  <section class="heat-delta" id="heat-delta" hidden aria-label="热度变化榜">
+    <div class="hd-head">
+      <h2 class="section-title">热度变化 · 期次对比</h2>
+      <span class="hd-period" id="hd-period">—</span>
+    </div>
+    <div class="hd-body" id="hd-body">
+      <div class="hd-col">
+        <h3 class="hd-col-title">上升最快<span class="hd-mark up" aria-hidden="true">↑</span></h3>
+        <ol class="hd-list" id="hd-up"></ol>
+      </div>
+      <div class="hd-col">
+        <h3 class="hd-col-title">下降最快<span class="hd-mark down" aria-hidden="true">↓</span></h3>
+        <ol class="hd-list" id="hd-down"></ol>
+      </div>
+    </div>
+    <div class="hd-empty" id="hd-empty" hidden></div>
+    <p class="hd-note" id="hd-note"></p>
+  </section>
+
+  <!-- ============ 主体：左地图 + 右列表 ============ -->
+  <main class="layout">
+    <!-- 切换往期时的加载遮罩（避免用户以为页面卡死） -->
+    <div id="archive-loading" class="archive-loading" hidden>
+      <div class="al-box">
+        <span class="al-spinner" aria-hidden="true"></span>
+        <span id="archive-loading-text">正在加载…</span>
+      </div>
+    </div>
+    <section class="map-panel" aria-label="新闻地图">
+      <div class="map-head">
+        <h2 class="section-title">新闻地图</h2>
+      </div>
+      <!-- 区域选择条：按真实国家边界聚焦 -->
+      <div id="region-bar" class="region-bar" aria-label="区域聚焦"></div>
+      <!-- 阅读状态栏：处于全球阅读 or 区域阅读 -->
+      <div id="region-status" class="region-status" hidden></div>
+      <div class="map-wrap">
+        <div id="map"></div>
+        <button id="map-home" class="map-home-btn" title="回到全球视角">⌂ 返回全球</button>
+        <!-- 区域聚焦时的语境新闻面板（如：日本 · 3 条相关新闻） -->
+        <div id="region-panel" class="region-panel" hidden></div>
+        <div id="cluster-panel" class="region-panel cluster-panel" hidden></div>
+        <div class="map-legend" aria-label="图例">
+          <span class="legend-item"><i class="lg lg-conflict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5 20 6v5c0 5.2-3.4 8.6-8 10.5C7.4 19.6 4 16.2 4 11V6l8-3.5z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></i>地缘冲突</span>
+          <span class="legend-item"><i class="lg lg-politics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9.5 12 3.5l9 6"/><path d="M5.5 9.5V16M10 9.5V16M14 9.5V16M18.5 9.5V16"/><path d="M4 19h16"/></svg></i>国际政治</span>
+          <span class="legend-item"><i class="lg lg-finance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3v16.5h16.5"/><path d="M7.5 14.5l3.5-4.5 3 3 5-6"/></svg></i>金融市场</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="news-panel" aria-label="新闻列表">
+      <h2 class="section-title" id="news-panel-title">今日要闻</h2>
+
+      <div class="toolbar">
+        <div class="filter-bar">
+          <button class="filter-btn active" data-category="全部">全部</button>
+          <button class="filter-btn" data-category="地缘冲突">地缘冲突</button>
+          <button class="filter-btn" data-category="国际政治">国际政治</button>
+          <button class="filter-btn" data-category="金融市场">金融市场</button>
+        </div>
+        <div class="sort-bar">
+          <button class="sort-btn active" data-sort="time">按时间</button>
+          <button class="sort-btn" data-sort="score">按热度</button>
+        </div>
+      </div>
+
+      <!-- 多维筛选：国家 / 来源 / 时间范围（选项均由当前数据动态生成） -->
+      <div class="facet-bar">
+        <label class="facet">
+          <span class="facet-label">国家</span>
+          <select id="facet-country" class="facet-select">
+            <option value="all">全部国家</option>
+          </select>
+        </label>
+        <label class="facet">
+          <span class="facet-label">来源</span>
+          <select id="facet-source" class="facet-select">
+            <option value="all">全部来源</option>
+          </select>
+        </label>
+        <div class="facet">
+          <span class="facet-label">时间</span>
+          <button class="time-btn active" data-hours="all">全部</button>
+          <button class="time-btn" data-hours="24">24 小时</button>
+          <button class="time-btn" data-hours="48">48 小时</button>
+        </div>
+        <button id="facet-reset" class="facet-reset" type="button">清除筛选</button>
+      </div>
+
+      <ul id="news-list"></ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p id="update-time">数据更新时间：—</p>
+    <p>WorldPulse Daily · 数据每日自动更新 · 所有标题均来自公开新闻源</p>
+    <p class="footer-disclaimer">本作品为《人工智能与电子商务》课程作业，非任何平台官方产品。摘要、评论摘要与对话回答由 AI 生成或辅助生成，可能存在错误，请以原文为准。</p>
+    <details class="footer-privacy">
+      <summary>数据处理与隐私说明</summary>
+      <div class="footer-privacy-body">
+        <ul>
+          <li>内容来源：公开新闻的标题、链接与短摘录，以及公开页面上的评论文本与点赞数；不展示用户名、头像或用户主页链接。</li>
+          <li>本地数据：仅用浏览器本地存储记住深浅色主题与开场动画是否已播放；不设账号，不收集姓名、学号、手机号等可识别身份的信息。</li>
+          <li>AI 与对话：卡片 AI 摘要、评论摘要与对话回答均由大模型生成或辅助生成；对话内容只保存在当前页面内存，关闭或刷新即清除，不写入本地存储；对话仅用于解释新闻，不构成投资、医疗或法律建议。</li>
+          <li>反馈与联系：《人工智能与电子商务》课程项目维护者（可通过项目仓库或课程邮箱联系）。</li>
+        </ul>
+      </div>
+    </details>
+    <p><button id="replay-intro" type="button" class="replay-intro">重播开场动画</button></p>
   </footer>
 
-  <script src="assets/js/app.js"></script>
+  <!-- ============ 三分钟速览浮层（第 3 步启用） ============ -->
+  <div id="brief-overlay" class="brief-overlay" hidden>
+    <div class="brief-box">
+      <h2>三分钟速览</h2>
+      <ol id="brief-list"></ol>
+      <div class="brief-footer">
+        <span id="brief-progress">已读 0 / 0</span>
+        <span id="brief-timer">180 秒</span>
+        <button id="brief-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 方向一 · WP5：三信号对照抽屉（js/lens.js 填充内容） ============ -->
+  <div id="lens-drawer" class="lens-layer" hidden>
+    <div class="lens-veil" data-lens-close></div>
+    <aside class="lens-panel" id="lens-panel" role="dialog" aria-modal="true" aria-labelledby="lens-title" tabindex="-1">
+      <header class="lens-head">
+        <div class="lens-head-txt">
+          <div class="lens-kicker">三信号对照<span class="lens-sample-tag" id="lens-sample-tag" hidden>样例数据</span></div>
+          <h2 class="lens-title" id="lens-title">—</h2>
+        </div>
+        <button type="button" class="lens-x" id="lens-close" aria-label="关闭对照面板">×</button>
+      </header>
+      <div class="lens-modes" role="radiogroup" aria-label="对照查看模式">
+        <label class="lens-mode"><input type="radio" name="lens-mode" value="compare" checked><span>并排对照</span></label>
+        <label class="lens-mode"><input type="radio" name="lens-mode" value="summary"><span>仅摘要</span></label>
+        <label class="lens-mode"><input type="radio" name="lens-mode" value="raw"><span>仅原文与评论</span></label>
+      </div>
+      <div class="lens-body" id="lens-body"></div>
+      <footer class="lens-foot">
+        <button type="button" class="ln-btn primary" id="lens-chat-btn" hidden>问这条新闻</button>
+        <button type="button" class="ln-btn" id="lens-export-btn" hidden>导出证据</button>
+        <a class="ln-btn ln-origin" id="lens-origin-link" target="_blank" rel="noopener noreferrer" hidden>查看原文 ↗</a>
+      </footer>
+      <p id="lens-live" class="sr-only" aria-live="polite"></p>
+    </aside>
+  </div>
+
+  <!-- ============ 方向一 · WP6：问新闻对话面板（js/chat.js 控制） ============ -->
+  <div id="chat-panel" class="chat-layer" hidden>
+    <div class="chat-veil" data-chat-close></div>
+    <section class="chat-box" id="chat-box" role="dialog" aria-modal="true" aria-labelledby="chat-title" tabindex="-1">
+      <header class="chat-head">
+        <div class="chat-head-txt">
+          <div class="chat-kicker">问这条新闻</div>
+          <h2 class="chat-title" id="chat-title">—</h2>
+        </div>
+        <button type="button" class="chat-x" id="chat-close" aria-label="关闭对话面板">×</button>
+      </header>
+      <p class="chat-notice" id="chat-notice">回答由 AI 生成，可能存在错误，请以原文为准。</p>
+      <div class="chat-mode" id="chat-mode-wrap">
+        <span class="chat-mode-label">回答方式</span>
+        <label class="chat-mode-opt"><input type="radio" name="chat-mode" value="brief" checked><span>简明</span></label>
+        <label class="chat-mode-opt"><input type="radio" name="chat-mode" value="deep"><span>深入</span></label>
+      </div>
+      <div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>
+      <form class="chat-form" id="chat-form" autocomplete="off">
+        <label class="sr-only" for="chat-input">输入你的问题</label>
+        <textarea id="chat-input" class="chat-input" rows="2" maxlength="500" placeholder="问问这条新闻：摘要依据是什么？评论怎么看？"></textarea>
+        <button type="submit" class="chat-send" id="chat-send">发送</button>
+      </form>
+      <p class="chat-hint" id="chat-hint">Enter 发送，Shift+Enter 换行。对话只保留在当前页面，不写入本地存储。</p>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- TopoJSON 解析库：把公共领域国家边界数据转成 GeoJSON 供 Leaflet 使用 -->
+  <script src="https://unpkg.com/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script src="js/app.js?v=20261231a"></script>
+  <!-- 地点精度解析（城市 → 首都 → 国家），须在 app.js 之后加载 -->
+  <script src="js/geo-resolve.js?v=20261020u"></script>
+  <!-- 方向一模块：defer 放到页尾，等 DOM 与 app.js 就绪后再执行 -->
+  <script src="js/lens.js?v=20270102a" defer></script>
+  <script src="js/chat.js?v=20270101a" defer></script>
 </body>
 </html>

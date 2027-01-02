@@ -1,0 +1,1723 @@
+/* ============================================================
+   WorldPulse Daily —— 报纸视觉风格
+   米白纸张 / 墨黑文字 / 宋体标题 / 细分割线 / 极少圆角 / 无动画
+   配色全部走语义变量，深色版在文件末尾成组覆盖（不改结构，只换墨与纸）。
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ---------- 浅色（默认）：米白纸 + 近黑墨 ---------- */
+:root {
+  color-scheme: light;
+
+  /* 纸面层次 */
+  --paper: #F3F0E8;        /* 背景 · 纸张米白（规范色） */
+  --surface: #FBFAF6;      /* 卡片底 · 比纸面略亮 */
+  --surface-2: #EDEAE1;    /* 选中/强调底 */
+  --hover: #E7E4DB;        /* 悬停底 */
+  --track: #E1DED3;        /* 进度轨道 */
+  --placeholder-a: #E8E5DB;/* 无图占位斜纹 A */
+  --placeholder-b: #E2DFD4;/* 无图占位斜纹 B */
+
+  /* 墨色层次 */
+  --ink: #171717;          /* 主要文字 · 近黑（规范色） */
+  --ink-mid: #3a3a3a;      /* 正文次级（摘要） */
+  --ink-soft: #666666;     /* 次级文字（规范色） */
+
+  /* 线条与浮层 */
+  --line: #c9c4b4;         /* 细分割线 */
+  --line-dark: #171717;    /* 粗分割线（双线报头用） */
+  --panel-bg: rgba(247, 244, 236, 0.95);  /* 地图浮层/预览卡底 */
+  --veil: rgba(243, 240, 232, 0.82);      /* 页面级加载遮罩 */
+  --ink-veil: rgba(23, 23, 23, 0.75);     /* 模态遮罩 */
+
+  /* 阴影：报纸用硬阴影，不用柔光大投影 */
+  --shadow: rgba(23, 23, 23, 0.45);
+  --shadow-soft: rgba(23, 23, 23, 0.18);
+  --pulse-ring: rgba(23, 23, 23, 0.35);   /* 热点扩散环描边 */
+
+  /* 地图 */
+  --map-land: #E8E5DB;     /* 地图陆地 · 浅灰米白 */
+  --map-border: #777777;   /* 地图边界（规范色） */
+  --map-hover: #D0D0D0;    /* 当前高亮区域（规范色） */
+  --map-tile-filter: grayscale(1) contrast(1.08) brightness(1.04); /* 底图瓦片滤镜（浅色：去色成报纸灰） */
+
+  /* 地图图标 */
+  --marker-bg: #ffffff;    /* 政治/金融：浅底 */
+  --marker-fg: #171717;    /* 政治/金融：深色图标 */
+  --marker-solid-bg: #171717;  /* 冲突：实心块 */
+  --marker-solid-fg: #F3F0E8;  /* 冲突：块上的图标色 */
+
+  /* 领域三色 */
+  --cat-conflict: #8c2f2f; /* 地缘冲突 · 深红 */
+  --cat-politics: #2f4a6b; /* 国际政治 · 藏蓝 */
+  --cat-finance: #4a6741;  /* 金融市场 · 墨绿 */
+
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;         /* 中文标题 */
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; /* 地图标签/界面辅助 */
+  --font-num: "Inter", "Segoe UI", Arial, sans-serif;            /* 数字与辅助信息 */
+}
+
+/* html 也要铺纸色：body 居中留白处不会在深色下露出白边 */
+html { background: var(--paper); }
+
+body {
+  font-family: var(--font-serif);
+  background: var(--paper);
+  color: var(--ink);
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+/* ============ 报头 ============ */
+.masthead {
+  border-bottom: 4px double var(--line-dark);
+  padding: 12px 0 14px;
+  text-align: center;
+}
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.masthead-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  margin: 0 6px;
+}
+.masthead-nav a:hover { text-decoration: underline; }
+.nav-divider { color: var(--line); }
+
+/* 主题开关：与导航同一行、同一字号，用"◐ ○ ●"区分三态，不加按钮框 */
+.theme-toggle {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0 6px;
+  margin: 0 6px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+.theme-toggle:hover { border-bottom-color: var(--ink); }
+.theme-toggle:focus-visible { outline: 1px dashed var(--ink); outline-offset: 2px; }
+.tt-mark { font-family: var(--font-num); margin-right: 4px; }
+
+.masthead-title {
+  font-family: var(--font-serif);
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  margin: 14px 0 10px;
+}
+.masthead-meta {
+  font-size: 14px;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.masthead-meta em { font-style: normal; font-weight: bold; }
+.meta-divider { margin: 0 10px; color: var(--line); }
+
+/* ============ 今日概览（编者按） ============
+   头版之下的第一落点：左侧一条细竖线 + 双语小标 + 略大于正文的段落。
+   层次刻意压在报头之下、头条卡之上：报头 52px > 本段 17px > 头条标题 19px（粗体）
+   不加底色、不加圆角，让它仍是一段"引文"，而不是又一张卡片。 */
+.digest { padding: 22px 0 6px; }
+.digest-inner {
+  max-width: 1120px;
+  border-left: 2px solid var(--line-dark);
+  padding: 2px 0 2px 18px;
+}
+.digest-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.digest-title {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+.digest-title-en {
+  font-family: var(--font-num);
+  font-size: 10px;
+  letter-spacing: 2.2px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.digest-date {
+  margin-left: auto;
+  font-family: var(--font-num);
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+/* 概览与列表不是同期（后端两文件更新时间不一致）时的提示态 */
+.digest-date.is-stale {
+  color: var(--ink-mid);
+  font-style: italic;
+}
+.digest-body {
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--ink);
+}
+.digest-body p { text-indent: 2em; margin-bottom: 4px; }
+.digest-body p:last-child { margin-bottom: 0; }
+/* 折叠按整行截断（行数钳制），不会把一行字切成两半 */
+.digest-body.is-collapsed {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.digest-toggle {
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  padding: 0 0 1px;
+  cursor: pointer;
+}
+.digest-toggle:hover { color: var(--ink-soft); border-bottom-color: var(--ink-soft); }
+.digest-toggle:focus-visible { outline: 1px dashed var(--ink); outline-offset: 3px; }
+
+/* ============ 领域小结卡片（A9） ============
+   概览 → 明细的第一跳。三张并排小卡，只承载"条数 / 最热标题 / 一句小结"。
+   配色：1px 领域色边框 + 6px 色点，不填底色 —— 报纸上的一条细线就够区分了。 */
+.domain-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  max-width: 1120px;            /* 与概览同宽，视觉上是一个编辑区块 */
+  padding: 22px 0 20px;          /* 概览可能整块隐藏，自己带够上方间距，避免塌陷 */
+}
+/* 概览在场时收回一段，两个区块间距与原来一致（6 + 8） */
+.digest:not([hidden]) + .domain-cards { padding-top: 8px; }
+.dc {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 104px;
+  text-align: left;
+  padding: 12px 14px 13px;
+  background: none;
+  border: 1px solid var(--dc-color, var(--line));
+  border-radius: 0;             /* 报纸风格：不做圆角 */
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.dc[data-cat="地缘冲突"] { --dc-color: var(--cat-conflict); }
+.dc[data-cat="国际政治"] { --dc-color: var(--cat-politics); }
+.dc[data-cat="金融市场"] { --dc-color: var(--cat-finance); }
+.dc:hover { background: var(--surface); border-color: var(--ink); }
+.dc:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
+
+.dc-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.dc-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--dc-color, var(--ink-soft));
+}
+.dc-cat { white-space: nowrap; }
+.dc-count {
+  margin-left: auto;
+  font-family: var(--font-num);
+  font-size: 11px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.dc-count em {
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 2px;
+}
+
+.dc-top {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.dc-note {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+/* 当前筛选正是这一领域时，在卡上加一个"你在这里"的暗号（不加底色、不改边框宽度） */
+.dc.is-active .dc-cat { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 空领域：保留卡位（三栏不塌），但不可点、不误导 */
+.dc.is-empty { opacity: 0.5; cursor: default; border-color: var(--line); }
+.dc.is-empty:hover { background: none; border-color: var(--line); }
+
+/* ============ 通用小节标题 ============ */
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+/* 小节口径说明：热度是编辑规则分，不是全网实时热度 */
+.section-note {
+  margin: -6px 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+  color: var(--ink-soft);
+}
+/* 翻译未完成条目的「原文」标记 */
+.nc-en {
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 1px solid var(--line-dark);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+/* ============ 日期回溯 ============ */
+.archive-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 0 3px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.archive-label { letter-spacing: 2px; }
+.archive-select {
+  font-family: var(--font-num);
+  font-size: 12px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.archive-select:disabled { opacity: 0.5; cursor: not-allowed; }
+.archive-hint { color: var(--ink-soft); }
+
+/* 切换往期时的加载遮罩：明确告知正在加载，避免误以为卡死 */
+.archive-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--veil);
+}
+.al-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 10px 18px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink);
+  max-width: 80%;
+  text-align: center;
+}
+.al-spinner {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: al-spin 0.8s linear infinite;
+}
+@keyframes al-spin { to { transform: rotate(360deg); } }
+body.archive-busy { cursor: progress; }
+
+/* ============ 今日热点排行 ============ */
+.hot-rank { padding: 18px 0 20px; }
+.hot-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 4px 32px;
+}
+.hot-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  cursor: pointer;
+}
+.hot-list li:hover { background: var(--hover); }
+.hot-rank-no {
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: bold;
+  min-width: 26px;
+  text-align: right;
+}
+.hot-list li:nth-child(-n+3) .hot-rank-no { color: var(--cat-conflict); }
+.hot-rank-title { flex: 1; }
+.hot-rank-score {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-family: var(--font-num);
+}
+
+/* ============ 热度变化榜（P2）：相邻两期同一事件的热度差值 ============ */
+.heat-delta { padding: 0 0 18px; }
+.hd-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+/* 本节标题收小半号，与头版主榜拉开层次，但不至于掉成正文大小 */
+.hd-head .section-title {
+  font-size: 16px;
+  letter-spacing: 2px;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+.hd-period {
+  font-family: var(--font-num);
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+.hd-period b { color: var(--ink); font-weight: 600; }
+.hd-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* 两栏等宽，升/降对照 */
+  gap: 4px 48px;
+}
+.hd-col-title {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--ink-soft);
+  letter-spacing: 2px;
+  margin-bottom: 2px;
+}
+.hd-mark { font-family: var(--font-num); margin-left: 6px; font-weight: bold; }
+.hd-mark.up { color: var(--cat-finance); }
+.hd-mark.down { color: var(--cat-conflict); }
+.hd-list { list-style: none; }
+.hd-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 4px;
+  border-bottom: 1px dotted var(--line);
+  font-size: 14px;
+  cursor: pointer;
+}
+.hd-list li:hover { background: var(--hover); }
+.hd-delta {
+  font-family: var(--font-num);
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 46px;
+  text-align: right;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.hd-delta.up { color: var(--cat-finance); }
+.hd-delta.down { color: var(--cat-conflict); }
+.hd-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hd-score {
+  font-family: var(--font-num);
+  font-size: 11px;
+  color: var(--ink-soft);
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+/* 单列无数据 / 整体无可比对：都用一行淡字说明，不留白屏 */
+.hd-list li.hd-col-empty {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-soft);
+  cursor: default;
+  border-bottom: 0;
+  padding-left: 4px;
+}
+.hd-list li.hd-col-empty:hover { background: transparent; }
+.hd-empty {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+  padding: 6px 0;
+}
+.hd-note {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+  line-height: 1.7;
+  letter-spacing: 0.2px;
+}
+
+/* ============ 主体布局：左地图(sticky) + 右滚动叙事 ============ */
+.layout {
+  display: grid;
+  position: relative;              /* 加载遮罩定位基准 */
+  grid-template-columns: 1.65fr 0.85fr;   /* 左地图大，右新闻收窄 */
+  gap: 20px;
+  border-top: 1px solid var(--line-dark);
+  padding-top: 18px;
+  align-items: start;              /* sticky 生效前提 */
+}
+.map-panel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+}
+.map-head { flex: none; }
+.map-wrap { flex: 1; position: relative; min-height: 0; }
+#map { height: 100%; }
+
+.news-panel {
+  padding: 0 4px 60vh 0;          /* 底部留白让最后一条也能居中 */
+}
+/* ============ 地图：报纸美学 ============ */
+.map-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.map-head .section-title { flex: 1; }
+
+/* 灰度化底图瓦片：把彩色地图变成"报纸油墨"质感 */
+#map .leaflet-tile-pane { filter: var(--map-tile-filter); }
+/* 注意：#map 本身就是 .leaflet-container，必须用复合选择器；
+   写成后代选择器会匹配不到，地图底色会退回 Leaflet 默认的浅灰，深色下露出白块 */
+#map.leaflet-container { background: var(--paper); font-family: inherit; }
+
+/* 图例：报纸角标风格（与地图点位图标同款 SVG） */
+.map-legend {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 500;                 /* 高于瓦片、低于弹窗(1000) */
+  background: var(--panel-bg);
+  border: 1px solid var(--ink);
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.9;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.legend-item { display: flex; align-items: center; gap: 7px; }
+.lg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.lg svg { width: 14px; height: 14px; }
+.lg-conflict { background: var(--ink); color: var(--marker-solid-fg); border-radius: 4px;
+  box-shadow: 0 0 0 1.5px var(--cat-conflict); }
+.lg-politics { background: var(--marker-bg); color: var(--ink); border: 2px solid var(--cat-politics); border-radius: 50%; }
+.lg-finance  { background: var(--marker-bg); color: var(--ink); border: 2px solid var(--cat-finance); border-radius: 2px; }
+
+/* ---------- 黑白新闻点位图标系统（三类完全不同视觉） ---------- */
+/* 统一规范：18–24px 基础尺寸随热度缩放；悬停 1.12 倍；180–220ms 过渡。
+   尺寸刻意做小：小圆点才读得出"位置"，大盘子只会糊住整座城市。 */
+.np-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease,
+              color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.np-marker svg { width: 62%; height: 62%; pointer-events: none; }
+
+/* ---------- 来源推断（B 侧 locate_basis="source"）----------
+   坐标是按媒体来源推断的、报道原文没明说发生地：
+   统一画成虚线边 + 半透明，和"文中明说"的实心点一眼区分开 */
+.np-marker.lb-source {
+  opacity: 0.55;
+}
+.np-marker.lb-source::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px dashed var(--ink-soft);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ---------- 定位精度三级视觉区分 ----------
+   city    实心 + 精确核心点：城市级坐标，位置可信
+   capital 空心环：暂按首都标注，不是报道实际地点
+   country 虚线圈 + 更低不透明度：仅国家级，精度最低，绝不装精确 */
+.np-marker.lv-city { opacity: 1; }
+.np-marker.lv-city::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  background: var(--ink);
+  opacity: 0.55;                 /* 小尾巴指向真实坐标，视觉上"钉在地上" */
+}
+.np-marker.lv-capital {
+  opacity: 0.92;
+  box-shadow: 0 0 0 1px var(--line-dark), 1.2px 1.2px 0 var(--shadow);
+}
+.np-marker.lv-country {
+  opacity: 0.78;
+  box-shadow: none;
+  border-style: dashed;
+}
+
+/* 5.1 地缘冲突：实心黑底 + 白色盾牌警示 + 暖红外环（领域色） */
+.np-marker.m-conflict {
+  background: var(--ink);
+  color: var(--marker-solid-fg);
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--cat-conflict), 1.5px 1.5px 0 var(--shadow);
+}
+/* 今日热点：非常轻微的黑白扩散圆环（提示热点存在，不闪烁、不刺眼） */
+.np-marker.hot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--pulse-ring);
+  border-radius: inherit;
+  animation: np-pulse 3.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes np-pulse {
+  0%   { transform: scale(1);    opacity: 0.45; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+/* 悬停热点：显示「今日热点」标签 */
+.np-marker.hot:hover::before {
+  content: "今日热点";
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 700;
+}
+
+/* 5.2 国际政治：白色圆底 + 蓝灰描边（领域色） + 黑色线性图标，悬停反转为黑底白图标 */
+.np-marker.m-politics {
+  background: var(--marker-bg);
+  color: var(--ink);
+  border: 1.5px solid var(--cat-politics);
+  border-radius: 50%;
+}
+
+/* 5.3 金融市场：白色方底 + 墨绿粗描边（领域色） + 黑色趋势图标 */
+.np-marker.m-finance {
+  background: var(--marker-bg);
+  color: var(--ink);
+  border: 1.8px solid var(--cat-finance);
+  border-radius: 3px;
+}
+/* 精度边框更细：小尺寸图标用 2px+ 描边会把中间图形挤没 */
+.np-marker.m-conflict { box-shadow: 0 0 0 1.4px var(--cat-conflict), 1px 1px 0 var(--shadow); }
+.np-marker.lv-country.m-politics, .np-marker.lv-country.m-finance { border-style: dashed; }
+
+/* 悬停 / 高亮：统一 1.12 倍放大 */
+.np-marker:hover, .np-marker.hl {
+  transform: scale(1.12);
+  z-index: 600;
+}
+.m-politics:hover, .m-politics.hl { background: var(--ink); color: var(--marker-solid-fg); }
+.m-finance:hover, .m-finance.hl { box-shadow: 0 0 0 2.5px var(--ink); }
+
+/* Leaflet divIcon 定位基准修正 */
+.leaflet-div-icon { background: transparent; border: none; }
+
+/* 悬停标题提示：报纸引题样式（国家名与新闻标题共用，Noto Sans SC 优先） */
+.np-tooltip {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 2px 0 var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px;
+  max-width: 240px;
+  white-space: normal;
+  line-height: 1.5;
+}
+.np-tooltip::before { display: none; }
+
+/* ---------- 国家交互层：两阶段悬停（规范色板） ---------- */
+.country-layer path {
+  cursor: pointer;
+  fill: var(--map-land);        /* 陆地：浅灰米白 */
+  fill-opacity: 0.55;
+  stroke: var(--map-border);    /* 边界：#777777 */
+  stroke-width: 0.7;
+  transition: fill-opacity 0.18s ease, stroke-width 0.18s ease, opacity 0.18s ease;
+}
+/* 第一阶段（即时反馈，150–200ms）：高亮 #D0D0D0 + 边界加深 */
+.country-hover {
+  fill: var(--map-hover);
+  fill-opacity: 0.95;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+/* 第二阶段（持续悬停触发聚焦后）：高亮维持 */
+.country-focus {
+  fill: var(--map-hover);
+  fill-opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+/* 非当前区域轻微降低视觉强调 */
+.country-layer.countries-dimmed path { opacity: 0.5; }
+.country-layer.countries-dimmed path.country-hover,
+.country-layer.countries-dimmed path.country-focus { opacity: 1; }
+
+/* ---------- 区域聚焦模式 ---------- */
+/* 区域选择条：克制的一行，报纸小节风格 */
+.region-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.region-btn {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.region-btn:hover:not(:disabled) { background: var(--map-hover); border-color: var(--ink); }
+.region-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.region-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.region-home { margin-left: auto; }
+
+/* 阅读状态栏：非常克制的一条细线信息 */
+.region-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+  padding: 6px 2px;
+}
+.status-back {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+}
+/* 区域成员高亮：#D0D0D0；区域外降调但不消失 */
+.country-layer path.region-focus {
+  fill: var(--map-hover);
+  fill-opacity: 0.95;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.country-layer.region-dimmed path { opacity: 0.45; }
+.country-layer.region-dimmed path.region-focus { opacity: 1; }
+
+/* 聚焦期间：非相关新闻点位降强调（不消失） */
+.np-marker.dim { opacity: 0.3; }
+
+/* 区域新闻面板：地图内语境卡片 */
+.region-panel {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 500;
+  max-width: 270px;
+  background: var(--panel-bg);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+.region-panel .rp-title {
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 7px 10px 5px;
+  border-bottom: 1px solid var(--line);
+}
+.region-panel ol,
+.region-panel ul {
+  list-style: none;
+  max-height: 190px;
+  overflow-y: auto;
+  counter-reset: rp;
+}
+.region-panel li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  line-height: 1.5;
+}
+.region-panel li:hover { background: var(--hover); }
+.region-panel li:last-child { border-bottom: none; }
+/* 序号用编辑体小号数字，避免抢占标题视觉重量 */
+.region-panel li::before {
+  counter-increment: rp;
+  content: counter(rp);
+  flex: none;
+  font-family: var(--font-num);
+  font-size: 10px;
+  color: var(--ink-soft);
+}
+.region-panel .rp-item-title { flex: 1 1 auto; }
+/* 原文入口：常显但不夺目；无 url 的条目该链接不存在，排版不留空位 */
+.region-panel .rp-item-link {
+  flex: none;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-dark);
+  white-space: nowrap;
+}
+.region-panel .rp-item-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.region-panel .rp-empty {
+  padding: 8px 10px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* 返回全球按钮：报纸角标风格，位于地图左上 */
+.map-home-btn {
+  position: absolute;
+  top: 10px;
+  left: 52px;              /* 避开 Leaflet 缩放控件（+/- 占左侧 10~40px） */
+  z-index: 700;            /* 高于瓦片与标记，且不被控件容器遮挡 */
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 1px;
+  background: var(--panel-bg);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 5px 12px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.map-home-btn:hover { background: var(--ink); color: var(--paper); }
+
+/* key 未配置提示条：地图顶部居中，不挡交互 */
+.key-tip {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 500;
+  max-width: 80%;
+  background: var(--panel-bg);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 6px 14px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink);
+}
+/* ---------- 多新闻聚合标记：黑白数字 ---------- */
+.np-cluster {
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-num);
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.np-cluster:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--paper);
+}
+/* 聚合展开列表：挂在地图左下角，复用区域面板的报纸风 */
+.cluster-panel {
+  top: auto;
+  right: auto;
+  left: 10px;
+  bottom: 10px;
+  max-width: 300px;
+}
+.cluster-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cluster-item:hover { background: var(--hover); }
+.cluster-item .ci-icon { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+.cluster-item .ci-icon svg { width: 18px; height: 18px; display: block; }
+
+/* ---------- 统一的「原文 →」小链接 ----------
+   出现在所有列出新闻标题的地方（热点榜 / 聚合展开 / 区域面板 / 速览），
+   一律常显不悬浮才出现：用户要的是"看得见就能点"，不是猜哪里能点。 */
+.list-link,
+.cluster-link,
+.brief-link,
+.rp-item-link {
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-dark);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.list-link:hover,
+.cluster-link:hover,
+.brief-link:hover,
+.rp-item-link:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.hot-rank-title { cursor: pointer; }
+
+.key-tip a { color: var(--ink); font-weight: bold; }
+
+/* ---------- 新闻图标悬停预览卡片 ---------- */
+.news-card {
+  position: absolute;
+  z-index: 700;                    /* 高于点位和图例，低于速览浮层(1000) */
+  width: 268px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 2px;             /* 极少圆角 */
+  box-shadow: 2px 2px 0 var(--shadow-soft); /* 不大面积阴影 */
+  padding: 12px 14px 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.news-card .nc-cat {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.news-card .nc-cat.c-地缘冲突 { color: var(--cat-conflict); }
+.news-card .nc-cat.c-国际政治 { color: var(--cat-politics); }
+.news-card .nc-cat.c-金融市场 { color: var(--cat-finance); }
+.news-card .nc-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 8px;             /* 明显字体层级 */
+}
+.news-card .nc-summary {
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;          /* 1–2 行截断 */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.news-card .nc-meta {
+  font-size: 11px;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  margin-bottom: 8px;
+}
+/* 来源推断徽标：坐标非文中明说时在卡片 meta 行明示 */
+.news-card .lb-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 16px;
+  color: var(--ink-soft);
+  border: 1px dashed var(--line-dark);
+  border-radius: 2px;
+  vertical-align: 1px;
+}
+.news-card .nc-link {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 1px;
+}
+.news-card .nc-link:hover { background: var(--ink); color: var(--paper); }
+.news-card .nc-link.is-disabled {
+  color: var(--ink-soft);
+  border-bottom: 1px dashed var(--line-dark);
+  cursor: default;
+}
+.news-card .nc-link.is-disabled:hover { background: transparent; color: var(--ink-soft); }
+.news-card .nc-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  line-height: 18px;
+  text-align: center;
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--ink);
+  padding: 0;
+}
+.news-card .nc-close:hover { background: var(--ink); color: var(--paper); }
+
+/* 国家聚焦时：列表中相关报道的关联高亮 */
+#news-list li.related {
+  border-color: var(--ink);
+  background: var(--hover);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.news-panel { flex: 1; min-width: 0; }
+
+/* ============ 工具条：过滤 + 排序 ============ */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.filter-btn, .sort-btn {
+  font-family: inherit;
+  font-size: 13px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;            /* 极少圆角 */
+  padding: 3px 12px;
+  cursor: pointer;
+  color: var(--ink);
+  margin-right: 4px;
+}
+.filter-btn.active, .sort-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.sort-bar { border-left: 1px solid var(--line); padding-left: 10px; }
+
+/* ---------- 多维筛选区：国家 / 来源 / 时间 ---------- */
+.facet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 8px 0 12px;
+  border-top: 1px solid var(--line);
+  margin-top: -4px;
+}
+.facet { display: inline-flex; align-items: center; gap: 6px; }
+.facet-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 1px;
+}
+.facet-select {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line-dark);
+  border-radius: 2px;
+  padding: 3px 6px;
+  max-width: 130px;
+  cursor: pointer;
+}
+.facet-select:focus { outline: 1px solid var(--ink); }
+.time-btn {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.time-btn:hover { background: var(--map-hover); border-color: var(--ink); }
+.time-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.facet-reset {
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-dark);
+  padding: 1px 0;
+  cursor: pointer;
+}
+.facet-reset:hover { color: var(--ink); }
+
+/* ---------- 列表空状态（#news-list li 优先级更高，用同等选择器覆盖） ---------- */
+#news-list li.news-empty {
+  display: block;
+  border: 1px dashed var(--line-dark);
+  border-left: 1px dashed var(--line-dark);
+  background: transparent;
+  text-align: center;
+  padding: 34px 18px;
+  cursor: default;
+  opacity: 1;
+  transform: none;
+  box-shadow: none;
+}
+#news-list li.news-empty:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.news-empty-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.news-empty-desc {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.news-empty-btn {
+  margin-top: 14px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line-dark);
+  border-radius: 2px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.news-empty-btn:hover { background: var(--ink); color: var(--paper); }
+.news-empty-btn:disabled { opacity: 0.6; cursor: progress; }
+.news-empty-hint {
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* 数据加载失败：用领域红做一条细边，明确"出错了"而非"没内容" */
+#news-list li.news-error {
+  border: 1px solid var(--cat-conflict);
+  border-left: 4px solid var(--cat-conflict);
+}
+#news-list li.news-error .news-empty-title { color: var(--cat-conflict); }
+
+/* ============ 新闻列表（左文右图扁卡片） ============ */
+#news-list { list-style: none; }
+#news-list li {
+  display: flex;
+  align-items: stretch;           /* 卡片高度由右侧封面图决定 */
+  gap: 0;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line-dark);
+  border-radius: 2px;
+  padding: 0;
+  margin-bottom: 10px;
+  cursor: pointer;
+  background: var(--surface);
+  opacity: 0;                     /* 入场前隐藏 */
+  transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease,
+              background 0.18s ease, border-color 0.18s ease,
+              box-shadow 0.18s ease;
+}
+#news-list li.in-view { opacity: 1; transform: none; }
+
+/* 悬停：明显但不花哨 —— 底色变浅灰、边框转黑、整条右移、左墨条加粗 */
+#news-list li:hover {
+  background: var(--hover);
+  border-color: var(--ink);
+  box-shadow: -3px 0 0 var(--ink) inset;
+  transform: translateX(3px);
+}
+/* 选中（点击）：黑底墨条 + 硬阴影 + 图片轻微去饱和，状态一眼可辨 */
+#news-list li.active {
+  background: var(--surface-2);
+  border-color: var(--ink);
+  border-left-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translateX(3px);
+}
+#news-list li.active .news-title { text-decoration: underline; text-underline-offset: 3px; }
+#news-list li.active .nc-thumb img { filter: grayscale(1) contrast(1.05); }
+#news-list li.news-top.active::after {
+  content: "当前阅读";
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 1px 6px;
+  z-index: 2;
+}
+#news-list li { position: relative; }
+
+/* 左侧文字区 */
+.nc-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 12px 10px 14px;
+}
+.news-title {
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.45;
+  letter-spacing: 0.3px;
+  /* 最多两行，防长标题撑高卡片 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.news-info {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+  font-family: var(--font-num);
+}
+.news-info .cat { font-weight: bold; }
+/* 列表条目里的「原文 →」贴右，与"分类 · 来源"同一行，不额外占一行高度 */
+.news-info { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
+.news-info .list-link { margin-left: auto; font-family: var(--font-sans); }
+.news-info .cat.c-地缘冲突 { color: var(--cat-conflict); }
+.news-info .cat.c-国际政治 { color: var(--cat-politics); }
+.news-info .cat.c-金融市场 { color: var(--cat-finance); }
+
+/* 右侧封面：固定 1:1，卡片高度即图片高度 */
+.nc-thumb {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-left: 1px solid var(--line);
+  background: var(--map-land);
+  position: relative;
+  overflow: hidden;
+}
+.nc-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;              /* 裁成 1:1 */
+  display: block;
+  filter: grayscale(0.15);
+  transition: filter 0.18s ease;
+}
+#news-list li:hover .nc-thumb img { filter: grayscale(0); }
+/* 无封面时的占位：分类图标 + 浅灰底 */
+.nc-thumb-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--map-border);
+}
+.nc-thumb-ph svg { width: 34px; height: 34px; }
+.nc-thumb.no-img { background: repeating-linear-gradient(
+  45deg, var(--placeholder-a), var(--placeholder-a) 5px,
+          var(--placeholder-b) 5px, var(--placeholder-b) 10px); }
+
+/* ============ 领域三色：贯穿卡片边框 / 标签 / 热度条 / 地图点位 ============ */
+#news-list li.cat-地缘冲突 { --cat: var(--cat-conflict); border-left-color: var(--cat-conflict); }
+#news-list li.cat-国际政治 { --cat: var(--cat-politics); border-left-color: var(--cat-politics); }
+#news-list li.cat-金融市场 { --cat: var(--cat-finance); border-left-color: var(--cat-finance); }
+
+/* ---------- 今日焦点：Top 3 大卡片 ---------- */
+#news-list li.news-top {
+  border-left-width: 5px;
+  margin-bottom: 12px;
+}
+#news-list li.news-top .nc-body { padding: 12px 14px 12px 14px; }
+.nc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.nc-rank {
+  font-family: var(--font-num);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cat, var(--ink));
+  letter-spacing: 0.5px;
+}
+.nc-tag {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--paper);
+  background: var(--cat, var(--ink));
+  padding: 1px 7px;
+  border-radius: 2px;
+}
+.nc-tag.c-地缘冲突 { background: var(--cat-conflict); }
+.nc-tag.c-国际政治 { background: var(--cat-politics); }
+.nc-tag.c-金融市场 { background: var(--cat-finance); }
+.nc-hotlabel {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--ink-soft);
+  margin-left: auto;
+}
+#news-list li.news-top .news-title { font-size: 19px; line-height: 1.35; }
+.nc-summary {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-mid);
+  margin-top: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#news-list li.news-top .nc-thumb { width: 112px; height: 112px; }
+
+/* ---------- 其余报道：紧凑列表 ---------- */
+#news-list li.news-mini .nc-body { padding: 8px 10px 8px 12px; }
+#news-list li.news-mini .news-title {
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+}
+#news-list li.news-mini .nc-thumb { width: 62px; height: 62px; }
+#news-list li.news-mini .news-info {
+  margin-top: 4px;
+  padding-top: 3px;
+  font-size: 11px;
+}
+
+/* 更多报道分隔条 */
+#news-list li.list-divider {
+  display: block;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-left: none;
+  background: transparent;
+  padding: 4px 0 8px;
+  margin: 6px 0 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--ink-soft);
+  cursor: default;
+  opacity: 1;
+  transform: none;
+}
+#news-list li.list-divider:hover { background: transparent; box-shadow: none; transform: none; }
+
+/* ---------- 热度横向进度条（替代纯数字） ---------- */
+.nc-heat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.heat-track {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  background: var(--track);            /* 纸面轨道 */
+  border-radius: 0;
+  overflow: hidden;
+}
+.heat-fill {
+  display: block;
+  height: 100%;
+  background: var(--cat, var(--ink));
+  transition: width 0.5s ease;
+}
+.heat-num {
+  font-family: var(--font-num);
+  font-size: 11px;
+  color: var(--ink-soft);
+  min-width: 22px;
+  text-align: right;
+}
+#news-list li.news-mini .nc-heat { margin-top: 5px; }
+#news-list li.news-mini .heat-track { height: 4px; }
+
+/* ============ 地图弹窗 ============ */
+.leaflet-popup-content-wrapper {
+  border-radius: 2px !important;
+  font-family: var(--font-serif);
+}
+.map-cat { font-size: 12px; font-weight: bold; margin-bottom: 2px; }
+.map-cat.c-地缘冲突 { color: var(--cat-conflict); }
+.map-cat.c-国际政治 { color: var(--cat-politics); }
+.map-cat.c-金融市场 { color: var(--cat-finance); }
+.map-title { font-size: 13px; font-weight: bold; line-height: 1.4; }
+
+/* ============ 页脚 ============ */
+.site-footer {
+  margin-top: 28px;
+  border-top: 4px double var(--line-dark);
+  padding-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.footer-disclaimer {
+  margin: 6px auto 0;
+  max-width: 720px;
+  line-height: 1.6;
+}
+.footer-privacy {
+  margin: 8px auto 0;
+  max-width: 720px;
+  text-align: left;
+  line-height: 1.7;
+}
+.footer-privacy > summary {
+  cursor: pointer;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.footer-privacy > summary:focus-visible {
+  outline: 2px solid var(--line-dark);
+  outline-offset: 2px;
+}
+.footer-privacy-body {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.footer-privacy-body ul {
+  margin: 0 0 0 18px;
+  padding: 0;
+}
+.footer-privacy-body li { margin: 3px 0; }
+
+/* ============ 三分钟速览浮层 ============ */
+/* 关键修复：display:flex 会覆盖 hidden 属性，必须强制 hidden 生效 */
+[hidden] { display: none !important; }
+
+.brief-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--ink-veil);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.brief-box {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  max-width: 640px;
+  width: 90%;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: 24px 28px;
+}
+.brief-box h2 {
+  font-size: 22px;
+  letter-spacing: 3px;
+  text-align: center;
+  border-bottom: 4px double var(--line-dark);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+#brief-list { list-style: none; }
+#brief-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.6;
+}
+#brief-list li .brief-no { font-family: var(--font-num); font-weight: bold; min-width: 22px; }
+#brief-list li .brief-text { flex: 1; }
+/* 速览里的原文入口与"已读"按钮同排，基线对齐 */
+#brief-list li .brief-link { align-self: center; }
+#brief-list li .brief-cat { font-size: 12px; font-weight: bold; margin-right: 6px; }
+#brief-list li.read-done .brief-text {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+.brief-read-btn {
+  font-family: inherit;
+  font-size: 12px;
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 2px 10px;
+  cursor: pointer;
+  color: var(--ink);
+  white-space: nowrap;
+}
+#brief-list li.read-done .brief-read-btn {
+  background: var(--ink);
+  color: var(--paper);
+}
+.brief-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  font-size: 14px;
+}
+#brief-progress { color: var(--ink-soft); }
+#brief-close {
+  font-family: inherit;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: 2px;
+  padding: 6px 24px;
+  cursor: pointer;
+}
+
+/* ============ 响应式：桌面优先，窄屏纵向堆叠 ============ */
+@media (max-width: 1080px) {
+  .masthead-title { font-size: 34px; letter-spacing: 3px; }
+  .layout { grid-template-columns: 1fr; }
+  .map-panel { position: static; height: auto; }
+  #map { height: 360px; }
+  #news-list li { min-height: auto; }
+  .nc-body { padding: 9px 10px 9px 12px; }
+  .nc-thumb { width: 72px; height: 72px; }
+  #news-list li.news-top .nc-thumb { width: 96px; height: 96px; }
+  #news-list li.news-top .news-title { font-size: 17px; }
+  #news-list li.news-mini .nc-thumb { width: 56px; height: 56px; }
+  .news-title { font-size: 15px; }
+  .hot-list { grid-template-columns: 1fr; }
+  .hd-body { grid-template-columns: 1fr; gap: 10px 0; }   /* 窄屏：升降两栏改为上下堆叠 */
+  /* 概览：窄屏收到 3 行、字号降一档，标题与英文小标允许换行 */
+  .digest-inner { padding-left: 14px; }
+  .digest-head { flex-wrap: wrap; gap: 2px 10px; }
+  .digest-date { margin-left: 0; }
+  .digest-body { font-size: 16px; line-height: 1.85; }
+  .digest-body.is-collapsed { -webkit-line-clamp: 3; }
+}
+
+/* 三卡在中等宽度会排成"2 + 1"，落单那张很难看，干脆整列堆叠 */
+@media (max-width: 760px) {
+  .domain-cards { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   深色版（P2）—— 深墨底 + 暖白字
+   ------------------------------------------------------------
+   不是简单反色：
+   · 纸从"米白"变成"墨"——不是纯黑，是带暖褐的深墨，像夜间灯下看报；
+   · 墨从"近黑"变成"旧纸般的暖白"，不是 #fff，避免刺眼；
+   · 线条、阴影、占位斜纹都保留暖调，整页仍是一张纸，而不是一块屏幕。
+   由 <head> 内联脚本写入 data-theme（localStorage 记忆 + 系统偏好兜底）。
+   ============================================================ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 纸面层次：越靠上层越亮一点，保证卡片仍能"浮"在纸上 */
+  --paper: #16150F;
+  --surface: #211F15;
+  --surface-2: #2C2919;
+  --hover: #272418;
+  --track: #35321F;
+  --placeholder-a: #262316;
+  --placeholder-b: #2D2A1B;
+
+  /* 墨色层次：暖白，不用纯白 */
+  --ink: #E9E3D2;
+  --ink-mid: #C9C3B1;
+  --ink-soft: #98917F;
+
+  /* 线条与浮层 */
+  --line: #423E2E;
+  --line-dark: #8B8572;
+  --panel-bg: rgba(26, 25, 17, 0.95);
+  --veil: rgba(22, 21, 15, 0.86);
+  --ink-veil: rgba(0, 0, 0, 0.78);
+
+  /* 阴影：深底上靠更深的黑拉开层次 */
+  --shadow: rgba(0, 0, 0, 0.7);
+  --shadow-soft: rgba(0, 0, 0, 0.45);
+  --pulse-ring: rgba(233, 227, 210, 0.35);
+
+  /* 地图：陆地比纸略亮，边界提亮并加粗以保证可读 */
+  --map-land: #2C2A1E;
+  --map-border: #9A947E;
+  --map-hover: #4E4A35;
+  /* 底图瓦片：先去色再反相（灰度反相不会串色），最后压平对比度——
+     天地图带地形晕渲，直接反相会出现明暗斑块，压平后只剩极淡的地理暗示 */
+  --map-tile-filter: grayscale(1) invert(1) brightness(0.92);
+
+  /* 地图图标：冲突实心块反转为暖白块 + 深色图标，仍保持"最重"的视觉等级 */
+  --marker-bg: #211F15;
+  --marker-fg: #E9E3D2;
+  --marker-solid-bg: #E9E3D2;
+  --marker-solid-fg: #16150F;
+
+  /* 领域色整体提亮，保证深底上的辨识度 */
+  --cat-conflict: #C86F66;
+  --cat-politics: #86A2C6;
+  --cat-finance: #8DAB7E;
+}
+
+/* 深色下照片轻微压暗，避免满屏亮块破坏"夜间读报"的观感 */
+:root[data-theme="dark"] .nc-thumb img { filter: brightness(0.92); }
+
+/* 深色下正文的细线与降调区域再收一点，防止整体发糊 */
+:root[data-theme="dark"] .country-layer path { fill-opacity: 0.82; stroke-width: 1; }
+/* 底图压淡：让国家填充成为地图的"纸面"，底图只留地名与海岸线作参考 */
+:root[data-theme="dark"] .leaflet-tile-pane { opacity: 0.58; }
+:root[data-theme="dark"] .country-layer.countries-dimmed path { opacity: 0.42; }
+:root[data-theme="dark"] .country-layer.region-dimmed path { opacity: 0.35; }
+
+/* Leaflet 自带控件（缩放按钮、版权条）用的是库里的硬编码白底，
+   深色下会露出两块白，这里统一改回纸色 */
+:root[data-theme="dark"] #map .leaflet-control-zoom a {
+  background: var(--surface);
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+:root[data-theme="dark"] #map .leaflet-control-zoom a:hover { background: var(--hover); }
+:root[data-theme="dark"] #map .leaflet-control-attribution {
+  background: var(--panel-bg);
+  color: var(--ink-soft);
+}
+:root[data-theme="dark"] #map .leaflet-control-attribution a { color: var(--ink); }
+
+
+/* ---------- 热度变化榜移动端适配：长 nowrap 标题不得撑爆视口 ----------
+   关键：grid 的 1fr 默认下限是 min-content，nowrap 长标题会把轨道撑到
+   标题全宽；必须显式 minmax(0,1fr) 才允许列内收缩 + ellipsis 生效 */
+.hd-list li { min-width: 0; }
+.hd-title { min-width: 0; }
+.hd-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 760px) {
+  .hd-body { grid-template-columns: minmax(0, 1fr); gap: 10px 0; }  /* 窄屏升/降改单栏 */
+}

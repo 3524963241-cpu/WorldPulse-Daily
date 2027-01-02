@@ -1,0 +1,44 @@
+name: 页面同步部署（push 到 main）
+
+# 背景：update.yml 只在定时任务 / 手动触发时运行并部署 Pages，
+# 因此 A/B 推送前端代码或数据修复后，线上 Pages 会停留在上一次定时任务版本。
+# 本工作流在 push 到 main 时立即同步部署整个仓库静态站点；
+# 自动更新新闻自身的提交由 update.yml 末尾直接部署，这里跳过以免重复部署。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 与 update.yml 共享并发组，避免两处同时向 Pages 部署
+concurrency:
+  group: update-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, '自动更新新闻') }}
+    name: 同步静态站点到 GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+
+      - name: 打包静态网站
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
