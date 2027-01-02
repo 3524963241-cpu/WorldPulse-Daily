@@ -11,7 +11,43 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "lens"))
 from similarity import pairwise_similarities, stability_score  # noqa: E402
 
-DATES = ["2027-01-01", "2026-10-20"]
+DATES = ["2027-01-02", "2027-01-01", "2026-10-20"]
+
+
+def ensure_metrics_csv(date: str, lens: dict, csv_path: str):
+    """CSV 缺失时按当期 lens 生成整期与逐篇指标行，与既有列格式保持一致。"""
+    if os.path.exists(csv_path):
+        return
+    m = lens["metrics"]
+    rows = [["scope", "id", "metric", "value", "target", "pass", "note"]]
+    for key in ("polarity_gap", "key_fact_coverage", "unsupported_rate",
+                "opinion_gap", "stance_support_rate", "stability",
+                "conflict_rate", "latency_cost", "review_sample"):
+        item = m.get(key, {})
+        val = item.get("value")
+        if key == "review_sample":
+            val = item.get("agreement")
+        if isinstance(val, (dict, list)):
+            val = json.dumps(val, ensure_ascii=False)
+        target = item.get("target")
+        if isinstance(target, dict):
+            target = str(target)
+        passed = item.get("pass")
+        if key == "review_sample":
+            passed = None if item.get("agreement") is None else (item.get("agreement") == 1.0)
+        note = item.get("note", "")
+        if key == "review_sample" and item.get("reviewed"):
+            note = (f"全量逐条核验 {item['reviewed']}/{round(item['reviewed'] / item['ratio'])}="
+                    f"{int((item.get('agreement') or 0) * 100)}%；按用户授权证据核对，非真人主观评价")
+        rows.append(["period", date, key, "" if val is None else str(val),
+                     "" if target is None else str(target),
+                     "" if passed is None else str(passed), note])
+    for a in lens["articles"]:
+        title = (a.get("article_meta") or {}).get("title", "")
+        for key, val in (a.get("summary_metrics") or {}).items():
+            rows.append(["article", a["id"], key, "" if val is None else str(val), "", "", title])
+    with open(csv_path, "w", encoding="utf-8-sig", newline="") as f:
+        csv.writer(f).writerows(rows)
 
 
 def main():
@@ -60,6 +96,7 @@ def main():
             f.write("\n".join(lines) + "\n")
 
         csv_path = os.path.join(ROOT, "data", "lens", "metrics", f"{date}.csv")
+        ensure_metrics_csv(date, lens, csv_path)
         with open(csv_path, encoding="utf-8-sig", newline="") as f:
             rows = list(csv.reader(f))
         note = (f"S0 确定性抽取为 1.0；S3 同输入温度 0.2 三次采样、字符 bigram 余弦两两相似度均值；"
