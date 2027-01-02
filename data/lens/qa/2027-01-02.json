@@ -1,9 +1,31 @@
 {
   "schema_version": "3.0",
   "date": "2027-01-02",
-  "generated_at": "2027-01-01T16:14:34Z",
+  "generated_at": "2027-01-01T20:19:33Z",
   "notice": "静态预生成问答，非实时 AI 对话；网关未配置时用于降级展示。",
   "items": [
+    {
+      "news_id": "6f39698e5858",
+      "q": "这条摘要的依据是什么？",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 CNBC World News 原文关键句：\"Beijing probably views shipping UAV components to Cuba and Nicaragua as a…。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
+    },
+    {
+      "news_id": "6f39698e5858",
+      "q": "原文里有哪些关键数字？",
+      "a": "已抽取的关键数字包括：2026。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q2"
+        }
+      ]
+    },
     {
       "news_id": "4ad020d510fc",
       "q": "这条摘要的依据是什么？",
@@ -18,7 +40,7 @@
     {
       "news_id": "4ad020d510fc",
       "q": "原文里有哪些关键数字？",
-      "a": "已抽取的关键数字包括：4、7。",
+      "a": "已抽取的关键数字包括：7、4。",
       "citations": [
         {
           "type": "quote",
@@ -48,9 +70,9 @@
       "citations": []
     },
     {
-      "news_id": "6f39698e5858",
+      "news_id": "bb353413b18d",
       "q": "这条摘要的依据是什么？",
-      "a": "本条当前提供的是原文短摘录基线，依据来自 CNBC World News 原文关键句：Cuba and Nicaragua are relying heavily on China to develop uncrewed drone…。",
+      "a": "本条当前提供的是原文短摘录基线，依据来自 CNBC World News 原文关键句：But 10 months after the first strikes, the conflict。",
       "citations": [
         {
           "type": "quote",
@@ -59,10 +81,15 @@
       ]
     },
     {
-      "news_id": "6f39698e5858",
+      "news_id": "bb353413b18d",
       "q": "原文里有哪些关键数字？",
-      "a": "材料不足以判断：原文摘录中未识别到明确数字。",
-      "citations": []
+      "a": "已抽取的关键数字包括：10。",
+      "citations": [
+        {
+          "type": "quote",
+          "ref": "q1"
+        }
+      ]
     }
   ]
 }
